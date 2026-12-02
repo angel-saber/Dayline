@@ -1,14 +1,14 @@
-import { cloudConfig } from './config.js?v=b2e9b49cec79';
-import { createAccountServices } from './services.js?v=b2e9b49cec79';
-import { takeSignInReturn } from './sign-in-return.js?v=b2e9b49cec79';
-import { SyncEngine, mergeGuestDays, clearSyncedDrafts } from './sync.js?v=b2e9b49cec79';
-import { load, save, validState } from '../../shared/storage.js?v=b2e9b49cec79';
+import { cloudConfig } from './config.js?v=58ae6980b1d7';
+import { createAccountServices } from './services.js?v=58ae6980b1d7';
+import { takeSignInReturn } from './sign-in-return.js?v=58ae6980b1d7';
+import { SyncEngine, mergeGuestDays, clearSyncedDrafts } from './sync.js?v=58ae6980b1d7';
+import { load, save, validState } from '../../shared/storage.js?v=58ae6980b1d7';
 import {
   deviceNotes,
   countDeviceNotes,
   preserveDeviceNotes,
-} from './device-notes.js?v=b2e9b49cec79';
-import { PreferencesSync, sharedPreferences } from './preferences-sync.js?v=b2e9b49cec79';
+} from './device-notes.js?v=58ae6980b1d7';
+import { PreferencesSync, sharedPreferences } from './preferences-sync.js?v=58ae6980b1d7';
 
 const $ = (selector) => document.querySelector(selector);
 

@@ -1,7 +1,7 @@
-import { readSummaryPreferences, toggleSummaryTagMode } from './preferences.js?v=b2e9b49cec79';
-import { node } from '../../shared/dom.js?v=b2e9b49cec79';
-import { HOLIDAY_SOURCE } from '../../shared/holidays.js?v=b2e9b49cec79';
-import { summaryParts, focusTime } from './model.js?v=b2e9b49cec79';
+import { readSummaryPreferences, toggleSummaryTagMode } from './preferences.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=58ae6980b1d7';
+import { HOLIDAY_SOURCE } from '../../shared/holidays.js?v=58ae6980b1d7';
+import { summaryParts, focusTime } from './model.js?v=58ae6980b1d7';
 
 export function createPeriodSummary(label) {
   const element = node('details', 'period-summary');

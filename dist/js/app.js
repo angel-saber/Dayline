@@ -1,1 +1,1 @@
-import './app/controller.js?v=b2e9b49cec79';
+import './app/controller.js?v=58ae6980b1d7';

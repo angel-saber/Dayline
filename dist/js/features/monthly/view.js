@@ -1,12 +1,12 @@
-import { layoutToggle, readLayout } from '../lists/preferences.js?v=b2e9b49cec79';
-import { listItems } from '../lists/model.js?v=b2e9b49cec79';
-import { cardList } from '../lists/view.js?v=b2e9b49cec79';
-import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=b2e9b49cec79';
-import { summarySource, summarizePeriod } from '../summaries/model.js?v=b2e9b49cec79';
-import { createPeriodSummary } from '../summaries/view.js?v=b2e9b49cec79';
-import { openExpandedDay } from './expanded-day.js?v=b2e9b49cec79';
-import { node } from '../../shared/dom.js?v=b2e9b49cec79';
-import { createWeeklySection } from './weekly-notes.js?v=b2e9b49cec79';
+import { layoutToggle, readLayout } from '../lists/preferences.js?v=58ae6980b1d7';
+import { listItems } from '../lists/model.js?v=58ae6980b1d7';
+import { cardList } from '../lists/view.js?v=58ae6980b1d7';
+import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=58ae6980b1d7';
+import { summarySource, summarizePeriod } from '../summaries/model.js?v=58ae6980b1d7';
+import { createPeriodSummary } from '../summaries/view.js?v=58ae6980b1d7';
+import { openExpandedDay } from './expanded-day.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=58ae6980b1d7';
+import { createWeeklySection } from './weekly-notes.js?v=58ae6980b1d7';
 import {
   NOTE_TYPES,
   categoryOptions,
@@ -16,11 +16,11 @@ import {
   typeBadge,
   noteTags,
   categoryLabel,
-} from '../notes/note-types.js?v=b2e9b49cec79';
-import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=b2e9b49cec79';
-import { dateActions } from './date-actions.js?v=b2e9b49cec79';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=b2e9b49cec79';
-import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=b2e9b49cec79';
+} from '../notes/note-types.js?v=58ae6980b1d7';
+import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=58ae6980b1d7';
+import { dateActions } from './date-actions.js?v=58ae6980b1d7';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
+import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=58ae6980b1d7';
 
 const button = (text, label, action) => {
   const el = node('button', '', text);
