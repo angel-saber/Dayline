@@ -1,15 +1,15 @@
-import { untimedLabel } from '../../shared/schedule.js?v=b2e9b49cec79';
-import { renderFocusReports } from '../focus/reports.js?v=b2e9b49cec79';
-import { renderGuidedReports } from '../activities/view.js?v=b2e9b49cec79';
-import { node } from '../../shared/dom.js?v=b2e9b49cec79';
-import { timeLabel, parseDay } from '../../shared/dates.js?v=b2e9b49cec79';
-import { tagBadges } from '../notes/note-types.js?v=b2e9b49cec79';
-import { commitmentColors } from '../commitments/colors.js?v=b2e9b49cec79';
-import { renderNoteLines } from '../notes/render.js?v=b2e9b49cec79';
-import { noteTasks } from '../notes/formatting/tasks.js?v=b2e9b49cec79';
-import { attachmentList } from '../attachments/attachments.js?v=b2e9b49cec79';
-import { orderedItems, itemKey } from './model.js?v=b2e9b49cec79';
-import { bindListGestures } from './gestures.js?v=b2e9b49cec79';
+import { untimedLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
+import { renderFocusReports } from '../focus/reports.js?v=58ae6980b1d7';
+import { renderGuidedReports } from '../activities/view.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=58ae6980b1d7';
+import { timeLabel, parseDay } from '../../shared/dates.js?v=58ae6980b1d7';
+import { tagBadges } from '../notes/note-types.js?v=58ae6980b1d7';
+import { commitmentColors } from '../commitments/colors.js?v=58ae6980b1d7';
+import { renderNoteLines } from '../notes/render.js?v=58ae6980b1d7';
+import { noteTasks } from '../notes/formatting/tasks.js?v=58ae6980b1d7';
+import { attachmentList } from '../attachments/attachments.js?v=58ae6980b1d7';
+import { orderedItems, itemKey } from './model.js?v=58ae6980b1d7';
+import { bindListGestures } from './gestures.js?v=58ae6980b1d7';
 const statusFilters = new Map();
 const expandedCards = new Map();
 const button = (text, action, cls = '') => {

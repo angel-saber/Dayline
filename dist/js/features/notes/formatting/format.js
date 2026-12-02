@@ -1,5 +1,5 @@
-import { safeLink, detectedLinks } from './links.js?v=b2e9b49cec79';
-import { lineRange } from './tasks.js?v=b2e9b49cec79';
+import { safeLink, detectedLinks } from './links.js?v=58ae6980b1d7';
+import { lineRange } from './tasks.js?v=58ae6980b1d7';
 // Formatting is stored as plain-text ranges, never as executable HTML.
 export const HIGHLIGHTS = { blue: '#cde7ff', yellow: '#fff0a6', green: '#d6edcc', red: '#ffd3d3' };
 const FLAGS = ['bold', 'italic', 'underline'];

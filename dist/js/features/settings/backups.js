@@ -1,13 +1,13 @@
-import { deviceNotes } from '../accounts/device-notes.js?v=b2e9b49cec79';
-import { validState, save } from '../../shared/storage.js?v=b2e9b49cec79';
-import { dayKey } from '../../shared/schedule.js?v=b2e9b49cec79';
+import { deviceNotes } from '../accounts/device-notes.js?v=58ae6980b1d7';
+import { validState, save } from '../../shared/storage.js?v=58ae6980b1d7';
+import { dayKey } from '../../shared/schedule.js?v=58ae6980b1d7';
 import {
   exportFiles,
   prepareFiles,
   storeFiles,
   MAX_BACKUP_SIZE,
-} from '../attachments/attachments.js?v=b2e9b49cec79';
-import { downloadText } from '../../shared/download.js?v=b2e9b49cec79';
+} from '../attachments/attachments.js?v=58ae6980b1d7';
+import { downloadText } from '../../shared/download.js?v=58ae6980b1d7';
 const $ = (selector) => document.querySelector(selector);
 export function setupBackups({
   getState,

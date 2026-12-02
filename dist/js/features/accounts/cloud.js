@@ -3,6 +3,6 @@
 export {
   SupabaseClient as CloudClient,
   validateConfig,
-} from './providers/supabase.js?v=b2e9b49cec79';
-export { CloudError } from './errors.js?v=b2e9b49cec79';
-export { takeSignInReturn } from './sign-in-return.js?v=b2e9b49cec79';
+} from './providers/supabase.js?v=58ae6980b1d7';
+export { CloudError } from './errors.js?v=58ae6980b1d7';
+export { takeSignInReturn } from './sign-in-return.js?v=58ae6980b1d7';
