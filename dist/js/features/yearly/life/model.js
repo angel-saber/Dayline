@@ -1,9 +1,9 @@
-import { validDate } from '../../bulk/model.js?v=b2e9b49cec79';
-import { dayKey, offsetDay, parseDay } from '../../../shared/dates.js?v=b2e9b49cec79';
-import { weekStart } from '../../monthly/weekly-model.js?v=b2e9b49cec79';
-import { repeatDates, addMonths } from '../../repeating/model.js?v=b2e9b49cec79';
-import { validTags } from '../../notes/note-types.js?v=b2e9b49cec79';
-import { writeYearly } from '../model.js?v=b2e9b49cec79';
+import { validDate } from '../../bulk/model.js?v=58ae6980b1d7';
+import { dayKey, offsetDay, parseDay } from '../../../shared/dates.js?v=58ae6980b1d7';
+import { weekStart } from '../../monthly/weekly-model.js?v=58ae6980b1d7';
+import { repeatDates, addMonths } from '../../repeating/model.js?v=58ae6980b1d7';
+import { validTags } from '../../notes/note-types.js?v=58ae6980b1d7';
+import { writeYearly } from '../model.js?v=58ae6980b1d7';
 export const LIFE_DATE = '1900-01-01';
 export const GROUPS = {
   occasions: ['Birthdays & anniversaries', 'event', 'annual'],

@@ -1,4 +1,4 @@
-import { dropTimePreview } from '../daily/drop-time.js?v=b2e9b49cec79';
+import { dropTimePreview } from '../daily/drop-time.js?v=58ae6980b1d7';
 // Pointer capture keeps touch and mouse dragging alive after the drawer closes.
 export function commitmentTimelineDrag(
   handle,

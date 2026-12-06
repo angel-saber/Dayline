@@ -1,7 +1,7 @@
-import { untimedLabel } from '../../shared/schedule.js?v=b2e9b49cec79';
-import { minuteAtPosition } from './precise-time.js?v=b2e9b49cec79';
-import { timeLabel } from '../../shared/dates.js?v=b2e9b49cec79';
-import { node } from '../../shared/dom.js?v=b2e9b49cec79';
+import { untimedLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
+import { minuteAtPosition } from './precise-time.js?v=58ae6980b1d7';
+import { timeLabel } from '../../shared/dates.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=58ae6980b1d7';
 export function snapDropMinute(start, interval, y, rect) {
   if (start < 0) return start;
   const raw = minuteAtPosition(start, interval, y, rect);

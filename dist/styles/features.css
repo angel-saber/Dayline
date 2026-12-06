@@ -4028,3 +4028,44 @@ body.month-dragging .commitments-launch {
   outline: 1px dashed var(--green);
   outline-offset: -1px;
 }
+
+.note-search-bar {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.note-search-bar input,
+.note-search-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-search-dialog {
+  width: min(720px, calc(100% - 24px));
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.note-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note-search-results {
+  display: grid;
+  gap: 8px;
+}
+
+.note-search-result {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  padding: 12px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
