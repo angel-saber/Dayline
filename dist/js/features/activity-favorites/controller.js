@@ -1,4 +1,4 @@
-import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
+import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
 export const FAVORITES_KEY = 'dayline.activity-favorites.v1';
 export function validFavorites(value) {
   if (

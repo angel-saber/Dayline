@@ -1,7 +1,7 @@
-import { copyRenderedNote } from './clipboard.js?v=9d1fc3d300ea';
-import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
-import { indentLevel } from './formatting/indents.js?v=9d1fc3d300ea';
-import { renderFormatted } from './formatting/format.js?v=9d1fc3d300ea';
+import { copyRenderedNote } from './clipboard.js?v=ddf5fcbc24a9';
+import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
+import { indentLevel } from './formatting/indents.js?v=ddf5fcbc24a9';
+import { renderFormatted } from './formatting/format.js?v=ddf5fcbc24a9';
 const copyHandlers = new WeakMap();
 // Render line controls beside text; never nest a checkbox inside an edit button.
 export function renderNoteLines(
