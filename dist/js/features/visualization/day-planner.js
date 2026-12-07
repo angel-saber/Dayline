@@ -1,7 +1,7 @@
-import { node } from '../../shared/dom.js?v=d6fb36f68580';
-import { offsetDay, parseDay, timeLabel } from '../../shared/dates.js?v=d6fb36f68580';
-import { noteTasks } from '../notes/formatting/tasks.js?v=d6fb36f68580';
-import { buildDayReview, calendarLabel, planningTimeLabel } from './day-review.js?v=d6fb36f68580';
+import { node } from '../../shared/dom.js?v=02d1437dc5f1';
+import { offsetDay, parseDay, timeLabel } from '../../shared/dates.js?v=02d1437dc5f1';
+import { noteTasks } from '../notes/formatting/tasks.js?v=02d1437dc5f1';
+import { buildDayReview, calendarLabel, planningTimeLabel } from './day-review.js?v=02d1437dc5f1';
 
 const periods = ['Morning', 'Afternoon', 'Evening'];
 const periodOf = (note) =>

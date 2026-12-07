@@ -1,4 +1,4 @@
-import { node } from '../../shared/dom.js?v=d6fb36f68580';
+import { node } from '../../shared/dom.js?v=02d1437dc5f1';
 const KEY = 'dayline.list-layout.v1';
 export function readLayout(view, storage = globalThis.localStorage) {
   try {
