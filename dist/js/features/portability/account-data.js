@@ -1,6 +1,6 @@
-import { validState } from '../../shared/storage.js?v=8bc19965a570';
-import { validateAccountId } from '../../shared/account-id.js?v=8bc19965a570';
-import { validatePreferences } from '../accounts/preferences-sync.js?v=8bc19965a570';
+import { validState } from '../../shared/storage.js?v=61ebd849ebbe';
+import { validateAccountId } from '../../shared/account-id.js?v=61ebd849ebbe';
+import { validatePreferences } from '../accounts/preferences-sync.js?v=61ebd849ebbe';
 
 // A migration format, not a session, identity proof, or purchase receipt.
 // Explicitly pick fields; never serialize an auth/provider response wholesale.

@@ -1,4 +1,4 @@
-import { renderScore } from './music.js?v=8bc19965a570';
+import { renderScore } from './music.js?v=61ebd849ebbe';
 // Original copy for creative practice; user writing is never restyled or rewritten.
 export default {
   commitmentPalette: {

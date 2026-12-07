@@ -1,9 +1,9 @@
-import { node } from '../../shared/dom.js?v=8bc19965a570';
-import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=8bc19965a570';
-import { untimedLabel } from '../../shared/schedule.js?v=8bc19965a570';
-import { noteTasks } from '../notes/formatting/tasks.js?v=8bc19965a570';
-import { renderNoteLines } from '../notes/render.js?v=8bc19965a570';
-import { noteTitle } from './model.js?v=8bc19965a570';
+import { node } from '../../shared/dom.js?v=61ebd849ebbe';
+import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=61ebd849ebbe';
+import { untimedLabel } from '../../shared/schedule.js?v=61ebd849ebbe';
+import { noteTasks } from '../notes/formatting/tasks.js?v=61ebd849ebbe';
+import { renderNoteLines } from '../notes/render.js?v=61ebd849ebbe';
+import { noteTitle } from './model.js?v=61ebd849ebbe';
 
 export const WEEK_MODES = [
   ['schedule', 'Schedule'],
@@ -62,11 +62,19 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
       day: 'numeric',
     });
     const header = node('div', 'current-week-day-header');
+    const startTime = node('input');
+    startTime.type = 'time';
+    startTime.value = '09:00';
+    startTime.setAttribute('aria-label', `New appointment time for ${label}`);
     header.append(
       node('h3', '', label),
       button(
         '+',
-        () =>
+        () => {
+          if (mode === 'schedule' && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(startTime.value)) {
+            startTime.focus();
+            return;
+          }
           actions.edit(
             {
               date,
@@ -74,8 +82,13 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
                 id: crypto.randomUUID(),
                 title: '',
                 text: '',
-                minute: 0,
-                allDay: true,
+                minute:
+                  mode === 'schedule'
+                    ? startTime.value
+                        .split(':')
+                        .reduce((hours, minutes) => Number(hours) * 60 + Number(minutes))
+                    : 0,
+                allDay: mode !== 'schedule',
                 done: false,
                 task: false,
                 ...(mode === 'free' ? { dailyFree: true } : {}),
@@ -83,11 +96,18 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
             },
             null,
             true,
-          ),
+          );
+        },
         `Add ${mode === 'free' ? 'journal entry' : 'note'} for ${label}`,
       ),
     );
     const content = node('div', 'current-week-day-content');
+    if (mode === 'tasks') content.classList.add('week-task-deck');
+    if (mode === 'schedule') {
+      const timeControl = node('label', 'week-add-time', 'Add at');
+      timeControl.append(startTime);
+      day.append(header, timeControl);
+    } else day.append(header);
     content.tabIndex = 0;
     content.setAttribute('role', 'region');
     content.setAttribute(
@@ -99,16 +119,22 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
       const item = { date, entry };
       const card = node('article', 'current-week-note');
       card.classList.toggle('done', !!entry.done);
-      card.append(button(noteTitle(entry), () => actions.edit(item)));
-      if (mode === 'schedule')
+      if (mode === 'schedule') {
+        card.classList.add('week-schedule-card');
         card.append(
           node(
             'span',
-            'field-hint',
-            entry.allDay ? untimedLabel(entry) : timeLabel(entry.minute, state.settings.clock),
+            'week-time',
+            entry.allDay
+              ? untimedLabel(entry) + ' · Anytime'
+              : timeLabel(entry.minute, state.settings.clock),
           ),
         );
-      else {
+      }
+      const title = button(noteTitle(entry), () => actions.edit(item));
+      title.classList.add('week-card-title');
+      card.append(title);
+      if (mode !== 'schedule') {
         const body = node('div', 'current-week-note-body');
         renderNoteLines(
           body,
@@ -123,11 +149,22 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
         card.append(body);
       }
       const tools = node('div', 'current-week-note-tools');
-      tools.append(
-        button(entry.done ? 'Reopen' : 'Done', () => actions.complete(item)),
+      const done = button(
+        entry.done ? 'Reopen' : 'Done',
+        () => actions.complete(item),
+        `${entry.done ? 'Reopen' : 'Complete'} ${noteTitle(entry)}`,
+      );
+      done.classList.add('week-done');
+      const menu = node('details', 'week-card-menu');
+      const summary = node('summary', '', '⋯');
+      summary.setAttribute('aria-label', `Actions for ${noteTitle(entry)}`);
+      menu.append(
+        summary,
+        button('Edit', () => actions.edit(item)),
+        button('Move / time', () => actions.reschedule(item)),
         button('Delete', () => actions.remove(item)),
       );
-      if (mode === 'schedule') tools.append(button('Time', () => actions.reschedule(item)));
+      tools.append(done, menu);
       card.append(tools);
       content.append(card);
     }
@@ -143,7 +180,49 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
               : 'Nothing planned.',
         ),
       );
-    day.append(header, content);
+    day.append(content);
+    if (mode === 'tasks' && notes.length) {
+      const navigation = node('div', 'week-deck-nav');
+      const count = node('span', 'field-hint');
+      count.setAttribute('aria-live', 'polite');
+      let index = 0;
+      function sync() {
+        count.textContent = `${index + 1} / ${notes.length}`;
+        previous.disabled = index === 0;
+        next.disabled = index === notes.length - 1;
+      }
+      function move(delta) {
+        index = Math.max(0, Math.min(notes.length - 1, index + delta));
+        const card = content.children[index];
+        if (card.scrollIntoView)
+          card.scrollIntoView({
+            behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+              ? 'instant'
+              : 'smooth',
+            block: 'nearest',
+            inline: 'start',
+          });
+        sync();
+      }
+      const previous = button('‹', () => move(-1), `Previous card for ${label}`);
+      const next = button('›', () => move(1), `Next card for ${label}`);
+      navigation.append(previous, count, next);
+      content.addEventListener('scroll', () => {
+        if (!content.clientWidth) return;
+        index = Math.max(
+          0,
+          Math.min(notes.length - 1, Math.round(content.scrollLeft / content.clientWidth)),
+        );
+        sync();
+      });
+      content.addEventListener('keydown', (event) => {
+        if (event.target !== content || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+      });
+      sync();
+      day.append(navigation);
+    }
     grid.append(day);
   }
   return section;

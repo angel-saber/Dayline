@@ -1,7 +1,7 @@
-import { segments, HIGHLIGHTS } from '../notes/formatting/format.js?v=8bc19965a570';
-import { detectedLinks, safeLink } from '../notes/formatting/links.js?v=8bc19965a570';
-import { noteTasks } from '../notes/formatting/tasks.js?v=8bc19965a570';
-import { indentLevel } from '../notes/formatting/indents.js?v=8bc19965a570';
+import { segments, HIGHLIGHTS } from '../notes/formatting/format.js?v=61ebd849ebbe';
+import { detectedLinks, safeLink } from '../notes/formatting/links.js?v=61ebd849ebbe';
+import { noteTasks } from '../notes/formatting/tasks.js?v=61ebd849ebbe';
+import { indentLevel } from '../notes/formatting/indents.js?v=61ebd849ebbe';
 
 export function escapeHtml(text) {
   return String(text).replace(
