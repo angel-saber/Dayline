@@ -3,29 +3,29 @@ import {
   writeNoteClipboard,
   readNoteClipboard,
   pasteNoteFragment,
-} from './clipboard.js?v=61ebd849ebbe';
-import { node as element } from '../../shared/dom.js?v=61ebd849ebbe';
+} from './clipboard.js?v=78569282bb65';
+import { node as element } from '../../shared/dom.js?v=78569282bb65';
 import {
   applyIndent,
   editIndents,
   indentLevel,
   MAX_INDENT,
-} from './formatting/indents.js?v=61ebd849ebbe';
+} from './formatting/indents.js?v=78569282bb65';
 import {
   prepareUploadFiles,
   reviewCompression,
-} from '../attachments/file-compression.js?v=61ebd849ebbe';
-import { addFiles, attachmentList } from '../attachments/attachments.js?v=61ebd849ebbe';
-import { typeChips, noteTags } from './note-types.js?v=61ebd849ebbe';
-import { safeLink } from './formatting/links.js?v=61ebd849ebbe';
-import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=61ebd849ebbe';
+} from '../attachments/file-compression.js?v=78569282bb65';
+import { addFiles, attachmentList } from '../attachments/attachments.js?v=78569282bb65';
+import { typeChips, noteTags } from './note-types.js?v=78569282bb65';
+import { safeLink } from './formatting/links.js?v=78569282bb65';
+import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=78569282bb65';
 import {
   HIGHLIGHTS,
   renderFormatted,
   editFormat,
   setLink,
-} from './formatting/format.js?v=61ebd849ebbe';
-import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=61ebd849ebbe';
+} from './formatting/format.js?v=78569282bb65';
+import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=78569282bb65';
 import {
   recognizeBullets,
   replaceText,
@@ -34,7 +34,7 @@ import {
   applyCheckbox,
   checkTask,
   selectionStyle,
-} from './editor-state.js?v=61ebd849ebbe';
+} from './editor-state.js?v=78569282bb65';
 
 const makeButton = (text, label, action) => {
   const el = element('button', '', text);

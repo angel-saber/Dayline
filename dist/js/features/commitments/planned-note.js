@@ -1,4 +1,4 @@
-import { bucket } from '../../shared/schedule.js?v=61ebd849ebbe';
+import { bucket } from '../../shared/schedule.js?v=78569282bb65';
 // Older dragged plans had no ID link. Only recognize an unchanged title/body pair.
 export function plannedCommitmentNote(notes, practice, minute, interval) {
   return (
