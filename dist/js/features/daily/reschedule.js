@@ -1,4 +1,4 @@
-import { moveToDay } from '../monthly/model.js?v=52e71abde818';
+import { moveToDay } from '../monthly/model.js?v=a44b7e392d73';
 
 export function rescheduleNote(days, source, id, target, time) {
   if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error('Choose a valid time.');

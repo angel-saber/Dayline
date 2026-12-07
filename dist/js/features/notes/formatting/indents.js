@@ -1,5 +1,5 @@
-import { selectedLines } from './bullets.js?v=52e71abde818';
-import { editTasks, validTasks } from './tasks.js?v=52e71abde818';
+import { selectedLines } from './bullets.js?v=a44b7e392d73';
+import { editTasks, validTasks } from './tasks.js?v=a44b7e392d73';
 export const MAX_INDENT = 8;
 export const indentLevel = (indents = [], start) =>
   indents.find((item) => item.start === start)?.level || 0;
