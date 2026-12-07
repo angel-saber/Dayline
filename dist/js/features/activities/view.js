@@ -1,8 +1,8 @@
-import { node as el } from '../../shared/dom.js?v=52d212cf1cd2';
-import { weekStart } from '../monthly/weekly-model.js?v=52d212cf1cd2';
-import { dimensions, breathingFrame, compassTitle, compassDates } from './model.js?v=52d212cf1cd2';
-import { activityCatalog, activityFields } from './catalog.js?v=52d212cf1cd2';
-import { dayKey } from '../../shared/schedule.js?v=52d212cf1cd2';
+import { node as el } from '../../shared/dom.js?v=52e71abde818';
+import { weekStart } from '../monthly/weekly-model.js?v=52e71abde818';
+import { dimensions, breathingFrame, compassTitle, compassDates } from './model.js?v=52e71abde818';
+import { activityCatalog, activityFields } from './catalog.js?v=52e71abde818';
+import { dayKey } from '../../shared/schedule.js?v=52e71abde818';
 
 const button = (text, fn, cls = 'secondary') => {
   const b = el('button', cls, text);

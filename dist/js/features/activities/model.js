@@ -1,7 +1,7 @@
-import { validYearlySource } from '../yearly/model.js?v=52d212cf1cd2';
-import { weekStart } from '../monthly/weekly-model.js?v=52d212cf1cd2';
-import { activityCatalog, activityFields, lifeDimensions } from './catalog.js?v=52d212cf1cd2';
-import { dayKey, bucket, offsetDay } from '../../shared/schedule.js?v=52d212cf1cd2';
+import { validYearlySource } from '../yearly/model.js?v=52e71abde818';
+import { weekStart } from '../monthly/weekly-model.js?v=52e71abde818';
+import { activityCatalog, activityFields, lifeDimensions } from './catalog.js?v=52e71abde818';
+import { dayKey, bucket, offsetDay } from '../../shared/schedule.js?v=52e71abde818';
 export const dimensions = [
   {
     key: 'work',

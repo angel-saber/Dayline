@@ -1,10 +1,10 @@
-import { dayOverview } from '../daily/overview.js?v=52d212cf1cd2';
-import { node } from '../../shared/dom.js?v=52d212cf1cd2';
-import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=52d212cf1cd2';
-import { untimedLabel } from '../../shared/schedule.js?v=52d212cf1cd2';
-import { noteTasks } from '../notes/formatting/tasks.js?v=52d212cf1cd2';
-import { renderNoteLines } from '../notes/render.js?v=52d212cf1cd2';
-import { noteTitle } from './model.js?v=52d212cf1cd2';
+import { dayOverview } from '../daily/overview.js?v=52e71abde818';
+import { node } from '../../shared/dom.js?v=52e71abde818';
+import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=52e71abde818';
+import { untimedLabel } from '../../shared/schedule.js?v=52e71abde818';
+import { noteTasks } from '../notes/formatting/tasks.js?v=52e71abde818';
+import { renderNoteLines } from '../notes/render.js?v=52e71abde818';
+import { noteTitle } from './model.js?v=52e71abde818';
 
 export const WEEK_MODES = [
   ['schedule', 'Schedule'],

@@ -1,4 +1,4 @@
-import { node } from '../../shared/dom.js?v=52d212cf1cd2';
+import { node } from '../../shared/dom.js?v=52e71abde818';
 export const SUMMARY_PREFERENCES_KEY = 'dayline.summary-display.v1';
 export const SUMMARY_PREFERENCES_EVENT = 'dayline:summary-preferences';
 export const DEFAULT_SUMMARY_PREFERENCES = Object.freeze({

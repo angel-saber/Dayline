@@ -1,10 +1,10 @@
-import { layoutToggle, readLayout } from '../lists/preferences.js?v=52d212cf1cd2';
-import { listItems } from '../lists/model.js?v=52d212cf1cd2';
-import { cardList } from '../lists/view.js?v=52d212cf1cd2';
-import { readLife } from './life/model.js?v=52d212cf1cd2';
-import { createLifePlanner } from './life/view.js?v=52d212cf1cd2';
-import { node } from '../../shared/dom.js?v=52d212cf1cd2';
-import { dayKey } from '../../shared/dates.js?v=52d212cf1cd2';
+import { layoutToggle, readLayout } from '../lists/preferences.js?v=52e71abde818';
+import { listItems } from '../lists/model.js?v=52e71abde818';
+import { cardList } from '../lists/view.js?v=52e71abde818';
+import { readLife } from './life/model.js?v=52e71abde818';
+import { createLifePlanner } from './life/view.js?v=52e71abde818';
+import { node } from '../../shared/dom.js?v=52e71abde818';
+import { dayKey } from '../../shared/dates.js?v=52e71abde818';
 import {
   validYearly,
   DIMENSIONS,
@@ -12,7 +12,7 @@ import {
   yearPosition,
   yearRecords,
   linkedNotes,
-} from './model.js?v=52d212cf1cd2';
+} from './model.js?v=52e71abde818';
 
 const button = (text, action, className = 'secondary') => {
   const item = node('button', className, text);
