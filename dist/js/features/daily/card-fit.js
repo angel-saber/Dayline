@@ -1,11 +1,17 @@
 export function fitDailyCards(grid, width, height) {
   const count = grid.children.length;
   if (!count || width <= 0 || height <= 0) return;
-  const maxColumns = Math.max(1, Math.floor((width + 4) / 110));
-  const rowsAtComfortableSize = Math.max(1, Math.floor((height + 4) / 36));
+  const commitmentCards = grid.classList?.contains('commitments-list');
+  const targetHeight = commitmentCards ? 44 : 36;
+  const minWidth = commitmentCards ? 150 : 110;
+  const maxColumns = Math.max(1, Math.floor((width + 4) / minWidth));
+  const rowsAtComfortableSize = Math.max(1, Math.floor((height + 4) / (targetHeight + 4)));
   const columns = Math.min(maxColumns, Math.max(1, Math.ceil(count / rowsAtComfortableSize)));
   const rows = Math.ceil(count / columns);
-  const rowHeight = Math.min(36, Math.max(0, (height - (rows - 1) * 4) / rows));
+  const available = Math.max(0, (height - (rows - 1) * 4) / rows);
+  const rowHeight = commitmentCards
+    ? Math.max(44, Math.min(56, available))
+    : Math.min(36, available);
   grid.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
   grid.style.gridAutoRows = rowHeight + 'px';
 }

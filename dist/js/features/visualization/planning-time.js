@@ -1,4 +1,4 @@
-import { dayKey, offsetDay } from '../../shared/dates.js?v=ddf5fcbc24a9';
+import { dayKey, offsetDay } from '../../shared/dates.js?v=24167d544bab';
 
 export function planningClock(now, hours) {
   const minute = now.getHours() * 60 + now.getMinutes();

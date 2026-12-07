@@ -7122,6 +7122,100 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
   }
 }
 
+/* Reset the full-card button spacing inside the compact commitment grid. */
+#daily-commitments-section:not([data-expanded]) .commitment-row {
+  min-height: 44px;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  padding: 5px 7px;
+  align-items: center;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-row > .commitment-start {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-controls {
+  position: static;
+  margin: 0;
+  padding: 0;
+  width: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-complete {
+  box-sizing: border-box;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-complete::after {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 1;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-row.commitment-done {
+  background: var(--soft);
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-composer {
+  margin-top: 7px;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-composer > summary {
+  padding: 7px 8px;
+  font-size: 12px;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-preferences {
+  margin-top: 7px;
+  padding-top: 7px;
+}
+
+#daily-commitments-section:not([data-expanded]) {
+  overflow-y: auto;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitments-list {
+  flex-shrink: 0;
+}
+
 
 :root[data-layout='astronaut'] body {
   background-image:

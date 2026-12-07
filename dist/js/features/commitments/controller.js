@@ -1,12 +1,12 @@
-import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=ddf5fcbc24a9';
-import { commitmentTimelineDrag } from './timeline-drag.js?v=ddf5fcbc24a9';
-import { commitmentColors } from './colors.js?v=ddf5fcbc24a9';
+import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=24167d544bab';
+import { commitmentTimelineDrag } from './timeline-drag.js?v=24167d544bab';
+import { commitmentColors } from './colors.js?v=24167d544bab';
 import {
   commitmentRecords,
   commitmentToken,
   importDeviceCommitments,
-} from './account-state.js?v=ddf5fcbc24a9';
-import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=ddf5fcbc24a9';
+} from './account-state.js?v=24167d544bab';
+import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=24167d544bab';
 import {
   readAwakeHours,
   awakeMinutes,
@@ -15,11 +15,11 @@ import {
   assertCommitmentBudget,
   AWAKE_HOURS_EVENT,
   AWAKE_HOURS_KEY,
-} from '../settings/awake-hours.js?v=ddf5fcbc24a9';
-import { readTiming } from '../focus/timing.js?v=ddf5fcbc24a9';
-import { dayKey } from '../../shared/dates.js?v=ddf5fcbc24a9';
-import { bucket } from '../../shared/schedule.js?v=ddf5fcbc24a9';
-import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=ddf5fcbc24a9';
+} from '../settings/awake-hours.js?v=24167d544bab';
+import { readTiming } from '../focus/timing.js?v=24167d544bab';
+import { dayKey } from '../../shared/dates.js?v=24167d544bab';
+import { bucket } from '../../shared/schedule.js?v=24167d544bab';
+import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=24167d544bab';
 import {
   COMMITMENT_STATE_KEY,
   DURATION_PRESETS,
@@ -33,14 +33,14 @@ import {
   acknowledgePenalty,
   changeItems,
   pendingCommitments,
-} from './game.js?v=ddf5fcbc24a9';
-import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
+} from './game.js?v=24167d544bab';
+import { node } from '../../shared/dom.js?v=24167d544bab';
 import {
   COMMITMENTS_KEY,
   SUGGESTIONS,
   validCommitments,
   practiceProgress,
-} from './model.js?v=ddf5fcbc24a9';
+} from './model.js?v=24167d544bab';
 function button(text, action, kind = 'secondary') {
   const b = node('button', kind, text);
   b.type = 'button';
@@ -596,6 +596,7 @@ export function setupCommitments({
         },
         'commitment-start',
       );
+      start.title = item.title;
       start.setAttribute('aria-label', `Start ${item.minutes}-minute practice: ${item.title}`);
       row.append(start, ...(done ? [node('strong', '', 'Done today')] : []));
       const info = node('div', 'commitment-card-info');
