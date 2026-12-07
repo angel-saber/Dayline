@@ -1,4 +1,4 @@
-import { validCommitmentState } from './game.js?v=b7353f70f8ae';
+import { validCommitmentState } from './game.js?v=4c09e4e758d4';
 export const COMMITMENT_DATE = '1900-01-01';
 export function commitmentRecords(days, all = false) {
   return (days[COMMITMENT_DATE] || [])
