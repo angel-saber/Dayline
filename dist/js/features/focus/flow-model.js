@@ -1,5 +1,5 @@
-import { flowtimeBreak } from './timing.js?v=ddf5fcbc24a9';
-import { validTags, categoryLabel } from '../notes/note-types.js?v=ddf5fcbc24a9';
+import { flowtimeBreak } from './timing.js?v=24167d544bab';
+import { validTags, categoryLabel } from '../notes/note-types.js?v=24167d544bab';
 export const BREATHS = [
   ['possibility', 'perfection'],
   ['courage', 'judgment'],

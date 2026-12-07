@@ -1,2 +1,2 @@
 // Compatibility exports; the standalone audio feature owns soundtrack dispatch.
-export { musicProfile, musicLength, renderMusic } from '../focus-audio/music.js?v=ddf5fcbc24a9';
+export { musicProfile, musicLength, renderMusic } from '../focus-audio/music.js?v=24167d544bab';

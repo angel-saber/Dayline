@@ -1,4 +1,4 @@
-import { node } from './dom.js?v=ddf5fcbc24a9';
+import { node } from './dom.js?v=24167d544bab';
 export function downloadText(text, filename, type = 'application/json') {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const link = node('a');

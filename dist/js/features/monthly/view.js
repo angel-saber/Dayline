@@ -1,13 +1,13 @@
-import { currentWeek as buildCurrentWeek } from './current-week.js?v=ddf5fcbc24a9';
-import { layoutToggle, readLayout } from '../lists/preferences.js?v=ddf5fcbc24a9';
-import { listItems } from '../lists/model.js?v=ddf5fcbc24a9';
-import { cardList } from '../lists/view.js?v=ddf5fcbc24a9';
-import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=ddf5fcbc24a9';
-import { summarySource, summarizePeriod } from '../summaries/model.js?v=ddf5fcbc24a9';
-import { createPeriodSummary } from '../summaries/view.js?v=ddf5fcbc24a9';
-import { openExpandedDay } from './expanded-day.js?v=ddf5fcbc24a9';
-import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
-import { createWeeklySection } from './weekly-notes.js?v=ddf5fcbc24a9';
+import { currentWeek as buildCurrentWeek } from './current-week.js?v=24167d544bab';
+import { layoutToggle, readLayout } from '../lists/preferences.js?v=24167d544bab';
+import { listItems } from '../lists/model.js?v=24167d544bab';
+import { cardList } from '../lists/view.js?v=24167d544bab';
+import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=24167d544bab';
+import { summarySource, summarizePeriod } from '../summaries/model.js?v=24167d544bab';
+import { createPeriodSummary } from '../summaries/view.js?v=24167d544bab';
+import { openExpandedDay } from './expanded-day.js?v=24167d544bab';
+import { node } from '../../shared/dom.js?v=24167d544bab';
+import { createWeeklySection } from './weekly-notes.js?v=24167d544bab';
 import {
   NOTE_TYPES,
   categoryOptions,
@@ -17,11 +17,11 @@ import {
   typeBadge,
   noteTags,
   categoryLabel,
-} from '../notes/note-types.js?v=ddf5fcbc24a9';
-import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=ddf5fcbc24a9';
-import { dateActions } from './date-actions.js?v=ddf5fcbc24a9';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=ddf5fcbc24a9';
-import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=ddf5fcbc24a9';
+} from '../notes/note-types.js?v=24167d544bab';
+import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=24167d544bab';
+import { dateActions } from './date-actions.js?v=24167d544bab';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=24167d544bab';
+import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=24167d544bab';
 
 const button = (text, label, action) => {
   const el = node('button', '', text);

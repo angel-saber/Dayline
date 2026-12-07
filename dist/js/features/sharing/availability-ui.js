@@ -1,14 +1,14 @@
-import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
-import { availableHours, hourInput } from '../settings/available-hours.js?v=ddf5fcbc24a9';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=ddf5fcbc24a9';
-import { scopeRange } from '../bulk/model.js?v=ddf5fcbc24a9';
+import { node } from '../../shared/dom.js?v=24167d544bab';
+import { availableHours, hourInput } from '../settings/available-hours.js?v=24167d544bab';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=24167d544bab';
+import { scopeRange } from '../bulk/model.js?v=24167d544bab';
 import {
   emptyIntervals,
   availabilityText,
   mergeAvailability,
   validTimeZone,
-} from './availability-model.js?v=ddf5fcbc24a9';
-import { emailNoteUrl } from './share-note.js?v=ddf5fcbc24a9';
+} from './availability-model.js?v=24167d544bab';
+import { emailNoteUrl } from './share-note.js?v=24167d544bab';
 
 const button = (text, fn, cls = 'secondary') => {
   const el = node('button', cls, text);

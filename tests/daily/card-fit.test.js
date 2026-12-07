@@ -20,3 +20,16 @@ test('card fitting keeps every row inside the available height as counts and wid
     }
   }
 });
+
+test('commitment cards retain enough height for two title lines and a complete check control', () => {
+  const grid = {
+    children: Array(8),
+    classList: { contains: (name) => name === 'commitments-list' },
+    style: {},
+  };
+  fitDailyCards(grid, 360, 200);
+  assert.ok(parseFloat(grid.style.gridAutoRows) >= 44);
+  assert.match(grid.style.gridTemplateColumns, /repeat\(2,/);
+  fitDailyCards(grid, 160, 100);
+  assert.ok(parseFloat(grid.style.gridAutoRows) >= 44);
+});

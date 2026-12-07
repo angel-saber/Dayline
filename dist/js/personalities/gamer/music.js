@@ -1,4 +1,4 @@
-import { scoreTools } from '../score-tools.js?v=ddf5fcbc24a9';
+import { scoreTools } from '../score-tools.js?v=24167d544bab';
 // Next Level: an original, warm adventure-electronic loop. No borrowed themes.
 export function renderScore(data, rate) {
   if (!data.length || rate <= 0) return;

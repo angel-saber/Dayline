@@ -1,10 +1,10 @@
-import zen from './zen/index.js?v=ddf5fcbc24a9';
-import builder from './builder/index.js?v=ddf5fcbc24a9';
-import founder from './founder/index.js?v=ddf5fcbc24a9';
-import poet from './poet/index.js?v=ddf5fcbc24a9';
-import astronaut from './astronaut/index.js?v=ddf5fcbc24a9';
-import gamer from './gamer/index.js?v=ddf5fcbc24a9';
-import { DEFAULT_COPY } from './default-copy.js?v=ddf5fcbc24a9';
+import zen from './zen/index.js?v=24167d544bab';
+import builder from './builder/index.js?v=24167d544bab';
+import founder from './founder/index.js?v=24167d544bab';
+import poet from './poet/index.js?v=24167d544bab';
+import astronaut from './astronaut/index.js?v=24167d544bab';
+import gamer from './gamer/index.js?v=24167d544bab';
+import { DEFAULT_COPY } from './default-copy.js?v=24167d544bab';
 
 export const PERSONALITIES = Object.freeze({ zen, builder, founder, poet, astronaut, gamer });
 export const PERSONALITY_IDS = Object.freeze(Object.keys(PERSONALITIES));

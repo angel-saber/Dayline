@@ -1,5 +1,5 @@
-import { dayKey, offsetDay } from '../../shared/dates.js?v=ddf5fcbc24a9';
-import { rescheduleNote } from '../daily/reschedule.js?v=ddf5fcbc24a9';
+import { dayKey, offsetDay } from '../../shared/dates.js?v=24167d544bab';
+import { rescheduleNote } from '../daily/reschedule.js?v=24167d544bab';
 export const EXPERIMENT_KEY = 'dayline.adjust-my-day.enabled.v1';
 export function enabled(storage = globalThis.localStorage) {
   try {

@@ -1,6 +1,6 @@
-import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
-import { timeLabel } from '../../shared/dates.js?v=ddf5fcbc24a9';
-import { untimedLabel } from '../../shared/schedule.js?v=ddf5fcbc24a9';
+import { node } from '../../shared/dom.js?v=24167d544bab';
+import { timeLabel } from '../../shared/dates.js?v=24167d544bab';
+import { untimedLabel } from '../../shared/schedule.js?v=24167d544bab';
 
 export function dayOverview({
   notes,
