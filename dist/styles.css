@@ -7348,6 +7348,67 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
   min-height: min-content;
 }
 
+/* Content-sized commitment rows reserve their own space above the form controls. */
+#daily-commitments-section:not([data-expanded]) .commitments-list {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  grid-auto-rows: minmax(44px, auto);
+  align-content: start;
+  align-items: stretch;
+  gap: 5px;
+  overflow: visible;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-row {
+  height: auto;
+  min-height: 44px;
+  align-self: stretch;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-row > .commitment-start {
+  display: block;
+  -webkit-line-clamp: unset;
+  max-height: none;
+  overflow: visible;
+  white-space: normal;
+}
+
+#daily-commitments-section:not([data-expanded]) .commitment-composer,
+#daily-commitments-section:not([data-expanded]) .commitment-preferences,
+#daily-commitments-section:not([data-expanded]) .commitment-list-heading,
+#daily-commitments-section:not([data-expanded]) .shortcuts-header {
+  flex-shrink: 0;
+}
+
+#daily-commitments-section:not([data-expanded]) {
+  min-height: min-content;
+}
+
+/* Let a content-heavy panel enlarge its row instead of painting over the next row. */
+@media (min-width: 701px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    height: auto;
+    min-height: var(--daily-dashboard-height, calc(100dvh - 260px));
+    grid-template-rows: minmax(min-content, 2fr) minmax(min-content, 3fr);
+  }
+}
+
+@media (min-width: 1101px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    grid-template-rows: minmax(min-content, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    height: auto;
+    min-height: var(--daily-dashboard-height, calc(100dvh - 260px));
+    grid-template-rows: repeat(4, minmax(min-content, auto));
+  }
+}
+
 
 :root[data-layout='astronaut'] body {
   background-image:

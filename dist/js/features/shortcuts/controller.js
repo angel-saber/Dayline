@@ -1,10 +1,10 @@
-import { node } from '../../shared/dom.js?v=52e71abde818';
+import { node } from '../../shared/dom.js?v=a44b7e392d73';
 import {
   SHORTCUTS_KEY,
   DEFAULT_SHORTCUTS,
   shortcutValues,
   validShortcuts,
-} from './model.js?v=52e71abde818';
+} from './model.js?v=a44b7e392d73';
 const button = (label, action, className = 'secondary') => {
   const el = node('button', className, label);
   el.type = 'button';

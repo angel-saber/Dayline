@@ -1,2 +1,2 @@
 // Compatibility entry point; the registry owns the supported IDs.
-export { PERSONALITY_IDS } from './index.js?v=52e71abde818';
+export { PERSONALITY_IDS } from './index.js?v=a44b7e392d73';

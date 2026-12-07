@@ -1,4 +1,4 @@
-import { scoreTools } from '../score-tools.js?v=52e71abde818';
+import { scoreTools } from '../score-tools.js?v=a44b7e392d73';
 // Orbital Drift: suspended harmony, patient signals and a soft, shared pulse.
 export function renderScore(data, rate) {
   if (!data.length || rate <= 0) return;

@@ -1,7 +1,7 @@
-import { editIndents, indentLevel } from './formatting/indents.js?v=52e71abde818';
-import { editBullets, selectedLines } from './formatting/bullets.js?v=52e71abde818';
-import { segments, toggleFormat, editFormat } from './formatting/format.js?v=52e71abde818';
-import { lineRange, editTasks } from './formatting/tasks.js?v=52e71abde818';
+import { editIndents, indentLevel } from './formatting/indents.js?v=a44b7e392d73';
+import { editBullets, selectedLines } from './formatting/bullets.js?v=a44b7e392d73';
+import { segments, toggleFormat, editFormat } from './formatting/format.js?v=a44b7e392d73';
+import { lineRange, editTasks } from './formatting/tasks.js?v=a44b7e392d73';
 
 export function replaceText(state, start, end, text, typingStyle) {
   const next = state.text.slice(0, start) + text + state.text.slice(end);

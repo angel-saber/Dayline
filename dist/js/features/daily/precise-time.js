@@ -1,5 +1,5 @@
-import { node } from '../../shared/dom.js?v=52e71abde818';
-import { timeLabel } from '../../shared/dates.js?v=52e71abde818';
+import { node } from '../../shared/dom.js?v=a44b7e392d73';
+import { timeLabel } from '../../shared/dates.js?v=a44b7e392d73';
 // The gutter's displayed start/end bounds define time, independent of page scroll.
 export function minuteAtPosition(start, interval, y, { top, height }) {
   if (
