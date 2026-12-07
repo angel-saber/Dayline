@@ -1,16 +1,16 @@
-import { node } from '../../shared/dom.js?v=02d1437dc5f1';
-import { bindFileDrop } from '../attachments/attachments.js?v=02d1437dc5f1';
-import { weeklyNotes, weekStart } from './weekly-model.js?v=02d1437dc5f1';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=02d1437dc5f1';
+import { node } from '../../shared/dom.js?v=abd8c6e611a3';
+import { bindFileDrop } from '../attachments/attachments.js?v=abd8c6e611a3';
+import { weeklyNotes, weekStart } from './weekly-model.js?v=abd8c6e611a3';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=abd8c6e611a3';
 import {
   availableHours,
   hourInput,
   inputMinute,
-} from '../settings/available-hours.js?v=02d1437dc5f1';
-import { createNoteEditor } from '../notes/note-editor.js?v=02d1437dc5f1';
-import { categoryOptions, tagBadges } from '../notes/note-types.js?v=02d1437dc5f1';
-import { openShareNote } from '../sharing/share-note.js?v=02d1437dc5f1';
-import { noteTitle } from './model.js?v=02d1437dc5f1';
+} from '../settings/available-hours.js?v=abd8c6e611a3';
+import { createNoteEditor } from '../notes/note-editor.js?v=abd8c6e611a3';
+import { categoryOptions, tagBadges } from '../notes/note-types.js?v=abd8c6e611a3';
+import { openShareNote } from '../sharing/share-note.js?v=abd8c6e611a3';
+import { noteTitle } from './model.js?v=abd8c6e611a3';
 
 const button = (text, fn, cls = 'secondary') => {
   const el = node('button', cls, text);

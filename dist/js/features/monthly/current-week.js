@@ -1,10 +1,10 @@
-import { dayOverview } from '../daily/overview.js?v=02d1437dc5f1';
-import { node } from '../../shared/dom.js?v=02d1437dc5f1';
-import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=02d1437dc5f1';
-import { untimedLabel } from '../../shared/schedule.js?v=02d1437dc5f1';
-import { noteTasks } from '../notes/formatting/tasks.js?v=02d1437dc5f1';
-import { renderNoteLines } from '../notes/render.js?v=02d1437dc5f1';
-import { noteTitle } from './model.js?v=02d1437dc5f1';
+import { dayOverview } from '../daily/overview.js?v=abd8c6e611a3';
+import { node } from '../../shared/dom.js?v=abd8c6e611a3';
+import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=abd8c6e611a3';
+import { untimedLabel } from '../../shared/schedule.js?v=abd8c6e611a3';
+import { noteTasks } from '../notes/formatting/tasks.js?v=abd8c6e611a3';
+import { renderNoteLines } from '../notes/render.js?v=abd8c6e611a3';
+import { noteTitle } from './model.js?v=abd8c6e611a3';
 
 export const WEEK_MODES = [
   ['schedule', 'Schedule'],
