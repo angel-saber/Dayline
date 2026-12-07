@@ -1,7 +1,7 @@
-import { node } from '../../shared/dom.js?v=78569282bb65';
-import { grouped, timeLabel } from '../../shared/schedule.js?v=78569282bb65';
-import { noteTitle } from './model.js?v=78569282bb65';
-import { tagBadges } from '../notes/note-types.js?v=78569282bb65';
+import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
+import { grouped, timeLabel } from '../../shared/schedule.js?v=9d1fc3d300ea';
+import { noteTitle } from './model.js?v=9d1fc3d300ea';
+import { tagBadges } from '../notes/note-types.js?v=9d1fc3d300ea';
 
 const button = (text, label, action, cls = '') => {
   const el = node('button', cls, text);

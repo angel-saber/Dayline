@@ -1,4 +1,4 @@
-import { offsetDay } from '../../shared/dates.js?v=78569282bb65';
+import { offsetDay } from '../../shared/dates.js?v=9d1fc3d300ea';
 export const itemKey = ({ date, entry }) => `${date}/${entry.id}`;
 export function listItems(days, view, period, legacyLifeLinks = []) {
   const first = view === 'monthly' ? `${period}-01` : `${period}-01-01`;

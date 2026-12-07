@@ -1,4 +1,4 @@
-import { renderScore } from './music.js?v=78569282bb65';
+import { renderScore } from './music.js?v=9d1fc3d300ea';
 // Approved Gamer copy. Saved user commitments and notes are never rewritten.
 export default {
   commitmentPalette: {
