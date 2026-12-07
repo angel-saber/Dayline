@@ -1,4 +1,4 @@
-import { VISUALIZATION_QUOTES } from './quotes.js?v=02d1437dc5f1';
+import { VISUALIZATION_QUOTES } from './quotes.js?v=abd8c6e611a3';
 export const VISUALIZATIONS = [
   [
     'good-day',

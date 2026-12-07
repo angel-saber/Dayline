@@ -1,5 +1,5 @@
-import { createCelebrationSound } from './celebration-sound.js?v=02d1437dc5f1';
-import { getPersonality } from './index.js?v=02d1437dc5f1';
+import { createCelebrationSound } from './celebration-sound.js?v=abd8c6e611a3';
+import { getPersonality } from './index.js?v=abd8c6e611a3';
 const KEY = 'dayline.effects.v1';
 const SOUND_KEY = 'dayline.celebration-sound.v1';
 const LEVELS = ['full', 'subtle', 'off'];

@@ -1,5 +1,5 @@
-import { oceanLayer, vowelPhrase, darkPulse } from './soundscape.js?v=02d1437dc5f1';
-import { scoreTools } from '../score-tools.js?v=02d1437dc5f1';
+import { oceanLayer, vowelPhrase, darkPulse } from './soundscape.js?v=abd8c6e611a3';
+import { scoreTools } from '../score-tools.js?v=abd8c6e611a3';
 // Undertow: original oceanic electronica with wordless synthesized vocal refrains.
 export function renderScore(data, rate) {
   if (!data.length || rate <= 0) return;

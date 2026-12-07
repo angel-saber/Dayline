@@ -1,8 +1,8 @@
 // Provider-neutral policy/ledger models for FUTURE server enforcement.
 // No checkout, admin endpoint, protected asset delivery, or paywall is enabled.
 // A browser flag, an imported file, and this evaluator are NOT proof of purchase.
-import { validateAccountId } from '../../shared/account-id.js?v=02d1437dc5f1';
-import { PERSONALITY_IDS } from '../../personalities/ids.js?v=02d1437dc5f1';
+import { validateAccountId } from '../../shared/account-id.js?v=abd8c6e611a3';
+import { PERSONALITY_IDS } from '../../personalities/ids.js?v=abd8c6e611a3';
 export { PERSONALITY_IDS };
 export const PAYMENTS_ENABLED = false;
 const validFeature = (value) => PERSONALITY_IDS.some((id) => value === `personality.${id}`);
