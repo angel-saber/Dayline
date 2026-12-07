@@ -1,4 +1,4 @@
-import { categoryLabel, noteTags } from '../notes/note-types.js?v=58ae6980b1d7';
+import { categoryLabel, noteTags } from '../notes/note-types.js?v=b7353f70f8ae';
 
 const normalize = (text) =>
   String(text || '')

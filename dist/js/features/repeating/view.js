@@ -1,8 +1,8 @@
-import { usFederalHolidays, HOLIDAY_SOURCE } from './holidays.js?v=58ae6980b1d7';
-import { hourInput, inputMinute } from '../settings/available-hours.js?v=58ae6980b1d7';
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { offsetDay, parseDay } from '../../shared/dates.js?v=58ae6980b1d7';
-import { cycleEnd, repeatDates, repeatPlan } from './model.js?v=58ae6980b1d7';
+import { usFederalHolidays, HOLIDAY_SOURCE } from './holidays.js?v=b7353f70f8ae';
+import { hourInput, inputMinute } from '../settings/available-hours.js?v=b7353f70f8ae';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { offsetDay, parseDay } from '../../shared/dates.js?v=b7353f70f8ae';
+import { cycleEnd, repeatDates, repeatPlan } from './model.js?v=b7353f70f8ae';
 const button = (text, action, cls = 'secondary') => {
   const el = node('button', cls, text);
   el.type = 'button';
@@ -273,7 +273,7 @@ export function openRepeatCycle({ source, note, apply }) {
     node(
       'p',
       'repeat-philosophy',
-      'Your calendar is ever-changing and evolves with you. Dayline doesn’t repeat notes forever: every cycle has a definite end date. When it ends, reflect and recommit by creating a new repeat cycle.',
+      'Your calendar is ever-changing and evolves with you. Daydreamer doesn’t repeat notes forever: every cycle has a definite end date. When it ends, reflect and recommit by creating a new repeat cycle.',
     ),
     fields,
     weekdays,

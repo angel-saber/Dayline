@@ -1,7 +1,7 @@
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { grouped, timeLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { noteTitle } from './model.js?v=58ae6980b1d7';
-import { tagBadges } from '../notes/note-types.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { grouped, timeLabel } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { noteTitle } from './model.js?v=b7353f70f8ae';
+import { tagBadges } from '../notes/note-types.js?v=b7353f70f8ae';
 
 const button = (text, label, action, cls = '') => {
   const el = node('button', cls, text);
@@ -166,7 +166,7 @@ export function openExpandedDay({ date, getState, onOpen, onDelete, onMove, anno
     if (!handle) return;
     dragging = handle.closest('.month-expanded-note').dataset.id;
     event.dataTransfer.effectAllowed = 'move';
-    event.dataTransfer.setData('text/plain', 'Dayline note');
+    event.dataTransfer.setData('text/plain', 'Daydreamer note');
   });
   list.addEventListener('dragover', (event) => {
     if (!dragging) return;

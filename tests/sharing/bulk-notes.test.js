@@ -115,7 +115,7 @@ test('multi-note sharing sorts notes chronologically, groups dates, and includes
   assert.ok(text.startsWith('Production plan\n'));
   assert.ok(text.indexOf('10:15 — a') < text.indexOf('10:00 — c'));
   assert.ok(text.includes('Film prep'));
-  assert.equal(text.match(/Planned with Dayline/g).length, 1);
+  assert.equal(text.match(/Planned with Daydreamer/g).length, 1);
   const plain = shareNotesText(records, { dateTime: false, type: false });
   assert.ok(!plain.includes('10:15'));
   assert.ok(!plain.includes('Film prep'));

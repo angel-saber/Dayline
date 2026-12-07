@@ -1,5 +1,5 @@
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { TIMING_KEY, TIMING_DEFAULTS, readTiming, validTiming } from './timing.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { TIMING_KEY, TIMING_DEFAULTS, readTiming, validTiming } from './timing.js?v=b7353f70f8ae';
 export function timingControls(timing, onChange) {
   const section = node('section', 'focus-section focus-timing-controls');
   const header = node('div', 'focus-timing-header');
@@ -181,7 +181,7 @@ export function setupTimingSettings({
     node(
       'p',
       'field-hint',
-      'Keep Dayline open for sounds. A sleeping device or suspended tab can delay alerts; returning checks elapsed wall time. Allow audio for Dayline if your browser blocks playback.',
+      'Keep Daydreamer open for sounds. A sleeping device or suspended tab can delay alerts; returning checks elapsed wall time. Allow audio for Daydreamer if your browser blocks playback.',
     ),
   );
   form.onsubmit = (event) => {

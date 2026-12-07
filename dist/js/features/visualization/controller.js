@@ -1,8 +1,8 @@
-import { planningClock } from './planning-time.js?v=58ae6980b1d7';
-import { buildDayPlanner } from './day-planner.js?v=58ae6980b1d7';
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { dayKey } from '../../shared/dates.js?v=58ae6980b1d7';
-import { VISUALIZATIONS, rollVisualization } from './catalog.js?v=58ae6980b1d7';
+import { planningClock } from './planning-time.js?v=b7353f70f8ae';
+import { buildDayPlanner } from './day-planner.js?v=b7353f70f8ae';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { dayKey } from '../../shared/dates.js?v=b7353f70f8ae';
+import { VISUALIZATIONS, rollVisualization } from './catalog.js?v=b7353f70f8ae';
 export const ENABLED_KEY = 'dayline.visualization.enabled.v1';
 export const PINNED_KEY = 'dayline.visualization.pinned.v1';
 export const SEEN_KEY = 'dayline.visualization.seen.v1';
@@ -61,7 +61,7 @@ export function setupVisualizations({
     node(
       'p',
       'field-hint',
-      'Open the day planner the first time you visit Dayline each day on this browser.',
+      'Open the day planner the first time you visit Daydreamer each day on this browser.',
     ),
   );
   const firstLabel = node('label', 'visualization-first-label', 'First visualization');

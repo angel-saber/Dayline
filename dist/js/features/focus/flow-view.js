@@ -1,6 +1,6 @@
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { ACCESS, INTEREST, PERMISSIONS, BREATHS } from './flow-model.js?v=58ae6980b1d7';
-import { breathingFrame } from '../activities/model.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { ACCESS, INTEREST, PERMISSIONS, BREATHS } from './flow-model.js?v=b7353f70f8ae';
+import { breathingFrame } from '../activities/model.js?v=b7353f70f8ae';
 const button = (text, action) => {
   const b = node('button', 'secondary', text);
   b.type = 'button';
@@ -400,7 +400,7 @@ export function createFlowPreparation({ flow, onChange, onAudio, onSaveWarmup })
     node(
       'p',
       'field-hint',
-      'These are actions for you to take; Dayline does not change device settings.',
+      'These are actions for you to take; Daydreamer does not change device settings.',
     ),
   );
   check(attention, 'Hide the session clock', flow.hideClock, (v) => {

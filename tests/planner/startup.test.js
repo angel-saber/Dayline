@@ -170,7 +170,7 @@ test('the assembled planner starts, switches views/personalities, edits settings
     assert.equal(document.querySelector('#auth-view').hidden, true);
     assert.match(document.querySelector('#timeline').textContent, /Saved plan/);
 
-    assert.equal(document.querySelectorAll('.line-checkbox').length, 1);
+    assert.equal(document.querySelectorAll('#timeline .line-checkbox').length, 1);
     assert.match(
       document.querySelector('#daily-period-summary .period-summary-line').textContent,
       /1 note/,
@@ -1161,8 +1161,8 @@ test('the assembled planner starts, switches views/personalities, edits settings
         .find((b) => b.textContent === 'Minimize')
         ?.click();
     document.querySelector('#daily-tab').click();
-    document.querySelector('#daily-layout-toggle [data-layout-option="list"]').click();
-    assert.equal(document.querySelector('#timeline').hidden, true);
+    assert.equal(document.querySelector('#daily-layout-toggle'), null);
+    assert.equal(document.querySelector('#timeline').hidden, false);
     const dayNotes = JSON.parse(local.getItem('dayline.v1')).days[today].filter(
       (n) => !n.weekly && !n.yearly,
     );
@@ -1196,7 +1196,7 @@ test('the assembled planner starts, switches views/personalities, edits settings
     [...document.querySelectorAll('.planner-list-editor button')]
       .find((button) => button.textContent === 'Done')
       .click();
-    assert.equal(document.querySelector('#timeline').hidden, true);
+    assert.equal(document.querySelector('#timeline').hidden, false);
     const listAdded = JSON.parse(local.getItem('dayline.v1')).days[today].find(
       (note) => note.title === 'New List note',
     );
@@ -1219,9 +1219,38 @@ test('the assembled planner starts, switches views/personalities, edits settings
       ).minute,
       495,
     );
-    document.querySelector('#daily-layout-toggle [data-layout-option="schedule"]').click();
+
     assert.equal(document.querySelector('#timeline').hidden, false);
+    // Free notes use portable dated note records, survive normal Schedule saves,
+    // and remain in their own Daily section.
+    [...document.querySelectorAll('#daily-free-notes .planner-list-tools button')]
+      .find((button) => button.textContent === '+ Add')
+      .click();
+    const freeTitle = document.querySelector('.planner-list-editor .note-title-input');
+    freeTitle.value = 'Loose idea';
+    freeTitle.dispatchEvent(new window.Event('input', { bubbles: true }));
+    [...document.querySelectorAll('.planner-list-editor button')]
+      .find((button) => button.textContent === 'Done')
+      .click();
+    const loose = JSON.parse(local.getItem('dayline.v1')).days[today].find(
+      (note) => note.title === 'Loose idea',
+    );
+    assert.equal(loose.dailyFree, true);
+    assert.equal(document.querySelector('#timeline').textContent.includes('Loose idea'), false);
+    assert.match(document.querySelector('#daily-free-notes').textContent, /Loose idea/);
+    assert.equal(
+      document.querySelector('#daily-card-list').textContent.includes('Loose idea'),
+      false,
+    );
+    document.querySelector('#daily-card-list .list-complete').click();
+    assert.equal(
+      JSON.parse(local.getItem('dayline.v1')).days[today].find((note) => note.id === loose.id)
+        .dailyFree,
+      true,
+    );
+
     document.querySelector('#monthly-tab').click();
+    assert.ok(document.querySelector('.month-current-week .list-card-details[open]'));
     document.querySelector('#monthly-view [data-layout-option="list"]').click();
     assert.ok(document.querySelector('#monthly-view .planner-list-view'));
     document.querySelector('#monthly-view [data-layout-option="schedule"]').click();

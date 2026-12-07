@@ -3,29 +3,29 @@ import {
   writeNoteClipboard,
   readNoteClipboard,
   pasteNoteFragment,
-} from './clipboard.js?v=58ae6980b1d7';
-import { node as element } from '../../shared/dom.js?v=58ae6980b1d7';
+} from './clipboard.js?v=b7353f70f8ae';
+import { node as element } from '../../shared/dom.js?v=b7353f70f8ae';
 import {
   applyIndent,
   editIndents,
   indentLevel,
   MAX_INDENT,
-} from './formatting/indents.js?v=58ae6980b1d7';
+} from './formatting/indents.js?v=b7353f70f8ae';
 import {
   prepareUploadFiles,
   reviewCompression,
-} from '../attachments/file-compression.js?v=58ae6980b1d7';
-import { addFiles, attachmentList } from '../attachments/attachments.js?v=58ae6980b1d7';
-import { typeChips, noteTags } from './note-types.js?v=58ae6980b1d7';
-import { safeLink } from './formatting/links.js?v=58ae6980b1d7';
-import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=58ae6980b1d7';
+} from '../attachments/file-compression.js?v=b7353f70f8ae';
+import { addFiles, attachmentList } from '../attachments/attachments.js?v=b7353f70f8ae';
+import { typeChips, noteTags } from './note-types.js?v=b7353f70f8ae';
+import { safeLink } from './formatting/links.js?v=b7353f70f8ae';
+import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=b7353f70f8ae';
 import {
   HIGHLIGHTS,
   renderFormatted,
   editFormat,
   setLink,
-} from './formatting/format.js?v=58ae6980b1d7';
-import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=58ae6980b1d7';
+} from './formatting/format.js?v=b7353f70f8ae';
+import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=b7353f70f8ae';
 import {
   recognizeBullets,
   replaceText,
@@ -34,7 +34,7 @@ import {
   applyCheckbox,
   checkTask,
   selectionStyle,
-} from './editor-state.js?v=58ae6980b1d7';
+} from './editor-state.js?v=b7353f70f8ae';
 
 const makeButton = (text, label, action) => {
   const el = element('button', '', text);
@@ -520,7 +520,7 @@ export function createNoteEditor({
       }
       renderFiles();
       fileStatus.textContent =
-        'Files saved on this device. Include them in a Dayline backup to transfer them.';
+        'Files saved on this device. Include them in a Daydreamer backup to transfer them.';
     } catch (error) {
       fileStatus.textContent = error.message;
     } finally {

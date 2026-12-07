@@ -1,6 +1,6 @@
-import { parseDay, offsetDay } from '../../shared/dates.js?v=58ae6980b1d7';
-import { usFederalHolidays } from '../../shared/holidays.js?v=58ae6980b1d7';
-import { noteTags, categoryLabel } from '../notes/note-types.js?v=58ae6980b1d7';
+import { parseDay, offsetDay } from '../../shared/dates.js?v=b7353f70f8ae';
+import { usFederalHolidays } from '../../shared/holidays.js?v=b7353f70f8ae';
+import { noteTags, categoryLabel } from '../notes/note-types.js?v=b7353f70f8ae';
 
 export function summarySource(days) {
   const notes = [],

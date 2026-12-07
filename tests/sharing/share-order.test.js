@@ -24,7 +24,7 @@ test('category order groups canonical tag combinations once and sorts notes chro
   assert.ok(text.indexOf('10:45 — PROJECT-EARLY') < text.indexOf('11:40 — PROJECT-LATE'));
   for (const { entry } of items) assert.equal(text.split(' — ' + entry.title + '\n').length - 1, 1);
   assert.deepEqual(items, before);
-  assert.equal(text.split('Planned with Dayline').length - 1, 1);
+  assert.equal(text.split('Planned with Daydreamer').length - 1, 1);
 });
 test('category sorting preserves inclusion choices and hides tags when Tags is off', () => {
   const text = shareNotesText(

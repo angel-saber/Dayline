@@ -51,7 +51,7 @@ test('clean shared text includes title, precise time, type, tasks, bullets, and 
   assert.ok(text.includes('☑ Review shot list'));
   assert.ok(text.includes('• Bring props'));
   assert.ok(text.includes('Portfolio (https://example.com/)'));
-  assert.ok(text.endsWith('Planned with Dayline'));
+  assert.ok(text.endsWith('Planned with Daydreamer'));
   assert.ok(!text.includes('secret-id'));
 });
 test('reports are excluded by default and can be included independently', () => {
@@ -132,7 +132,7 @@ test('formatted shares preserve overlapping styles, colors, lists, links and ind
   );
   assert.ok(bulk.includes('&lt;Plan&gt;'));
   assert.ok(bulk.includes('<strong>Bold</strong>'));
-  assert.equal((bulk.match(/Planned with Dayline/g) || []).length, 1);
+  assert.equal((bulk.match(/Planned with Daydreamer/g) || []).length, 1);
 });
 
 test('formatted clipboard includes HTML and text and falls back cleanly', async () => {

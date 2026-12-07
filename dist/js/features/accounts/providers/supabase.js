@@ -1,12 +1,12 @@
 // Supabase HTTP and session handling stay inside this provider adapter.
-import { CloudError } from '../errors.js?v=58ae6980b1d7';
+import { CloudError } from '../errors.js?v=b7353f70f8ae';
 import {
   AUTH_METHODS,
   NOTES_METHODS,
   PREFERENCES_METHODS,
   bindMethods,
   publicSession,
-} from '../service-contract.js?v=58ae6980b1d7';
+} from '../service-contract.js?v=b7353f70f8ae';
 export function validateConfig(config) {
   if (!config.url && !config.publishableKey) return null;
   const url = new URL(config.url);
@@ -139,7 +139,7 @@ export class SupabaseClient {
       redirect.username ||
       redirect.password
     ) {
-      throw new Error('Sign-in needs a secure Dayline URL.');
+      throw new Error('Sign-in needs a secure Daydreamer URL.');
     }
     const encode = (bytes) =>
       btoa(String.fromCharCode(...bytes))

@@ -1,4 +1,4 @@
-import { PERSONALITIES, getPersonality } from '../../personalities/index.js?v=58ae6980b1d7';
+import { PERSONALITIES, getPersonality } from '../../personalities/index.js?v=b7353f70f8ae';
 // First-visit setup stays separate from planner data and personality presentation.
 const KEY = 'dayline.welcome.v1';
 export function needsWelcome(storage, entryComplete = false, loginVisible = true) {
@@ -13,7 +13,7 @@ export function setupWelcome(api) {
   const dialog = document.createElement('dialog');
   dialog.className = 'welcome-window';
   dialog.setAttribute('aria-labelledby', 'welcome-title');
-  dialog.innerHTML = `<div class="eyebrow">WELCOME TO DAYLINE</div><h1 id="welcome-title">A little room for your day.</h1>
+  dialog.innerHTML = `<div class="eyebrow">WELCOME TO DAYDREAMER</div><h1 id="welcome-title">A little room for your day.</h1>
     <p class="welcome-intro">A simple place to plan, think, and make steady progress—one time interval at a time.</p>
     <section class="welcome-overview" aria-labelledby="welcome-features-title"><h2 id="welcome-features-title">One place for plans, progress, and perspective</h2>
     <p class="field-hint">Plan a workday, study session, personal project, or a little space for yourself.</p>
@@ -31,11 +31,11 @@ export function setupWelcome(api) {
     </ul>
     <details class="welcome-more"><summary>More about planning, sharing, and storage</summary>
       <p>In Monthly, double-tap a date to open Daily. Monthly Compass can create four undated Weekly Notes with your weekly project tasks. In Settings, choose whether to hide times outside your available hours.</p>
-      <p>Share notes with anyone without requiring a Dayline account. Reports and attachments are off by default; file sharing depends on your browser and the receiving app. Preview supported attachments, and optionally try compressing large PDFs or JPEG, PNG, and WebP images.</p>
-      <p>Share Availability starts with your available hours, lets you adjust the selection, and excludes intervals that have begun. Reminder permissions and sound activation are set on each device; keep Dayline open for browser reminders.</p>
+      <p>Share notes with anyone without requiring a Daydreamer account. Reports and attachments are off by default; file sharing depends on your browser and the receiving app. Preview supported attachments, and optionally try compressing large PDFs or JPEG, PNG, and WebP images.</p>
+      <p>Share Availability starts with your available hours, lets you adjust the selection, and excludes intervals that have begun. Reminder permissions and sound activation are set on each device; keep Daydreamer open for browser reminders.</p>
     </details></section>
     <section class="welcome-step"><h2>Choose your rhythm</h2><label for="welcome-interval">Time intervals</label><select id="welcome-interval"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option><option value="custom">Custom</option></select><div id="welcome-custom-wrap" hidden><label for="welcome-custom">Custom interval in minutes</label><input id="welcome-custom" type="number" min="1" max="1440" step="1" value="60" required></div></section>
-    <section class="welcome-step"><h2>Choose your atmosphere</h2><p class="field-hint">Preview a personality. The look and voice change together.</p><fieldset class="welcome-personalities"><legend class="sr-only">Dayline personality</legend>
+    <section class="welcome-step"><h2>Choose your atmosphere</h2><p class="field-hint">Preview a personality. The look and voice change together.</p><fieldset class="welcome-personalities"><legend class="sr-only">Daydreamer personality</legend>
     ${Object.values(PERSONALITIES)
       .map(
         (value) =>

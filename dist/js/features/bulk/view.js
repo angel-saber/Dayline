@@ -1,8 +1,8 @@
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { openAvailability } from '../sharing/availability-ui.js?v=58ae6980b1d7';
-import { selectionKey, selectedNotes, matchingNotes, scopeRange } from './model.js?v=58ae6980b1d7';
-import { categoryOptions, typeChips } from '../notes/note-types.js?v=58ae6980b1d7';
-import { openShareNotes } from '../sharing/share-note.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { openAvailability } from '../sharing/availability-ui.js?v=b7353f70f8ae';
+import { selectionKey, selectedNotes, matchingNotes, scopeRange } from './model.js?v=b7353f70f8ae';
+import { categoryOptions, typeChips } from '../notes/note-types.js?v=b7353f70f8ae';
+import { openShareNotes } from '../sharing/share-note.js?v=b7353f70f8ae';
 
 const button = (text, fn, cls = 'secondary') => {
   const e = node('button', cls, text);
@@ -172,7 +172,7 @@ export function setupBulk(api) {
       node(
         'p',
         '',
-        'This removes the selected notes and their attached reports. You can undo the deletion using Dayline’s Undo message.',
+        'This removes the selected notes and their attached reports. You can undo the deletion using Daydreamer’s Undo message.',
       ),
       button('Delete notes', () => apply(d, { kind: 'delete' }), 'primary'),
       button('Cancel', () => d.close()),

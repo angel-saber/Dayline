@@ -1,7 +1,7 @@
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { parseDay, timeLabel } from '../../shared/dates.js?v=58ae6980b1d7';
-import { untimedLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { searchNotes, searchExcerpt } from './model.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { parseDay, timeLabel } from '../../shared/dates.js?v=b7353f70f8ae';
+import { untimedLabel } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { searchNotes, searchExcerpt } from './model.js?v=b7353f70f8ae';
 
 export function setupNoteSearch({ root, getDays, prepare, openNote }) {
   const form = node('form', 'note-search-bar');
@@ -9,7 +9,7 @@ export function setupNoteSearch({ root, getDays, prepare, openNote }) {
   const input = node('input');
   input.type = 'search';
   input.placeholder = 'Search notes, to-dos, tags…';
-  input.setAttribute('aria-label', 'Search all Dayline notes');
+  input.setAttribute('aria-label', 'Search all Daydreamer notes');
   const submit = node('button', 'secondary', 'Search');
   submit.type = 'submit';
   form.append(input, submit);

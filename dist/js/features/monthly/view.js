@@ -1,12 +1,12 @@
-import { layoutToggle, readLayout } from '../lists/preferences.js?v=58ae6980b1d7';
-import { listItems } from '../lists/model.js?v=58ae6980b1d7';
-import { cardList } from '../lists/view.js?v=58ae6980b1d7';
-import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=58ae6980b1d7';
-import { summarySource, summarizePeriod } from '../summaries/model.js?v=58ae6980b1d7';
-import { createPeriodSummary } from '../summaries/view.js?v=58ae6980b1d7';
-import { openExpandedDay } from './expanded-day.js?v=58ae6980b1d7';
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { createWeeklySection } from './weekly-notes.js?v=58ae6980b1d7';
+import { layoutToggle, readLayout } from '../lists/preferences.js?v=b7353f70f8ae';
+import { listItems } from '../lists/model.js?v=b7353f70f8ae';
+import { cardList } from '../lists/view.js?v=b7353f70f8ae';
+import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=b7353f70f8ae';
+import { summarySource, summarizePeriod } from '../summaries/model.js?v=b7353f70f8ae';
+import { createPeriodSummary } from '../summaries/view.js?v=b7353f70f8ae';
+import { openExpandedDay } from './expanded-day.js?v=b7353f70f8ae';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { createWeeklySection } from './weekly-notes.js?v=b7353f70f8ae';
 import {
   NOTE_TYPES,
   categoryOptions,
@@ -16,11 +16,11 @@ import {
   typeBadge,
   noteTags,
   categoryLabel,
-} from '../notes/note-types.js?v=58ae6980b1d7';
-import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=58ae6980b1d7';
-import { dateActions } from './date-actions.js?v=58ae6980b1d7';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=58ae6980b1d7';
+} from '../notes/note-types.js?v=b7353f70f8ae';
+import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=b7353f70f8ae';
+import { dateActions } from './date-actions.js?v=b7353f70f8ae';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=b7353f70f8ae';
 
 const button = (text, label, action) => {
   const el = node('button', '', text);
@@ -360,6 +360,48 @@ export function setupMonthly({
       content.append(
         node('p', 'field-hint', 'No tags selected. Choose a tag above to show its notes.'),
       );
+    const currentWeek = monthWeeks(month).find((week) => week.includes(dayKey()));
+    if (currentWeek && listActions) {
+      const featured = node('section', 'month-current-week');
+      featured.setAttribute('aria-labelledby', 'current-week-heading');
+      const heading = node('h2', '', 'This week');
+      heading.id = 'current-week-heading';
+      featured.append(
+        heading,
+        node(
+          'p',
+          'field-hint',
+          currentWeek
+            .map((date) =>
+              parseDay(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+            )
+            .filter((_, index) => index === 0 || index === 6)
+            .join(' – '),
+        ),
+        cardList({
+          items: currentWeek.flatMap((date) =>
+            (getState().days[date] || [])
+              .filter(
+                (entry) => !entry.yearly && !entry.dailyFree && matchesNoteType(entry, filters),
+              )
+              .map((entry) => ({ date, entry })),
+          ),
+          view: 'current-week',
+          defaultExpanded: true,
+          clock: getState().settings.clock,
+          actions: {
+            ...listActions,
+            reorder: (_, items, source, target, after) =>
+              listActions.reorder('monthly', items, source, target, after),
+            resetOrder: (_, items) => listActions.resetOrder('monthly', items),
+          },
+          onEdit: listActions.edit,
+          onReschedule: listActions.reschedule,
+          onAdd: () => quickAdd(dayKey()),
+        }),
+      );
+      content.append(featured);
+    }
     if (readLayout('monthly') === 'list' && listActions) {
       content.append(
         cardList({
