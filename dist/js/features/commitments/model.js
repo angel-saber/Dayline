@@ -1,4 +1,4 @@
-import { validTags } from '../notes/note-types.js?v=4c09e4e758d4';
+import { validTags } from '../notes/note-types.js?v=90325c3d6671';
 export const COMMITMENTS_KEY = 'dayline.daily-commitments.v1';
 export const SUGGESTIONS = [
   'Exercise',

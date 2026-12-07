@@ -3,7 +3,7 @@ import {
   validAvailableHours,
   hourInput,
   inputMinute,
-} from './available-hours.js?v=4c09e4e758d4';
+} from './available-hours.js?v=90325c3d6671';
 const $ = (selector) => document.querySelector(selector);
 export function setupSettings({
   getState,
