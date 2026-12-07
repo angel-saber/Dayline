@@ -7409,6 +7409,158 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
   }
 }
 
+.day-overview-hour,
+.hour-note-actions > button,
+.commitments-inline .commitment-row {
+  touch-action: pan-y;
+  transform: translateX(var(--swipe, 0px));
+}
+
+.completion-swiping {
+  user-select: none;
+}
+
+.day-overview-hour.is-complete .day-overview-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.journal-compose {
+  display: block;
+}
+
+.journal-compose > .journal-editor {
+  width: 100%;
+  margin-bottom: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.journal-compose .rich-editor {
+  min-height: 160px;
+  max-height: none;
+  overflow: visible;
+}
+
+.journal-compose .format-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.journal-compose :is(.note-time-label, .note-all-day, .note-reminder-label, .editor-actions) {
+  display: none;
+}
+
+/* Schedule keeps its viewport-sized overview; extra content stays in its own panel. */
+.daily-dashboard:not(:has([data-expanded])) {
+  height: var(--daily-dashboard-height, calc(100dvh - 260px));
+  min-height: 0;
+}
+
+#daily-schedule-section {
+  min-height: 0;
+}
+
+#daily-commitments-section:not([data-expanded]) {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#daily-custom-section {
+  min-height: 0;
+}
+
+#daily-custom-panel > select {
+  width: 100%;
+  max-width: 100%;
+  padding: 5px;
+  font-size: 12px;
+}
+
+.daily-custom-content {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.daily-custom-content button {
+  text-align: left;
+  padding: 5px 8px;
+}
+
+.daily-custom-content blockquote {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  #daily-schedule-section {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #daily-custom-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #daily-list-section {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #daily-commitments-section {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  #daily-free-section {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1101px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    grid-template-rows: minmax(0, 4fr) minmax(0, 1.5fr);
+  }
+
+  #daily-schedule-section {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #daily-custom-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #daily-list-section {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  #daily-commitments-section {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  #daily-free-section {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (max-width: 700px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    height: auto;
+    grid-template-rows: repeat(5, minmax(150px, auto));
+  }
+}
+
+.daily-dashboard:has([data-expanded]) > .daily-page-section[data-expanded] {
+  grid-column: 1;
+  grid-row: 1;
+}
+
 
 :root[data-layout='astronaut'] body {
   background-image:

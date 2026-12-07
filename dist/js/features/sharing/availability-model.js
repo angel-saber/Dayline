@@ -4,8 +4,8 @@ import {
   parseDay,
   slots,
   bucket,
-} from '../../shared/schedule.js?v=a44b7e392d73';
-import { validDate } from '../bulk/model.js?v=a44b7e392d73';
+} from '../../shared/schedule.js?v=02d1437dc5f1';
+import { validDate } from '../bulk/model.js?v=02d1437dc5f1';
 export const availabilityKey = (date, minute) => `${date}:${minute}`;
 export function emptyIntervals(
   days,

@@ -1,12 +1,13 @@
-import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=a44b7e392d73';
-import { commitmentTimelineDrag } from './timeline-drag.js?v=a44b7e392d73';
-import { commitmentColors } from './colors.js?v=a44b7e392d73';
+import { bindCompletionSwipe } from '../daily/completion-swipe.js?v=02d1437dc5f1';
+import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=02d1437dc5f1';
+import { commitmentTimelineDrag } from './timeline-drag.js?v=02d1437dc5f1';
+import { commitmentColors } from './colors.js?v=02d1437dc5f1';
 import {
   commitmentRecords,
   commitmentToken,
   importDeviceCommitments,
-} from './account-state.js?v=a44b7e392d73';
-import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=a44b7e392d73';
+} from './account-state.js?v=02d1437dc5f1';
+import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=02d1437dc5f1';
 import {
   readAwakeHours,
   awakeMinutes,
@@ -15,11 +16,11 @@ import {
   assertCommitmentBudget,
   AWAKE_HOURS_EVENT,
   AWAKE_HOURS_KEY,
-} from '../settings/awake-hours.js?v=a44b7e392d73';
-import { readTiming } from '../focus/timing.js?v=a44b7e392d73';
-import { dayKey } from '../../shared/dates.js?v=a44b7e392d73';
-import { bucket } from '../../shared/schedule.js?v=a44b7e392d73';
-import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=a44b7e392d73';
+} from '../settings/awake-hours.js?v=02d1437dc5f1';
+import { readTiming } from '../focus/timing.js?v=02d1437dc5f1';
+import { dayKey } from '../../shared/dates.js?v=02d1437dc5f1';
+import { bucket } from '../../shared/schedule.js?v=02d1437dc5f1';
+import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=02d1437dc5f1';
 import {
   COMMITMENT_STATE_KEY,
   DURATION_PRESETS,
@@ -33,14 +34,14 @@ import {
   acknowledgePenalty,
   changeItems,
   pendingCommitments,
-} from './game.js?v=a44b7e392d73';
-import { node } from '../../shared/dom.js?v=a44b7e392d73';
+} from './game.js?v=02d1437dc5f1';
+import { node } from '../../shared/dom.js?v=02d1437dc5f1';
 import {
   COMMITMENTS_KEY,
   SUGGESTIONS,
   validCommitments,
   practiceProgress,
-} from './model.js?v=a44b7e392d73';
+} from './model.js?v=02d1437dc5f1';
 function button(text, action, kind = 'secondary') {
   const b = node('button', kind, text);
   b.type = 'button';
@@ -540,53 +541,25 @@ export function setupCommitments({
       row.style.setProperty('--commitment-done-ink', colors.completedInk);
       const total = practiceProgress(getState().days, item.id);
       const done = commitmentDone(commitmentState, item, dayKey(), getState().days);
-      const manual = commitmentState.marks[dayKey()]?.includes(item.id);
       row.classList.toggle('commitment-done', done);
-      const mark = () => {
-        if (done && !manual) return;
+      const mark = (desired = !done) => {
+        if (done === desired) return;
         const next = structuredClone(commitmentState),
           date = dayKey();
         const ids = new Set(next.marks[date] || []);
-        ids.has(item.id) ? ids.delete(item.id) : ids.add(item.id);
+        if (desired) ids.add(item.id);
+        else ids.delete(item.id);
         next.marks[date] = [...ids];
+        const reopened = new Set(next.reopened?.[date] || []);
+        if (desired) reopened.delete(item.id);
+        else reopened.add(item.id);
+        next.reopened = { ...next.reopened, [date]: [...reopened] };
         if (persist(next)) render();
       };
-      let pointer = null,
-        swiped = false;
-      row.addEventListener('pointerdown', (e) => {
-        if (
-          e.button !== 0 ||
-          e.target.closest(
-            '.commitment-controls,.commitment-timeline-drag,.commitment-body-details',
-          )
-        )
-          return;
-        pointer = { id: e.pointerId, x: e.clientX, y: e.clientY };
-      });
-      row.addEventListener('pointercancel', () => {
-        pointer = null;
-      });
-      row.addEventListener('pointerup', (e) => {
-        if (!pointer || e.pointerId !== pointer.id) return;
-        const dx = e.clientX - pointer.x,
-          dy = e.clientY - pointer.y;
-        pointer = null;
-        if (dx >= 60 && dx > Math.abs(dy) * 1.4) {
-          swiped = true;
-          e.preventDefault();
-          mark();
-        }
-      });
-      row.addEventListener(
-        'click',
-        (e) => {
-          if (swiped) {
-            swiped = false;
-            e.preventDefault();
-            e.stopImmediatePropagation();
-          }
-        },
-        true,
+      bindCompletionSwipe(
+        row,
+        () => mark(true),
+        () => mark(false),
       );
       const start = button(
         item.title,
@@ -651,17 +624,11 @@ export function setupCommitments({
       secondary.append(details, drag);
       row.append(secondary);
       const controls = node('div', 'inline commitment-controls');
-      const doneButton = button(
-        done ? (manual ? 'Undo done' : 'Completed by practice') : 'Mark done',
-        mark,
-      );
+      const doneButton = button(done ? 'Undo done' : 'Mark done', () => mark());
       doneButton.className = 'commitment-complete';
-      doneButton.setAttribute(
-        'aria-label',
-        done ? (manual ? 'Undo done' : 'Completed by practice') : 'Mark done',
-      );
+      doneButton.setAttribute('aria-label', done ? 'Undo done' : 'Mark done');
       doneButton.setAttribute('aria-pressed', String(done));
-      doneButton.disabled = done && !manual;
+      doneButton.disabled = false;
       controls.append(doneButton);
       if (game.enabled && game.pending && items.length > 1)
         row.append(
@@ -910,6 +877,8 @@ export function setupCommitments({
       if (commitmentState.marks[date]?.includes(item.id)) return true;
       const next = structuredClone(commitmentState);
       next.marks[date] = [...(next.marks[date] || []), item.id];
+      if (next.reopened?.[date])
+        next.reopened[date] = next.reopened[date].filter((id) => id !== item.id);
       const saved = persist(next);
       if (saved && dialog.open) render();
       return saved;

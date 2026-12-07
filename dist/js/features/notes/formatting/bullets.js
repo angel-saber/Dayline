@@ -1,4 +1,4 @@
-import { lineRange, editTasks, validTasks } from './tasks.js?v=a44b7e392d73';
+import { lineRange, editTasks, validTasks } from './tasks.js?v=02d1437dc5f1';
 export function validBullets(value, text) {
   if (
     !Array.isArray(value) ||

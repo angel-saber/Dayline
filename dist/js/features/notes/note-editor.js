@@ -3,29 +3,29 @@ import {
   writeNoteClipboard,
   readNoteClipboard,
   pasteNoteFragment,
-} from './clipboard.js?v=a44b7e392d73';
-import { node as element } from '../../shared/dom.js?v=a44b7e392d73';
+} from './clipboard.js?v=02d1437dc5f1';
+import { node as element } from '../../shared/dom.js?v=02d1437dc5f1';
 import {
   applyIndent,
   editIndents,
   indentLevel,
   MAX_INDENT,
-} from './formatting/indents.js?v=a44b7e392d73';
+} from './formatting/indents.js?v=02d1437dc5f1';
 import {
   prepareUploadFiles,
   reviewCompression,
-} from '../attachments/file-compression.js?v=a44b7e392d73';
-import { addFiles, attachmentList } from '../attachments/attachments.js?v=a44b7e392d73';
-import { typeChips, noteTags } from './note-types.js?v=a44b7e392d73';
-import { safeLink } from './formatting/links.js?v=a44b7e392d73';
-import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=a44b7e392d73';
+} from '../attachments/file-compression.js?v=02d1437dc5f1';
+import { addFiles, attachmentList } from '../attachments/attachments.js?v=02d1437dc5f1';
+import { typeChips, noteTags } from './note-types.js?v=02d1437dc5f1';
+import { safeLink } from './formatting/links.js?v=02d1437dc5f1';
+import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=02d1437dc5f1';
 import {
   HIGHLIGHTS,
   renderFormatted,
   editFormat,
   setLink,
-} from './formatting/format.js?v=a44b7e392d73';
-import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=a44b7e392d73';
+} from './formatting/format.js?v=02d1437dc5f1';
+import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=02d1437dc5f1';
 import {
   recognizeBullets,
   replaceText,
@@ -34,7 +34,7 @@ import {
   applyCheckbox,
   checkTask,
   selectionStyle,
-} from './editor-state.js?v=a44b7e392d73';
+} from './editor-state.js?v=02d1437dc5f1';
 
 const makeButton = (text, label, action) => {
   const el = element('button', '', text);
@@ -56,6 +56,7 @@ export function createNoteEditor({
   onDuplicate,
   onRepeat,
   undated = false,
+  inline = false,
 }) {
   let state = {
     indents: structuredClone(entry?.indents || []),
@@ -79,7 +80,7 @@ export function createNoteEditor({
     pointerStartedInside = false;
   const past = [],
     future = [];
-  const wrapper = element('div', 'editor'),
+  const wrapper = element('div', inline ? 'journal-editor' : 'editor'),
     toolbar = element('div', 'format-toolbar');
   toolbar.setAttribute('role', 'group');
   toolbar.setAttribute('aria-label', 'Note formatting');
@@ -159,7 +160,9 @@ export function createNoteEditor({
     element(
       'small',
       '',
-      'Saves as you write · Tab / Shift+Tab to indent · Esc or click outside to close',
+      inline
+        ? 'Draft · Choose Save entry to keep your writing.'
+        : 'Saves as you write · Tab / Shift+Tab to indent · Esc or click outside to close',
     ),
   );
   const buttons = [];
@@ -813,8 +816,10 @@ export function createNoteEditor({
     // Let the clicked control act first; it may navigate or open a different note.
     queueMicrotask(closeOutside);
   };
-  document.addEventListener('pointerdown', onPointerStart, true);
-  document.addEventListener('click', onOutsideClick, true);
+  if (!inline) {
+    document.addEventListener('pointerdown', onPointerStart, true);
+    document.addEventListener('click', onOutsideClick, true);
+  }
   render(false);
   return {
     element: wrapper,

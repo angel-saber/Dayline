@@ -1,15 +1,15 @@
-import { untimedLabel } from '../../shared/schedule.js?v=a44b7e392d73';
-import { renderFocusReports } from '../focus/reports.js?v=a44b7e392d73';
-import { renderGuidedReports } from '../activities/view.js?v=a44b7e392d73';
-import { node } from '../../shared/dom.js?v=a44b7e392d73';
-import { timeLabel, parseDay } from '../../shared/dates.js?v=a44b7e392d73';
-import { tagBadges } from '../notes/note-types.js?v=a44b7e392d73';
-import { commitmentColors } from '../commitments/colors.js?v=a44b7e392d73';
-import { renderNoteLines } from '../notes/render.js?v=a44b7e392d73';
-import { noteTasks } from '../notes/formatting/tasks.js?v=a44b7e392d73';
-import { attachmentList } from '../attachments/attachments.js?v=a44b7e392d73';
-import { orderedItems, itemKey } from './model.js?v=a44b7e392d73';
-import { bindListGestures } from './gestures.js?v=a44b7e392d73';
+import { untimedLabel } from '../../shared/schedule.js?v=02d1437dc5f1';
+import { renderFocusReports } from '../focus/reports.js?v=02d1437dc5f1';
+import { renderGuidedReports } from '../activities/view.js?v=02d1437dc5f1';
+import { node } from '../../shared/dom.js?v=02d1437dc5f1';
+import { timeLabel, parseDay } from '../../shared/dates.js?v=02d1437dc5f1';
+import { tagBadges } from '../notes/note-types.js?v=02d1437dc5f1';
+import { commitmentColors } from '../commitments/colors.js?v=02d1437dc5f1';
+import { renderNoteLines } from '../notes/render.js?v=02d1437dc5f1';
+import { noteTasks } from '../notes/formatting/tasks.js?v=02d1437dc5f1';
+import { attachmentList } from '../attachments/attachments.js?v=02d1437dc5f1';
+import { orderedItems, itemKey } from './model.js?v=02d1437dc5f1';
+import { bindListGestures } from './gestures.js?v=02d1437dc5f1';
 const statusFilters = new Map();
 const expandedCards = new Map();
 const collapsedCards = new Map();
@@ -169,8 +169,10 @@ export function cardList({
     list,
   );
   bindListGestures(list, {
-    complete: (key) => actions.complete(byKey.get(key)),
-    remove: (key) => actions.remove(byKey.get(key)),
+    complete: (key) =>
+      actions.setDone ? actions.setDone(byKey.get(key), true) : actions.complete(byKey.get(key)),
+    remove: (key) =>
+      actions.setDone ? actions.setDone(byKey.get(key), false) : actions.remove(byKey.get(key)),
     reorder: (source, target, after) => actions.reorder(view, all, source, target, after),
   });
   renderRows();

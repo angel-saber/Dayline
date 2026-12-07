@@ -1,7 +1,7 @@
-import { downloadText } from '../../../shared/download.js?v=a44b7e392d73';
-import { categoryOptions, categoryLabel } from '../../notes/note-types.js?v=a44b7e392d73';
-import { node } from '../../../shared/dom.js?v=a44b7e392d73';
-import { dayKey } from '../../../shared/dates.js?v=a44b7e392d73';
+import { downloadText } from '../../../shared/download.js?v=02d1437dc5f1';
+import { categoryOptions, categoryLabel } from '../../notes/note-types.js?v=02d1437dc5f1';
+import { node } from '../../../shared/dom.js?v=02d1437dc5f1';
+import { dayKey } from '../../../shared/dates.js?v=02d1437dc5f1';
 import {
   GROUPS,
   SUGGESTIONS,
@@ -12,7 +12,7 @@ import {
   resolveDate,
   parseList,
   planLifeRows,
-} from './model.js?v=a44b7e392d73';
+} from './model.js?v=02d1437dc5f1';
 const button = (text, fn) => {
   const el = node('button', 'secondary', text);
   el.type = 'button';

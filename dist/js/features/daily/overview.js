@@ -1,6 +1,7 @@
-import { node } from '../../shared/dom.js?v=a44b7e392d73';
-import { timeLabel } from '../../shared/dates.js?v=a44b7e392d73';
-import { untimedLabel } from '../../shared/schedule.js?v=a44b7e392d73';
+import { bindCompletionSwipe } from './completion-swipe.js?v=02d1437dc5f1';
+import { node } from '../../shared/dom.js?v=02d1437dc5f1';
+import { timeLabel } from '../../shared/dates.js?v=02d1437dc5f1';
+import { untimedLabel } from '../../shared/schedule.js?v=02d1437dc5f1';
 
 export function dayOverview({
   notes,
@@ -10,6 +11,7 @@ export function dayOverview({
   open,
   add,
   move,
+  setCompletion,
   reserveUntimed = false,
 }) {
   const overview = node('div', 'day-overview');
@@ -30,6 +32,18 @@ export function dayOverview({
         `${entry.allDay ? untimedLabel(entry) : timeLabel(entry.minute, clock)} · ${entry.title || entry.text.split('\n')[0] || 'Untitled note'}`,
       );
       button.type = 'button';
+      if (setCompletion)
+        bindCompletionSwipe(
+          button,
+          () => {
+            dialog.close();
+            setCompletion(entry, true);
+          },
+          () => {
+            dialog.close();
+            setCompletion(entry, false);
+          },
+        );
       button.onclick = () => {
         dialog.close();
         open(entry);
@@ -92,6 +106,14 @@ export function dayOverview({
     );
     if (entries.length > 1) row.append(node('span', 'day-overview-count', String(entries.length)));
     row.onclick = () => choose(entries, minute);
+    if (setCompletion && entries.length === 1) {
+      row.classList.toggle('is-complete', !!entries[0].done);
+      bindCompletionSwipe(
+        row,
+        () => setCompletion(entries[0], true),
+        () => setCompletion(entries[0], false),
+      );
+    }
     hours.append(row);
   }
   overview.append(hours);

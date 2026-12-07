@@ -112,3 +112,15 @@ test('one confirmed deletion does not wipe multiple unused earned slots', () => 
   assert.equal(s.game.cap, 5);
   assert.equal(s.items.length, 2);
 });
+
+test('reopened commitment status survives validation without erasing completion records', () => {
+  const state = newCommitmentState(habits);
+  const date = '2026-12-07';
+  state.marks[date] = ['a'];
+  assert.equal(commitmentDone(state, habits[0], date, {}), true);
+  state.reopened = { [date]: ['a'] };
+  const restored = validCommitmentState(state);
+  assert.equal(commitmentDone(restored, habits[0], date, {}), false);
+  assert.deepEqual(restored.marks[date], ['a']);
+  assert.throws(() => validCommitmentState({ ...state, reopened: { invalid: ['a'] } }));
+});

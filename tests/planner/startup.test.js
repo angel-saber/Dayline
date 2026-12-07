@@ -1238,8 +1238,21 @@ test('the assembled planner starts, switches views/personalities, edits settings
     assert.equal(loose.dailyFree, true);
     assert.equal(document.querySelector('#daily-list-heading').textContent, 'To Do');
     assert.equal(document.querySelector('#daily-free-heading').textContent, 'Journal');
-    const journalInput = document.querySelector('.journal-compose textarea');
-    journalInput.value = 'A thought written directly in Journal';
+    assert.ok(document.querySelector('.journal-compose .format-toolbar'));
+    const customPanel = document.querySelector('[aria-label="Choose Daily custom panel"]');
+    customPanel.value = 'summary';
+    customPanel.dispatchEvent(new window.Event('change'));
+    assert.match(document.querySelector('.daily-custom-content').textContent, /sessions/);
+    assert.equal(local.getItem('dayline.daily-custom-panel.v1'), 'summary');
+    customPanel.value = 'activities';
+    customPanel.dispatchEvent(new window.Event('change'));
+    assert.ok(document.querySelector('.daily-custom-content button'));
+    customPanel.value = 'quote';
+    customPanel.dispatchEvent(new window.Event('change'));
+    assert.ok(document.querySelector('.daily-custom-content blockquote').textContent);
+
+    const journalInput = document.querySelector('.journal-compose .rich-editor');
+    journalInput.textContent = 'A thought written directly in Journal';
     journalInput.dispatchEvent(new window.Event('input', { bubbles: true }));
     document
       .querySelector('.journal-compose')

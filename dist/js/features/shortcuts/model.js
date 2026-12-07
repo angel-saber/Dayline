@@ -1,4 +1,4 @@
-import { safeLink } from '../notes/formatting/links.js?v=a44b7e392d73';
+import { safeLink } from '../notes/formatting/links.js?v=02d1437dc5f1';
 export const SHORTCUTS_KEY = 'dayline.shortcuts.v1';
 export const DEFAULT_SHORTCUTS = Object.freeze([
   { id: 'google-meet', name: 'Open Google Meet', url: 'https://meet.google.com/' },
