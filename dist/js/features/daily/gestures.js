@@ -1,9 +1,17 @@
-import { dropTimePreview } from './drop-time.js?v=a44b7e392d73';
-import { dropHover } from './drop-hover.js?v=a44b7e392d73';
+import { dropTimePreview } from './drop-time.js?v=d6fb36f68580';
+import { dropHover } from './drop-hover.js?v=d6fb36f68580';
 // One delegated pointer controller; never blocks vertical scrolling on note cards.
 export function attachGestures(
   root,
-  { complete, remove, move, announce, interval = () => 60, clock = () => '24h' },
+  {
+    complete,
+    remove,
+    move,
+    announce,
+    swipeLeft = remove,
+    interval = () => 60,
+    clock = () => '24h',
+  },
 ) {
   let active = null,
     suppressClick = false;
@@ -135,7 +143,7 @@ export function attachGestures(
     } else if (!handle && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       suppressClick = true;
       if (dx > 0) complete(id);
-      else remove(id);
+      else swipeLeft(id);
     }
     if (suppressClick)
       setTimeout(() => {

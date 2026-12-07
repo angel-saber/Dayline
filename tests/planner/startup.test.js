@@ -1238,8 +1238,8 @@ test('the assembled planner starts, switches views/personalities, edits settings
     assert.equal(loose.dailyFree, true);
     assert.equal(document.querySelector('#daily-list-heading').textContent, 'To Do');
     assert.equal(document.querySelector('#daily-free-heading').textContent, 'Journal');
-    const journalInput = document.querySelector('.journal-compose textarea');
-    journalInput.value = 'A thought written directly in Journal';
+    const journalInput = document.querySelector('.journal-compose .rich-editor');
+    journalInput.textContent = 'A thought written directly in Journal';
     journalInput.dispatchEvent(new window.Event('input', { bubbles: true }));
     document
       .querySelector('.journal-compose')

@@ -5403,3 +5403,46 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
     grid-template-rows: repeat(4, minmax(min-content, auto));
   }
 }
+
+.day-overview-hour,
+.hour-note-actions > button,
+.commitments-inline .commitment-row {
+  touch-action: pan-y;
+  transform: translateX(var(--swipe, 0px));
+}
+
+.completion-swiping {
+  user-select: none;
+}
+
+.day-overview-hour.is-complete .day-overview-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.journal-compose {
+  display: block;
+}
+
+.journal-compose > .journal-editor {
+  width: 100%;
+  margin-bottom: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.journal-compose .rich-editor {
+  min-height: 160px;
+  max-height: none;
+  overflow: visible;
+}
+
+.journal-compose .format-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.journal-compose :is(.note-time-label, .note-all-day, .note-reminder-label, .editor-actions) {
+  display: none;
+}

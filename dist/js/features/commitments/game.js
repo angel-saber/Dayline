@@ -1,5 +1,5 @@
-import { dayKey, offsetDay } from '../../shared/dates.js?v=a44b7e392d73';
-import { validCommitments, practiceProgress, COMMITMENTS_KEY } from './model.js?v=a44b7e392d73';
+import { dayKey, offsetDay } from '../../shared/dates.js?v=d6fb36f68580';
+import { validCommitments, practiceProgress, COMMITMENTS_KEY } from './model.js?v=d6fb36f68580';
 export const COMMITMENT_STATE_KEY = 'dayline.commitment-state.v1';
 export const DURATION_PRESETS = [2, 5, 10, 15, 25, 30, 45, 60, 90, 120];
 export function suggestedPracticeBreak(minutes) {
@@ -79,10 +79,31 @@ export function validCommitmentState(v) {
     if (!dateOK(date)) throw Error('Invalid game date.');
     snapshots[date] = validCommitments(values);
   }
+  const reopened = {};
+  if (v.reopened !== undefined) {
+    if (
+      !v.reopened ||
+      typeof v.reopened !== 'object' ||
+      Array.isArray(v.reopened) ||
+      Object.keys(v.reopened).length > 10000
+    )
+      throw Error('Invalid reopened commitments.');
+    for (const [date, ids] of Object.entries(v.reopened)) {
+      if (
+        !dateOK(date) ||
+        !Array.isArray(ids) ||
+        ids.length > 100 ||
+        ids.some((id) => typeof id !== 'string' || !id || id.length > 100)
+      )
+        throw Error('Invalid reopened commitments.');
+      reopened[date] = [...new Set(ids)];
+    }
+  }
   return {
     version: 1,
     items,
     marks,
+    ...(Object.keys(reopened).length ? { reopened } : {}),
     game: {
       enabled: g.enabled,
       cap: g.cap,
@@ -104,8 +125,9 @@ export function readCommitmentState(storage) {
 }
 export function commitmentDone(state, item, date, days) {
   return (
-    !!state.marks[date]?.includes(item.id) ||
-    practiceProgress(days, item.id, new Date(date + 'T12:00:00')) >= item.minutes * 60000
+    !state.reopened?.[date]?.includes(item.id) &&
+    (!!state.marks[date]?.includes(item.id) ||
+      practiceProgress(days, item.id, new Date(date + 'T12:00:00')) >= item.minutes * 60000)
   );
 }
 export function evaluateGame(value, days, today = dayKey()) {

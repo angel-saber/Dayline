@@ -1,4 +1,4 @@
-import { validState } from '../../shared/storage.js?v=a44b7e392d73';
+import { validState } from '../../shared/storage.js?v=d6fb36f68580';
 
 const copy = (value) => structuredClone(value);
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);

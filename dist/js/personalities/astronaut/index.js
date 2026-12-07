@@ -1,4 +1,4 @@
-import { renderScore } from './music.js?v=a44b7e392d73';
+import { renderScore } from './music.js?v=d6fb36f68580';
 // Original authored personality. User notes and saved commitments are never rewritten.
 export default {
   commitmentPalette: {

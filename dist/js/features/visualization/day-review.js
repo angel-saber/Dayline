@@ -1,7 +1,7 @@
-import { noteTasks } from '../notes/formatting/tasks.js?v=a44b7e392d73';
-import { node } from '../../shared/dom.js?v=a44b7e392d73';
-import { offsetDay, parseDay, timeLabel } from '../../shared/dates.js?v=a44b7e392d73';
-import { freeGaps, suggestedApproach } from './planning-time.js?v=a44b7e392d73';
+import { noteTasks } from '../notes/formatting/tasks.js?v=d6fb36f68580';
+import { node } from '../../shared/dom.js?v=d6fb36f68580';
+import { offsetDay, parseDay, timeLabel } from '../../shared/dates.js?v=d6fb36f68580';
+import { freeGaps, suggestedApproach } from './planning-time.js?v=d6fb36f68580';
 
 const labels = {
   smaller: [
