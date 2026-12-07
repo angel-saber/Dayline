@@ -1,5 +1,5 @@
-import { dropTimePreview } from './drop-time.js?v=52d212cf1cd2';
-import { dropHover } from './drop-hover.js?v=52d212cf1cd2';
+import { dropTimePreview } from './drop-time.js?v=52e71abde818';
+import { dropHover } from './drop-hover.js?v=52e71abde818';
 // One delegated pointer controller; never blocks vertical scrolling on note cards.
 export function attachGestures(
   root,
