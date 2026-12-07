@@ -1,6 +1,6 @@
-import { node } from '../../shared/dom.js?v=78569282bb65';
-import { ACCESS, INTEREST, PERMISSIONS, BREATHS } from './flow-model.js?v=78569282bb65';
-import { breathingFrame } from '../activities/model.js?v=78569282bb65';
+import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
+import { ACCESS, INTEREST, PERMISSIONS, BREATHS } from './flow-model.js?v=9d1fc3d300ea';
+import { breathingFrame } from '../activities/model.js?v=9d1fc3d300ea';
 const button = (text, action) => {
   const b = node('button', 'secondary', text);
   b.type = 'button';
