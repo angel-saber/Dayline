@@ -1,7 +1,7 @@
-import { node } from '../../shared/dom.js?v=dd5e1730c69d';
-import { parseDay, timeLabel } from '../../shared/dates.js?v=dd5e1730c69d';
-import { untimedLabel } from '../../shared/schedule.js?v=dd5e1730c69d';
-import { searchNotes, searchExcerpt } from './model.js?v=dd5e1730c69d';
+import { node } from '../../shared/dom.js?v=52d212cf1cd2';
+import { parseDay, timeLabel } from '../../shared/dates.js?v=52d212cf1cd2';
+import { untimedLabel } from '../../shared/schedule.js?v=52d212cf1cd2';
+import { searchNotes, searchExcerpt } from './model.js?v=52d212cf1cd2';
 
 export function setupNoteSearch({ root, getDays, prepare, openNote }) {
   const form = node('form', 'note-search-bar');

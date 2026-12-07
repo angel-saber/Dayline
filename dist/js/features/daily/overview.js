@@ -1,6 +1,6 @@
-import { node } from '../../shared/dom.js?v=dd5e1730c69d';
-import { timeLabel } from '../../shared/dates.js?v=dd5e1730c69d';
-import { untimedLabel } from '../../shared/schedule.js?v=dd5e1730c69d';
+import { node } from '../../shared/dom.js?v=52d212cf1cd2';
+import { timeLabel } from '../../shared/dates.js?v=52d212cf1cd2';
+import { untimedLabel } from '../../shared/schedule.js?v=52d212cf1cd2';
 
 export function dayOverview({
   notes,
@@ -9,12 +9,13 @@ export function dayOverview({
   minuteNow,
   open,
   add,
+  move,
   reserveUntimed = false,
 }) {
   const overview = node('div', 'day-overview');
   overview.setAttribute('aria-label', 'Whole day schedule');
   function choose(entries, minute) {
-    if (entries.length === 1) return open(entries[0]);
+    if (entries.length === 1 && !move) return open(entries[0]);
     if (!entries.length) return add(minute);
     const dialog = node('dialog', 'day-hour-dialog');
     const heading = node('h2', '', minute === null ? 'Untimed plans' : timeLabel(minute, clock));
@@ -33,9 +34,21 @@ export function dayOverview({
         dialog.close();
         open(entry);
       };
-      dialog.append(button);
+      const row = node('div', 'hour-note-actions');
+      row.append(button);
+      if (move) {
+        const moveButton = node('button', 'secondary', 'Move');
+        moveButton.type = 'button';
+        moveButton.setAttribute('aria-label', 'Move ' + (entry.title || 'note'));
+        moveButton.onclick = () => {
+          dialog.close();
+          move(entry);
+        };
+        row.append(moveButton);
+      }
+      dialog.append(row);
     }
-    if (minute !== null) {
+    if (minute !== null || move) {
       const button = node('button', 'primary', 'Add note');
       button.type = 'button';
       button.onclick = () => {
@@ -56,7 +69,7 @@ export function dayOverview({
       `Untimed · ${untimed.length} ${untimed.length === 1 ? 'plan' : 'plans'}`,
     );
     button.type = 'button';
-    button.disabled = !untimed.length;
+    button.disabled = !untimed.length && !move;
     if (!untimed.length) button.textContent = '—';
     button.onclick = () => choose(untimed, null);
     overview.append(button);

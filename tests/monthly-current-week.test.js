@@ -4,7 +4,14 @@ import { parseHTML } from 'linkedom';
 import { currentWeek } from '../dist/js/features/monthly/current-week.js';
 
 test('week Schedule exposes appointment times and To Do cards can be browsed and completed', () => {
-  const { document } = parseHTML('<html><body></body></html>');
+  const { window, document } = parseHTML('<html><body></body></html>');
+  window.HTMLElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  window.HTMLElement.prototype.close = function () {
+    this.open = false;
+    this.dispatchEvent(new window.Event('close'));
+  };
   const previous = globalThis.document;
   globalThis.document = document;
   const entries = [
@@ -13,6 +20,7 @@ test('week Schedule exposes appointment times and To Do cards can be browsed and
   ];
   const edits = [];
   const completed = [];
+  const moved = [];
   const options = {
     week: [
       '2026-12-06',
@@ -30,6 +38,7 @@ test('week Schedule exposes appointment times and To Do cards can be browsed and
     actions: {
       edit: (...args) => edits.push(args),
       complete: (item) => completed.push(item.entry.id),
+      reschedule: (item) => moved.push(item),
     },
   };
   try {
@@ -44,6 +53,25 @@ test('week Schedule exposes appointment times and To Do cards can be browsed and
     assert.equal(edits[0][0].entry.minute, 990);
     assert.equal(edits[0][0].entry.allDay, false);
     assert.equal(edits[0][2], true);
+    schedule.querySelectorAll('.day-overview-hour')[14].click();
+    document.querySelector('[aria-label="Move Call"]').click();
+    assert.equal(moved[0].date, '2026-12-06');
+    assert.equal(moved[0].entry.id, 'a');
+    assert.equal(document.querySelector('.day-hour-dialog'), null);
+
+    schedule.querySelectorAll('.day-overview-hour')[14].click();
+    [...document.querySelectorAll('.day-hour-dialog button')]
+      .find((button) => button.textContent === 'Add note')
+      .click();
+    assert.equal(edits.at(-1)[0].entry.minute, 840);
+    assert.equal(edits.at(-1)[2], true);
+
+    schedule.querySelectorAll('.day-overview-hour')[14].click();
+    [...document.querySelectorAll('.day-hour-dialog button')]
+      .find((button) => button.textContent.includes('Call') && button.textContent !== 'Move')
+      .click();
+    assert.equal(edits.at(-1)[0].entry.id, 'a');
+    assert.equal(edits.at(-1)[2], undefined);
 
     const tasks = currentWeek({ ...options, mode: 'tasks' });
     const nav = tasks.querySelector('.week-deck-nav');

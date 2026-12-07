@@ -1,10 +1,10 @@
-import { dayOverview } from '../daily/overview.js?v=dd5e1730c69d';
-import { node } from '../../shared/dom.js?v=dd5e1730c69d';
-import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=dd5e1730c69d';
-import { untimedLabel } from '../../shared/schedule.js?v=dd5e1730c69d';
-import { noteTasks } from '../notes/formatting/tasks.js?v=dd5e1730c69d';
-import { renderNoteLines } from '../notes/render.js?v=dd5e1730c69d';
-import { noteTitle } from './model.js?v=dd5e1730c69d';
+import { dayOverview } from '../daily/overview.js?v=52d212cf1cd2';
+import { node } from '../../shared/dom.js?v=52d212cf1cd2';
+import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=52d212cf1cd2';
+import { untimedLabel } from '../../shared/schedule.js?v=52d212cf1cd2';
+import { noteTasks } from '../notes/formatting/tasks.js?v=52d212cf1cd2';
+import { renderNoteLines } from '../notes/render.js?v=52d212cf1cd2';
+import { noteTitle } from './model.js?v=52d212cf1cd2';
 
 export const WEEK_MODES = [
   ['schedule', 'Schedule'],
@@ -52,7 +52,16 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
     .join(' – ');
   const grid = node('div', 'current-week-grid');
   grid.setAttribute('aria-label', range);
-  section.append(heading, node('p', 'field-hint', range), controls, grid);
+  section.append(heading, node('p', 'field-hint', range), controls);
+  if (mode === 'schedule')
+    section.append(
+      node(
+        'p',
+        'field-hint week-edit-hint',
+        'Select an hour to add, edit, or move a note. Use + to add at a specific time.',
+      ),
+    );
+  section.append(grid);
   const state = getState();
   if (mode === 'schedule') {
     section.classList.add('week-hour-schedule');
@@ -141,6 +150,7 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
           minuteNow: now.getHours() * 60 + now.getMinutes(),
           reserveUntimed: true,
           open: (entry) => actions.edit({ date, entry }),
+          move: (entry) => actions.reschedule({ date, entry }),
           add: (minute) =>
             actions.edit(
               {
@@ -149,8 +159,8 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
                   id: crypto.randomUUID(),
                   title: '',
                   text: '',
-                  minute,
-                  allDay: false,
+                  minute: minute ?? 0,
+                  allDay: minute === null,
                   done: false,
                   task: false,
                 },
@@ -210,7 +220,11 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
         button('Move / time', () => actions.reschedule(item)),
         button('Delete', () => actions.remove(item)),
       );
-      tools.append(done, menu);
+      tools.append(
+        done,
+        button('Move', () => actions.reschedule(item), 'Move ' + noteTitle(entry)),
+        menu,
+      );
       card.append(tools);
       content.append(card);
     }

@@ -1,4 +1,4 @@
-import { readFile } from '../attachments/attachments.js?v=dd5e1730c69d';
+import { readFile } from '../attachments/attachments.js?v=52d212cf1cd2';
 export function shareAttachments(items) {
   return [
     ...new Map(
