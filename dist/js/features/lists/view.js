@@ -1,15 +1,15 @@
-import { untimedLabel } from '../../shared/schedule.js?v=90325c3d6671';
-import { renderFocusReports } from '../focus/reports.js?v=90325c3d6671';
-import { renderGuidedReports } from '../activities/view.js?v=90325c3d6671';
-import { node } from '../../shared/dom.js?v=90325c3d6671';
-import { timeLabel, parseDay } from '../../shared/dates.js?v=90325c3d6671';
-import { tagBadges } from '../notes/note-types.js?v=90325c3d6671';
-import { commitmentColors } from '../commitments/colors.js?v=90325c3d6671';
-import { renderNoteLines } from '../notes/render.js?v=90325c3d6671';
-import { noteTasks } from '../notes/formatting/tasks.js?v=90325c3d6671';
-import { attachmentList } from '../attachments/attachments.js?v=90325c3d6671';
-import { orderedItems, itemKey } from './model.js?v=90325c3d6671';
-import { bindListGestures } from './gestures.js?v=90325c3d6671';
+import { untimedLabel } from '../../shared/schedule.js?v=8bc19965a570';
+import { renderFocusReports } from '../focus/reports.js?v=8bc19965a570';
+import { renderGuidedReports } from '../activities/view.js?v=8bc19965a570';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
+import { timeLabel, parseDay } from '../../shared/dates.js?v=8bc19965a570';
+import { tagBadges } from '../notes/note-types.js?v=8bc19965a570';
+import { commitmentColors } from '../commitments/colors.js?v=8bc19965a570';
+import { renderNoteLines } from '../notes/render.js?v=8bc19965a570';
+import { noteTasks } from '../notes/formatting/tasks.js?v=8bc19965a570';
+import { attachmentList } from '../attachments/attachments.js?v=8bc19965a570';
+import { orderedItems, itemKey } from './model.js?v=8bc19965a570';
+import { bindListGestures } from './gestures.js?v=8bc19965a570';
 const statusFilters = new Map();
 const expandedCards = new Map();
 const collapsedCards = new Map();
@@ -29,10 +29,12 @@ export function cardList({
   onAdd,
   onPlan,
   defaultExpanded = false,
+  compact = false,
 }) {
   const section = node('section', 'planner-list-view'),
     tools = node('div', 'planner-list-tools'),
     list = node('div', 'planner-card-list');
+  section.classList.toggle('compact-note-list', compact);
   section.setAttribute('aria-label', `${view} note list`);
   const all = orderedItems(items, view),
     byKey = new Map(all.map((item) => [itemKey(item), item]));
@@ -94,7 +96,9 @@ export function cardList({
         ? `Q${entry.yearly.quarter} · Intention${entry.yearly.status === 'released' ? ' · Set aside' : ''}`
         : `${entry.weekly ? 'Week of ' : ''}${parseDay(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}${entry.weekly ? '' : entry.allDay ? ' · ' + untimedLabel(entry) : ' · ' + timeLabel(entry.minute, clock)}`;
       const meta = node('div', 'list-card-meta');
-      meta.append(node('span', '', stamp));
+      if (!compact) meta.append(node('span', '', stamp));
+      else if (!entry.allDay && !entry.weekly && !entry.yearly)
+        meta.append(node('span', '', timeLabel(entry.minute, clock)));
       const tags = tagBadges(entry);
       if (tags) meta.append(tags);
       card.append(meta);
@@ -103,7 +107,7 @@ export function cardList({
         'open',
         expanded.has(key) || (defaultExpanded && !collapsed.has(key)),
       );
-      const summary = node('summary', '', 'Details & actions');
+      const summary = node('summary', '', compact ? 'Details · ⋯' : 'Details & actions');
       summary.addEventListener('click', (event) => {
         event.preventDefault();
         if (details.toggleAttribute('open')) {
@@ -138,6 +142,7 @@ export function cardList({
         button(entry.yearly ? 'Move' : 'Reschedule', () => onReschedule(item)),
         button('Delete', () => actions.remove(item)),
       );
+      if (actions.duplicate) controls.append(button('Duplicate', () => actions.duplicate(item)));
       if (entry.yearly && onPlan) controls.prepend(button('Plan a next step', () => onPlan(item)));
       details.append(controls);
       card.append(details);

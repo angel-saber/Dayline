@@ -4,22 +4,22 @@ import {
   workDeadline,
   timerDue,
   sessionBreakSuggestion,
-} from './timing.js?v=90325c3d6671';
-import { timingControls } from './timing-view.js?v=90325c3d6671';
+} from './timing.js?v=8bc19965a570';
+import { timingControls } from './timing-view.js?v=8bc19965a570';
 import {
   createFlowPreparation,
   recoverySection,
   preparationReference,
-} from './flow-view.js?v=90325c3d6671';
-import { newFlow, newRecovery } from './flow-model.js?v=90325c3d6671';
-import { setupBreakTimer } from './break-timer.js?v=90325c3d6671';
-import { chooseRepeatScope } from '../repeating/scope.js?v=90325c3d6671';
-import { node } from '../../shared/dom.js?v=90325c3d6671';
-import { indentLevel } from '../notes/formatting/indents.js?v=90325c3d6671';
-import { attachmentList, bindFileDrop } from '../attachments/attachments.js?v=90325c3d6671';
-import { tagBadges, categoryOptions, noteTags } from '../notes/note-types.js?v=90325c3d6671';
-import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=90325c3d6671';
-import { dayKey, timeLabel, bucket } from '../../shared/schedule.js?v=90325c3d6671';
+} from './flow-view.js?v=8bc19965a570';
+import { newFlow, newRecovery } from './flow-model.js?v=8bc19965a570';
+import { setupBreakTimer } from './break-timer.js?v=8bc19965a570';
+import { chooseRepeatScope } from '../repeating/scope.js?v=8bc19965a570';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
+import { indentLevel } from '../notes/formatting/indents.js?v=8bc19965a570';
+import { attachmentList, bindFileDrop } from '../attachments/attachments.js?v=8bc19965a570';
+import { tagBadges, categoryOptions, noteTags } from '../notes/note-types.js?v=8bc19965a570';
+import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=8bc19965a570';
+import { dayKey, timeLabel, bucket } from '../../shared/schedule.js?v=8bc19965a570';
 import {
   focusIntervalNotes,
   newFocus,
@@ -31,10 +31,10 @@ import {
   durationLabel,
   MANTRAS,
   INSPIRATION,
-} from './model.js?v=90325c3d6671';
-import { createNoteEditor } from '../notes/note-editor.js?v=90325c3d6671';
-import { renderFormatted } from '../notes/formatting/format.js?v=90325c3d6671';
-import { noteTasks } from '../notes/formatting/tasks.js?v=90325c3d6671';
+} from './model.js?v=8bc19965a570';
+import { createNoteEditor } from '../notes/note-editor.js?v=8bc19965a570';
+import { renderFormatted } from '../notes/formatting/format.js?v=8bc19965a570';
+import { noteTasks } from '../notes/formatting/tasks.js?v=8bc19965a570';
 const KEY = 'dayline.focus.v1';
 
 const button = (text, action, className = 'secondary') => {

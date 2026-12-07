@@ -4317,3 +4317,211 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
     height: 150px;
   }
 }
+
+.daily-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.daily-header .date-heading {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.daily-header .date-heading h1 {
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+
+.daily-header #date-footer {
+  position: static;
+  display: flex;
+  align-items: center;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.daily-header #date-footer {
+  min-height: 0;
+  gap: 10px;
+}
+
+.daily-header #date-footer :is(#footer-date, #previous-label, #next-label) {
+  display: none;
+}
+
+.daily-header .date-picker-label::before {
+  content: 'Date';
+}
+
+.daily-header #note-search {
+  width: min(310px, 28vw);
+}
+
+.daily-header .note-search-bar {
+  margin: 0;
+}
+
+#daily-view > .eyebrow {
+  display: none;
+}
+
+.daily-dashboard {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.daily-dashboard > .daily-page-section {
+  position: relative;
+  padding-top: 0;
+}
+
+.daily-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--paper);
+  padding-block: 10px;
+}
+
+.daily-dashboard .daily-panel-header h2 {
+  margin: 0;
+}
+
+.panel-expand {
+  font-size: 11px;
+  padding: 5px 8px;
+}
+
+.daily-dashboard:has([data-expanded]) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.daily-dashboard:has([data-expanded]) > :not([data-expanded]) {
+  display: none;
+}
+
+.daily-dashboard .planner-note-card {
+  padding: 7px 9px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.daily-dashboard .list-note-title {
+  font-size: 14px;
+}
+
+.daily-dashboard .planner-list-view > .field-hint {
+  display: none;
+}
+
+.daily-dashboard .list-card-meta:empty {
+  display: none;
+}
+
+.daily-dashboard .slot {
+  padding-block: 8px;
+  min-height: 48px;
+}
+
+.daily-dashboard .entry {
+  padding: 7px;
+}
+
+.daily-dashboard .daily-note-title {
+  font-size: 14px;
+}
+
+.daily-dashboard .note-header {
+  align-items: start;
+}
+
+.schedule-card-menu summary,
+.schedule-note-details summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.schedule-card-menu .entry-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.schedule-card-menu[open] {
+  padding: 5px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.daily-context {
+  margin-bottom: 8px;
+}
+
+.daily-context > summary {
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.commitments-inline > :is(.commitment-eyebrow, .commitment-subtitle) {
+  display: none;
+}
+
+.commitments-inline .commitment-row {
+  padding: 8px;
+  margin-bottom: 6px;
+}
+
+.journal-compose {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  justify-items: start;
+}
+
+.journal-compose textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  resize: vertical;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+  .daily-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .daily-header #note-search {
+    width: 100%;
+  }
+
+  #daily-search-slot {
+    width: 100%;
+  }
+
+  .daily-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+}

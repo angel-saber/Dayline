@@ -1,4 +1,4 @@
-import { STORIES } from './catalog.js?v=90325c3d6671';
+import { STORIES } from './catalog.js?v=8bc19965a570';
 export const FAVORITES_KEY = 'dayline.inspiration.favorites.v1';
 export const CHALLENGES = [...new Set(STORIES.map((story) => story.challenge))];
 export const FIELDS = [...new Set(STORIES.map((story) => story.field))].sort((a, b) =>
