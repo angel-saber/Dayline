@@ -1,14 +1,14 @@
-import { node } from '../../shared/dom.js?v=90325c3d6671';
-import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=90325c3d6671';
-import { untimedLabel } from '../../shared/schedule.js?v=90325c3d6671';
-import { noteTasks } from '../notes/formatting/tasks.js?v=90325c3d6671';
-import { renderNoteLines } from '../notes/render.js?v=90325c3d6671';
-import { noteTitle } from './model.js?v=90325c3d6671';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
+import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=8bc19965a570';
+import { untimedLabel } from '../../shared/schedule.js?v=8bc19965a570';
+import { noteTasks } from '../notes/formatting/tasks.js?v=8bc19965a570';
+import { renderNoteLines } from '../notes/render.js?v=8bc19965a570';
+import { noteTitle } from './model.js?v=8bc19965a570';
 
 export const WEEK_MODES = [
   ['schedule', 'Schedule'],
-  ['tasks', 'To-do lists'],
-  ['free', 'Free notes'],
+  ['tasks', 'To Do'],
+  ['free', 'Journal'],
 ];
 
 export function weekEntries(notes, mode) {
@@ -84,7 +84,7 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
             null,
             true,
           ),
-        `Add ${mode === 'free' ? 'free note' : 'note'} for ${label}`,
+        `Add ${mode === 'free' ? 'journal entry' : 'note'} for ${label}`,
       ),
     );
     const content = node('div', 'current-week-day-content');

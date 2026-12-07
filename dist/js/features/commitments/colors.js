@@ -1,4 +1,4 @@
-import { getPersonality, personality } from '../../personalities/index.js?v=90325c3d6671';
+import { getPersonality, personality } from '../../personalities/index.js?v=8bc19965a570';
 // The saved list position, not its temporary pending/done position, defines color.
 export function commitmentColors(index, mode = personality()) {
   const palette = getPersonality(mode).commitmentPalette;

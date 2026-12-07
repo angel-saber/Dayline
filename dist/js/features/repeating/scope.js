@@ -1,4 +1,4 @@
-import { node } from '../../shared/dom.js?v=90325c3d6671';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
 export function chooseRepeatScope(action, choose) {
   const dialog = node('dialog', 'repeat-scope-dialog');
   dialog.setAttribute('aria-labelledby', 'repeat-scope-heading');

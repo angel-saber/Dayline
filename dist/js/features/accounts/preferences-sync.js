@@ -1,7 +1,7 @@
-import { PERSONALITY_IDS } from '../../personalities/ids.js?v=90325c3d6671';
-import { validState } from '../../shared/storage.js?v=90325c3d6671';
-import { availableHours } from '../settings/available-hours.js?v=90325c3d6671';
-import { validTagSettings } from '../notes/note-types.js?v=90325c3d6671';
+import { PERSONALITY_IDS } from '../../personalities/ids.js?v=8bc19965a570';
+import { validState } from '../../shared/storage.js?v=8bc19965a570';
+import { availableHours } from '../settings/available-hours.js?v=8bc19965a570';
+import { validTagSettings } from '../notes/note-types.js?v=8bc19965a570';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const clone = (value) => structuredClone(value);

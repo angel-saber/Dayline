@@ -13,7 +13,7 @@
       rel="icon"
       href="./icon.svg"
       type="image/svg+xml" /><script src="./js/personalities/appearance.js?v=f7d46584125e"></script
-    ><link rel="stylesheet" href="./styles.css?v=90325c3d6671"
+    ><link rel="stylesheet" href="./styles.css?v=8bc19965a570"
   /></head>
   <body>
     <header class="topbar"
@@ -122,10 +122,13 @@
         <div id="note-search"></div>
         <section id="daily-view" aria-labelledby="day-heading">
           <div class="eyebrow" id="relative-day">YOUR DAY, AT YOUR PACE</div>
-          <div class="date-heading"
-            ><h1 id="day-heading"></h1
-            ><button id="today-top" class="pill">Today <span>↗</span></button></div
-          >
+          <div class="daily-header"
+            ><div class="date-heading"
+              ><h1 id="day-heading"></h1
+              ><button id="today-top" class="pill">Today <span>↗</span></button></div
+            >
+            <div id="daily-search-slot"></div
+          ></div>
           <div id="daily-dashboard" class="daily-dashboard">
             <section
               id="daily-schedule-section"
@@ -133,8 +136,11 @@
               aria-labelledby="daily-schedule-heading"
             >
               <h2 id="daily-schedule-heading">Schedule</h2>
-              <div id="daily-period-summary"></div>
-              <p id="daily-quote" class="intro">A small beginning is still a beginning.</p>
+              <details class="daily-context"
+                ><summary>Day overview &amp; inspiration</summary>
+                <div id="daily-period-summary"></div>
+                <p id="daily-quote" class="intro">A small beginning is still a beginning.</p>
+              </details>
               <div id="daily-adjust"></div>
               <div id="daily-select-controls"></div>
               <div class="day-summary"
@@ -168,7 +174,7 @@
               class="daily-page-section"
               aria-labelledby="daily-list-heading"
             >
-              <h2 id="daily-list-heading">List</h2>
+              <h2 id="daily-list-heading">To Do</h2>
               <div id="daily-card-list"></div>
             </section>
             <section
@@ -184,8 +190,8 @@
               class="daily-page-section"
               aria-labelledby="daily-free-heading"
             >
-              <h2 id="daily-free-heading">Free notes</h2>
-              <p class="field-hint">Ideas, thoughts, and anything else for this day.</p>
+              <h2 id="daily-free-heading">Journal</h2>
+              <p class="field-hint"></p>
               <div id="daily-free-notes"></div>
             </section>
           </div>
@@ -472,5 +478,5 @@
       ></dialog
     >
     <div class="sr-only" id="announcer" aria-live="polite"></div>
-    <script type="module" src="./js/app.js?v=90325c3d6671"></script> </body
+    <script type="module" src="./js/app.js?v=8bc19965a570"></script> </body
 ></html>

@@ -1,12 +1,12 @@
-import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=90325c3d6671';
-import { commitmentTimelineDrag } from './timeline-drag.js?v=90325c3d6671';
-import { commitmentColors } from './colors.js?v=90325c3d6671';
+import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=8bc19965a570';
+import { commitmentTimelineDrag } from './timeline-drag.js?v=8bc19965a570';
+import { commitmentColors } from './colors.js?v=8bc19965a570';
 import {
   commitmentRecords,
   commitmentToken,
   importDeviceCommitments,
-} from './account-state.js?v=90325c3d6671';
-import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=90325c3d6671';
+} from './account-state.js?v=8bc19965a570';
+import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=8bc19965a570';
 import {
   readAwakeHours,
   awakeMinutes,
@@ -15,11 +15,11 @@ import {
   assertCommitmentBudget,
   AWAKE_HOURS_EVENT,
   AWAKE_HOURS_KEY,
-} from '../settings/awake-hours.js?v=90325c3d6671';
-import { readTiming } from '../focus/timing.js?v=90325c3d6671';
-import { dayKey } from '../../shared/dates.js?v=90325c3d6671';
-import { bucket } from '../../shared/schedule.js?v=90325c3d6671';
-import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=90325c3d6671';
+} from '../settings/awake-hours.js?v=8bc19965a570';
+import { readTiming } from '../focus/timing.js?v=8bc19965a570';
+import { dayKey } from '../../shared/dates.js?v=8bc19965a570';
+import { bucket } from '../../shared/schedule.js?v=8bc19965a570';
+import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=8bc19965a570';
 import {
   COMMITMENT_STATE_KEY,
   DURATION_PRESETS,
@@ -33,14 +33,14 @@ import {
   acknowledgePenalty,
   changeItems,
   pendingCommitments,
-} from './game.js?v=90325c3d6671';
-import { node } from '../../shared/dom.js?v=90325c3d6671';
+} from './game.js?v=8bc19965a570';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
 import {
   COMMITMENTS_KEY,
   SUGGESTIONS,
   validCommitments,
   practiceProgress,
-} from './model.js?v=90325c3d6671';
+} from './model.js?v=8bc19965a570';
 function button(text, action, kind = 'secondary') {
   const b = node('button', kind, text);
   b.type = 'button';
@@ -223,12 +223,14 @@ export function setupCommitments({
       'Without an account, commitments stay in this browser. When signed in, the account list and progress sync; existing device habits can be imported separately.',
     ),
   );
+  if (embeddedRoot) {
+    preferences.append(capacity, accountPanel);
+  }
   dialog.append(
     node('p', 'commitment-eyebrow', 'DAYDREAMER / DAILY PRACTICE'),
     header,
     node('p', 'commitment-subtitle', 'A little time. Every day.'),
-    capacity,
-    accountPanel,
+    ...(embeddedRoot ? [] : [capacity, accountPanel]),
     status,
     listHeading,
     list,

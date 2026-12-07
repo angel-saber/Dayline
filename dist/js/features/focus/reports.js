@@ -1,6 +1,6 @@
-import { flowLines, recoveryLines } from './flow-model.js?v=90325c3d6671';
-import { node } from '../../shared/dom.js?v=90325c3d6671';
-import { durationLabel } from './model.js?v=90325c3d6671';
+import { flowLines, recoveryLines } from './flow-model.js?v=8bc19965a570';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
+import { durationLabel } from './model.js?v=8bc19965a570';
 
 export function renderFocusReports(container, reports = []) {
   for (const report of reports) {

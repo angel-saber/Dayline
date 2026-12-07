@@ -1236,6 +1236,26 @@ test('the assembled planner starts, switches views/personalities, edits settings
       (note) => note.title === 'Loose idea',
     );
     assert.equal(loose.dailyFree, true);
+    assert.equal(document.querySelector('#daily-list-heading').textContent, 'To Do');
+    assert.equal(document.querySelector('#daily-free-heading').textContent, 'Journal');
+    const journalInput = document.querySelector('.journal-compose textarea');
+    journalInput.value = 'A thought written directly in Journal';
+    journalInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+    document
+      .querySelector('.journal-compose')
+      .dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+    assert.ok(
+      JSON.parse(local.getItem('dayline.v1')).days[today].some(
+        (note) => note.dailyFree && note.text === 'A thought written directly in Journal',
+      ),
+    );
+    const expandPanel = document.querySelector('#daily-free-section .panel-expand');
+    expandPanel.click();
+    assert.equal(expandPanel.getAttribute('aria-expanded'), 'true');
+    assert.ok(document.querySelector('#daily-free-section[data-expanded]'));
+    expandPanel.click();
+    assert.equal(document.querySelector('.daily-page-section[data-expanded]'), null);
+
     assert.equal(document.querySelector('#timeline').textContent.includes('Loose idea'), false);
     assert.match(document.querySelector('#daily-free-notes').textContent, /Loose idea/);
     assert.equal(

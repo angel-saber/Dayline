@@ -1,6 +1,6 @@
-import { duplicateNote } from '../notes/duplicate.js?v=90325c3d6671';
-import { dayKey, parseDay, offsetDay } from '../../shared/schedule.js?v=90325c3d6671';
-import { validDate } from '../bulk/model.js?v=90325c3d6671';
+import { duplicateNote } from '../notes/duplicate.js?v=8bc19965a570';
+import { dayKey, parseDay, offsetDay } from '../../shared/schedule.js?v=8bc19965a570';
+import { validDate } from '../bulk/model.js?v=8bc19965a570';
 export function weekStart(date) {
   if (!validDate(date)) throw new Error('Choose a valid date.');
   return offsetDay(date, -parseDay(date).getDay());

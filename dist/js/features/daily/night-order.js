@@ -1,5 +1,5 @@
-import { node } from '../../shared/dom.js?v=90325c3d6671';
-import { hourInput, inputMinute } from '../settings/available-hours.js?v=90325c3d6671';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
+import { hourInput, inputMinute } from '../settings/available-hours.js?v=8bc19965a570';
 export const NIGHT_ORDER_KEY = 'dayline.daily-order.v1';
 export function readNightOrder(storage = localStorage) {
   try {

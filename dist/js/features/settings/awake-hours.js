@@ -1,5 +1,5 @@
-import { node } from '../../shared/dom.js?v=90325c3d6671';
-import { hourInput, inputMinute } from './available-hours.js?v=90325c3d6671';
+import { node } from '../../shared/dom.js?v=8bc19965a570';
+import { hourInput, inputMinute } from './available-hours.js?v=8bc19965a570';
 export const AWAKE_HOURS_KEY = 'dayline.awake-hours.v1';
 export const AWAKE_HOURS_EVENT = 'dayline:awake-hours';
 export const DEFAULT_AWAKE_HOURS = Object.freeze({ from: 420, to: 1380 });
