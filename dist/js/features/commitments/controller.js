@@ -1,12 +1,12 @@
-import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=24167d544bab';
-import { commitmentTimelineDrag } from './timeline-drag.js?v=24167d544bab';
-import { commitmentColors } from './colors.js?v=24167d544bab';
+import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=dd5e1730c69d';
+import { commitmentTimelineDrag } from './timeline-drag.js?v=dd5e1730c69d';
+import { commitmentColors } from './colors.js?v=dd5e1730c69d';
 import {
   commitmentRecords,
   commitmentToken,
   importDeviceCommitments,
-} from './account-state.js?v=24167d544bab';
-import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=24167d544bab';
+} from './account-state.js?v=dd5e1730c69d';
+import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=dd5e1730c69d';
 import {
   readAwakeHours,
   awakeMinutes,
@@ -15,11 +15,11 @@ import {
   assertCommitmentBudget,
   AWAKE_HOURS_EVENT,
   AWAKE_HOURS_KEY,
-} from '../settings/awake-hours.js?v=24167d544bab';
-import { readTiming } from '../focus/timing.js?v=24167d544bab';
-import { dayKey } from '../../shared/dates.js?v=24167d544bab';
-import { bucket } from '../../shared/schedule.js?v=24167d544bab';
-import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=24167d544bab';
+} from '../settings/awake-hours.js?v=dd5e1730c69d';
+import { readTiming } from '../focus/timing.js?v=dd5e1730c69d';
+import { dayKey } from '../../shared/dates.js?v=dd5e1730c69d';
+import { bucket } from '../../shared/schedule.js?v=dd5e1730c69d';
+import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=dd5e1730c69d';
 import {
   COMMITMENT_STATE_KEY,
   DURATION_PRESETS,
@@ -33,14 +33,14 @@ import {
   acknowledgePenalty,
   changeItems,
   pendingCommitments,
-} from './game.js?v=24167d544bab';
-import { node } from '../../shared/dom.js?v=24167d544bab';
+} from './game.js?v=dd5e1730c69d';
+import { node } from '../../shared/dom.js?v=dd5e1730c69d';
 import {
   COMMITMENTS_KEY,
   SUGGESTIONS,
   validCommitments,
   practiceProgress,
-} from './model.js?v=24167d544bab';
+} from './model.js?v=dd5e1730c69d';
 function button(text, action, kind = 'secondary') {
   const b = node('button', kind, text);
   b.type = 'button';

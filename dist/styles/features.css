@@ -5210,3 +5210,23 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 #daily-commitments-section:not([data-expanded]) .commitments-list {
   flex-shrink: 0;
 }
+
+@media (min-width: 701px) {
+  .daily-dashboard {
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+#daily-free-section .journal-compose textarea {
+  min-height: clamp(110px, 18dvh, 220px);
+}
+
+@media (max-width: 700px) {
+  .daily-dashboard {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}
+
+.daily-dashboard:has([data-expanded]) {
+  grid-template-rows: minmax(0, 1fr);
+}

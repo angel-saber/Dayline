@@ -1,5 +1,5 @@
-import { validTags } from '../notes/note-types.js?v=24167d544bab';
-import { dayKey, parseDay, offsetDay } from '../../shared/schedule.js?v=24167d544bab';
+import { validTags } from '../notes/note-types.js?v=dd5e1730c69d';
+import { dayKey, parseDay, offsetDay } from '../../shared/schedule.js?v=dd5e1730c69d';
 export function monthWeeks(month) {
   const first = month + '-01',
     start = offsetDay(first, -parseDay(first).getDay()),
