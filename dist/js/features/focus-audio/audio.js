@@ -1,4 +1,4 @@
-import { musicProfile, musicLength, renderMusic } from './music.js?v=dd5e1730c69d';
+import { musicProfile, musicLength, renderMusic } from './music.js?v=52d212cf1cd2';
 // All sounds are generated locally; no remote tracks, accounts or audio downloads.
 export class FocusAudio {
   constructor() {

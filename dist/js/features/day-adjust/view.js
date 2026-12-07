@@ -1,11 +1,11 @@
-import { node } from '../../shared/dom.js?v=dd5e1730c69d';
-import { dayKey, offsetDay, timeLabel } from '../../shared/dates.js?v=dd5e1730c69d';
+import { node } from '../../shared/dom.js?v=52d212cf1cd2';
+import { dayKey, offsetDay, timeLabel } from '../../shared/dates.js?v=52d212cf1cd2';
 import {
   availableHours,
   hourInput,
   inputMinute,
-} from '../settings/available-hours.js?v=dd5e1730c69d';
-import { candidates, previewSchedule, enabled, EXPERIMENT_KEY } from './model.js?v=dd5e1730c69d';
+} from '../settings/available-hours.js?v=52d212cf1cd2';
+import { candidates, previewSchedule, enabled, EXPERIMENT_KEY } from './model.js?v=52d212cf1cd2';
 const modes = [
   ['start', 'Help me start'],
   ['behind', 'I’m falling behind'],

@@ -1,4 +1,4 @@
-import { openAttachmentPreview, downloadAttachmentBlob } from './preview.js?v=dd5e1730c69d';
+import { openAttachmentPreview, downloadAttachmentBlob } from './preview.js?v=52d212cf1cd2';
 // Files stay in this browser; notes contain only small, portable references.
 export const MAX_FILE_SIZE = 10 * 1024 * 1024,
   MAX_ATTACHMENTS = 10,

@@ -5230,3 +5230,26 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 .daily-dashboard:has([data-expanded]) {
   grid-template-rows: minmax(0, 1fr);
 }
+
+.hour-note-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px;
+}
+
+.hour-note-actions > :first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.week-hour-schedule .week-edit-hint {
+  font-size: 11px;
+}
+
+.week-hour-schedule .current-week-day-header > button {
+  min-width: 24px;
+  padding: 2px 6px;
+}
