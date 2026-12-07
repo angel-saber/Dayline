@@ -3,29 +3,29 @@ import {
   writeNoteClipboard,
   readNoteClipboard,
   pasteNoteFragment,
-} from './clipboard.js?v=4c09e4e758d4';
-import { node as element } from '../../shared/dom.js?v=4c09e4e758d4';
+} from './clipboard.js?v=90325c3d6671';
+import { node as element } from '../../shared/dom.js?v=90325c3d6671';
 import {
   applyIndent,
   editIndents,
   indentLevel,
   MAX_INDENT,
-} from './formatting/indents.js?v=4c09e4e758d4';
+} from './formatting/indents.js?v=90325c3d6671';
 import {
   prepareUploadFiles,
   reviewCompression,
-} from '../attachments/file-compression.js?v=4c09e4e758d4';
-import { addFiles, attachmentList } from '../attachments/attachments.js?v=4c09e4e758d4';
-import { typeChips, noteTags } from './note-types.js?v=4c09e4e758d4';
-import { safeLink } from './formatting/links.js?v=4c09e4e758d4';
-import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=4c09e4e758d4';
+} from '../attachments/file-compression.js?v=90325c3d6671';
+import { addFiles, attachmentList } from '../attachments/attachments.js?v=90325c3d6671';
+import { typeChips, noteTags } from './note-types.js?v=90325c3d6671';
+import { safeLink } from './formatting/links.js?v=90325c3d6671';
+import { toggleBullets, editBullets, selectedLines } from './formatting/bullets.js?v=90325c3d6671';
 import {
   HIGHLIGHTS,
   renderFormatted,
   editFormat,
   setLink,
-} from './formatting/format.js?v=4c09e4e758d4';
-import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=4c09e4e758d4';
+} from './formatting/format.js?v=90325c3d6671';
+import { lineRange, noteTasks, editTasks } from './formatting/tasks.js?v=90325c3d6671';
 import {
   recognizeBullets,
   replaceText,
@@ -34,7 +34,7 @@ import {
   applyCheckbox,
   checkTask,
   selectionStyle,
-} from './editor-state.js?v=4c09e4e758d4';
+} from './editor-state.js?v=90325c3d6671';
 
 const makeButton = (text, label, action) => {
   const el = element('button', '', text);

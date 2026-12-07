@@ -1,5 +1,5 @@
-import { createSupabaseServices } from './providers/supabase.js?v=4c09e4e758d4';
-import { validateAccountServices } from './service-contract.js?v=4c09e4e758d4';
+import { createSupabaseServices } from './providers/supabase.js?v=90325c3d6671';
+import { validateAccountServices } from './service-contract.js?v=90325c3d6671';
 
 // Add explicitly registered adapters; never import code from a configured URL.
 const PROVIDERS = Object.freeze({ supabase: createSupabaseServices });

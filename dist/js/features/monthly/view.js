@@ -1,12 +1,13 @@
-import { layoutToggle, readLayout } from '../lists/preferences.js?v=4c09e4e758d4';
-import { listItems } from '../lists/model.js?v=4c09e4e758d4';
-import { cardList } from '../lists/view.js?v=4c09e4e758d4';
-import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=4c09e4e758d4';
-import { summarySource, summarizePeriod } from '../summaries/model.js?v=4c09e4e758d4';
-import { createPeriodSummary } from '../summaries/view.js?v=4c09e4e758d4';
-import { openExpandedDay } from './expanded-day.js?v=4c09e4e758d4';
-import { node } from '../../shared/dom.js?v=4c09e4e758d4';
-import { createWeeklySection } from './weekly-notes.js?v=4c09e4e758d4';
+import { currentWeek as buildCurrentWeek } from './current-week.js?v=90325c3d6671';
+import { layoutToggle, readLayout } from '../lists/preferences.js?v=90325c3d6671';
+import { listItems } from '../lists/model.js?v=90325c3d6671';
+import { cardList } from '../lists/view.js?v=90325c3d6671';
+import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=90325c3d6671';
+import { summarySource, summarizePeriod } from '../summaries/model.js?v=90325c3d6671';
+import { createPeriodSummary } from '../summaries/view.js?v=90325c3d6671';
+import { openExpandedDay } from './expanded-day.js?v=90325c3d6671';
+import { node } from '../../shared/dom.js?v=90325c3d6671';
+import { createWeeklySection } from './weekly-notes.js?v=90325c3d6671';
 import {
   NOTE_TYPES,
   categoryOptions,
@@ -16,11 +17,11 @@ import {
   typeBadge,
   noteTags,
   categoryLabel,
-} from '../notes/note-types.js?v=4c09e4e758d4';
-import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=4c09e4e758d4';
-import { dateActions } from './date-actions.js?v=4c09e4e758d4';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=4c09e4e758d4';
-import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=4c09e4e758d4';
+} from '../notes/note-types.js?v=90325c3d6671';
+import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=90325c3d6671';
+import { dateActions } from './date-actions.js?v=90325c3d6671';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=90325c3d6671';
+import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=90325c3d6671';
 
 const button = (text, label, action) => {
   const el = node('button', '', text);
@@ -58,6 +59,7 @@ export function setupMonthly({
   applyWeekly,
 }) {
   let allFilters = true;
+  let weekMode = 'schedule';
   const filters = new Set(['none', ...Object.keys(NOTE_TYPES)]);
   let month = dayKey().slice(0, 7),
     drag = null,
@@ -362,45 +364,20 @@ export function setupMonthly({
       );
     const currentWeek = monthWeeks(month).find((week) => week.includes(dayKey()));
     if (currentWeek && listActions) {
-      const featured = node('section', 'month-current-week');
-      featured.setAttribute('aria-labelledby', 'current-week-heading');
-      const heading = node('h2', '', 'This week');
-      heading.id = 'current-week-heading';
-      featured.append(
-        heading,
-        node(
-          'p',
-          'field-hint',
-          currentWeek
-            .map((date) =>
-              parseDay(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-            )
-            .filter((_, index) => index === 0 || index === 6)
-            .join(' – '),
-        ),
-        cardList({
-          items: currentWeek.flatMap((date) =>
-            (getState().days[date] || [])
-              .filter(
-                (entry) => !entry.yearly && !entry.dailyFree && matchesNoteType(entry, filters),
-              )
-              .map((entry) => ({ date, entry })),
-          ),
-          view: 'current-week',
-          defaultExpanded: true,
-          clock: getState().settings.clock,
-          actions: {
-            ...listActions,
-            reorder: (_, items, source, target, after) =>
-              listActions.reorder('monthly', items, source, target, after),
-            resetOrder: (_, items) => listActions.resetOrder('monthly', items),
+      content.append(
+        buildCurrentWeek({
+          week: currentWeek,
+          mode: weekMode,
+          onMode(value) {
+            weekMode = value;
+            render();
+            root.querySelector(`[data-week-mode="${value}"]`)?.focus({ preventScroll: true });
           },
-          onEdit: listActions.edit,
-          onReschedule: listActions.reschedule,
-          onAdd: () => quickAdd(dayKey()),
+          getState,
+          actions: listActions,
+          matches: (entry) => matchesNoteType(entry, filters),
         }),
       );
-      content.append(featured);
     }
     if (readLayout('monthly') === 'list' && listActions) {
       content.append(

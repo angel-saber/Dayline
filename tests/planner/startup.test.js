@@ -1250,7 +1250,15 @@ test('the assembled planner starts, switches views/personalities, edits settings
     );
 
     document.querySelector('#monthly-tab').click();
-    assert.ok(document.querySelector('.month-current-week .list-card-details[open]'));
+    assert.equal(document.querySelectorAll('.current-week-day').length, 7);
+    document.querySelector('[data-week-mode="free"]').click();
+    assert.match(document.querySelector('.month-current-week').textContent, /Loose idea/);
+    document.querySelector('[data-week-mode="tasks"]').click();
+    assert.equal(
+      document.querySelector('.month-current-week').textContent.includes('Loose idea'),
+      false,
+    );
+    document.querySelector('[data-week-mode="schedule"]').click();
     document.querySelector('#monthly-view [data-layout-option="list"]').click();
     assert.ok(document.querySelector('#monthly-view .planner-list-view'));
     document.querySelector('#monthly-view [data-layout-option="schedule"]').click();
