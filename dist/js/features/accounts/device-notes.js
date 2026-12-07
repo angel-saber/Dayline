@@ -1,4 +1,4 @@
-import { load, validState } from '../../shared/storage.js?v=24167d544bab';
+import { load, validState } from '../../shared/storage.js?v=dd5e1730c69d';
 
 const SNAPSHOT = 'dayline.device-before-signin.v1';
 export const countDeviceNotes = (state) =>

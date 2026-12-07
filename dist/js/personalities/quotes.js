@@ -1,4 +1,4 @@
-import { getPersonality } from './index.js?v=24167d544bab';
+import { getPersonality } from './index.js?v=dd5e1730c69d';
 // Original local copy; no API, tracking, or network requests.
 export function dailyQuote(date = new Date(), mode = 'zen') {
   // Use local calendar components, then UTC for day arithmetic. This keeps the
