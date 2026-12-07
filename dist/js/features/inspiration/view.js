@@ -1,12 +1,12 @@
-import { node } from '../../shared/dom.js?v=8bc19965a570';
-import { STORIES } from './catalog.js?v=8bc19965a570';
+import { node } from '../../shared/dom.js?v=61ebd849ebbe';
+import { STORIES } from './catalog.js?v=61ebd849ebbe';
 import {
   CHALLENGES,
   FIELDS,
   FAVORITES_KEY,
   validFavorites,
   filterStories,
-} from './model.js?v=8bc19965a570';
+} from './model.js?v=61ebd849ebbe';
 const button = (label, action, cls = 'secondary') => {
   const value = node('button', cls, label);
   value.type = 'button';
