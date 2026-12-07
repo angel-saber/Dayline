@@ -1,8 +1,16 @@
-import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
-import { timeLabel } from '../../shared/dates.js?v=9d1fc3d300ea';
-import { untimedLabel } from '../../shared/schedule.js?v=9d1fc3d300ea';
+import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
+import { timeLabel } from '../../shared/dates.js?v=ddf5fcbc24a9';
+import { untimedLabel } from '../../shared/schedule.js?v=ddf5fcbc24a9';
 
-export function dayOverview({ notes, clock, isToday, minuteNow, open, add }) {
+export function dayOverview({
+  notes,
+  clock,
+  isToday,
+  minuteNow,
+  open,
+  add,
+  reserveUntimed = false,
+}) {
   const overview = node('div', 'day-overview');
   overview.setAttribute('aria-label', 'Whole day schedule');
   function choose(entries, minute) {
@@ -41,13 +49,15 @@ export function dayOverview({ notes, clock, isToday, minuteNow, open, add }) {
     dialog.showModal();
   }
   const untimed = notes.filter((note) => note.allDay);
-  if (untimed.length) {
+  if (untimed.length || reserveUntimed) {
     const button = node(
       'button',
       'day-overview-untimed',
       `Untimed · ${untimed.length} ${untimed.length === 1 ? 'plan' : 'plans'}`,
     );
     button.type = 'button';
+    button.disabled = !untimed.length;
+    if (!untimed.length) button.textContent = '—';
     button.onclick = () => choose(untimed, null);
     overview.append(button);
   }

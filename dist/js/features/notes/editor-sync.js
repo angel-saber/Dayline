@@ -1,4 +1,4 @@
-import { validState } from '../../shared/storage.js?v=9d1fc3d300ea';
+import { validState } from '../../shared/storage.js?v=ddf5fcbc24a9';
 
 // An untouched note can keep its editor when other notes or settings sync.
 // Never keep a stale editor when its own note was changed or deleted remotely.

@@ -1,5 +1,5 @@
-import { reminderChime } from './reminder-chime.js?v=9d1fc3d300ea';
-import { dayKey, dueEntries, bucket, dailySlotKey } from '../../shared/schedule.js?v=9d1fc3d300ea';
+import { reminderChime } from './reminder-chime.js?v=ddf5fcbc24a9';
+import { dayKey, dueEntries, bucket, dailySlotKey } from '../../shared/schedule.js?v=ddf5fcbc24a9';
 export class Reminders {
   constructor(getState, onDue, onError, onOpen = () => {}, onAudioState = () => {}) {
     this.getState = getState;

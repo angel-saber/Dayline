@@ -1,9 +1,10 @@
-import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
-import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=9d1fc3d300ea';
-import { untimedLabel } from '../../shared/schedule.js?v=9d1fc3d300ea';
-import { noteTasks } from '../notes/formatting/tasks.js?v=9d1fc3d300ea';
-import { renderNoteLines } from '../notes/render.js?v=9d1fc3d300ea';
-import { noteTitle } from './model.js?v=9d1fc3d300ea';
+import { dayOverview } from '../daily/overview.js?v=ddf5fcbc24a9';
+import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
+import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=ddf5fcbc24a9';
+import { untimedLabel } from '../../shared/schedule.js?v=ddf5fcbc24a9';
+import { noteTasks } from '../notes/formatting/tasks.js?v=ddf5fcbc24a9';
+import { renderNoteLines } from '../notes/render.js?v=ddf5fcbc24a9';
+import { noteTitle } from './model.js?v=ddf5fcbc24a9';
 
 export const WEEK_MODES = [
   ['schedule', 'Schedule'],
@@ -53,6 +54,20 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
   grid.setAttribute('aria-label', range);
   section.append(heading, node('p', 'field-hint', range), controls, grid);
   const state = getState();
+  if (mode === 'schedule') {
+    section.classList.add('week-hour-schedule');
+    const axis = node('div', 'week-hour-axis');
+    axis.setAttribute('aria-hidden', 'true');
+    axis.append(
+      node('div', 'week-axis-heading', 'Time'),
+      node('div', 'week-axis-untimed', 'Anytime'),
+    );
+    const hours = node('div', 'week-axis-hours');
+    for (let hour = 0; hour < 24; hour++)
+      hours.append(node('span', '', timeLabel(hour * 60, state.settings.clock)));
+    axis.append(hours);
+    grid.append(axis);
+  }
   for (const date of week) {
     const day = node('section', 'current-week-day');
     day.classList.toggle('is-today', date === dayKey());
@@ -115,7 +130,38 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
       `${label} · ${WEEK_MODES.find(([value]) => value === mode)[1]}`,
     );
     const notes = weekEntries(state.days[date] || [], mode).filter(matches);
-    for (const entry of notes) {
+    if (mode === 'schedule') {
+      content.classList.add('week-hour-content');
+      const now = new Date();
+      content.append(
+        dayOverview({
+          notes,
+          clock: state.settings.clock,
+          isToday: date === dayKey(),
+          minuteNow: now.getHours() * 60 + now.getMinutes(),
+          reserveUntimed: true,
+          open: (entry) => actions.edit({ date, entry }),
+          add: (minute) =>
+            actions.edit(
+              {
+                date,
+                entry: {
+                  id: crypto.randomUUID(),
+                  title: '',
+                  text: '',
+                  minute,
+                  allDay: false,
+                  done: false,
+                  task: false,
+                },
+              },
+              null,
+              true,
+            ),
+        }),
+      );
+    }
+    for (const entry of mode === 'schedule' ? [] : notes) {
       const item = { date, entry };
       const card = node('article', 'current-week-note');
       card.classList.toggle('done', !!entry.done);
@@ -168,7 +214,7 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
       card.append(tools);
       content.append(card);
     }
-    if (!notes.length)
+    if (!notes.length && mode !== 'schedule')
       content.append(
         node(
           'p',

@@ -34,7 +34,11 @@ test('week Schedule exposes appointment times and To Do cards can be browsed and
   };
   try {
     const schedule = currentWeek(options);
-    assert.equal(schedule.querySelector('.week-time').textContent, '14:45');
+    assert.equal(schedule.querySelectorAll('.day-overview-hour').length, 24 * 7);
+    assert.match(
+      schedule.querySelectorAll('.day-overview-hour')[14].getAttribute('aria-label'),
+      /14:00.*Call/,
+    );
     schedule.querySelector('input[type="time"]').value = '16:30';
     schedule.querySelector('.current-week-day-header button').click();
     assert.equal(edits[0][0].entry.minute, 990);

@@ -1,13 +1,13 @@
-import { currentWeek as buildCurrentWeek } from './current-week.js?v=9d1fc3d300ea';
-import { layoutToggle, readLayout } from '../lists/preferences.js?v=9d1fc3d300ea';
-import { listItems } from '../lists/model.js?v=9d1fc3d300ea';
-import { cardList } from '../lists/view.js?v=9d1fc3d300ea';
-import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=9d1fc3d300ea';
-import { summarySource, summarizePeriod } from '../summaries/model.js?v=9d1fc3d300ea';
-import { createPeriodSummary } from '../summaries/view.js?v=9d1fc3d300ea';
-import { openExpandedDay } from './expanded-day.js?v=9d1fc3d300ea';
-import { node } from '../../shared/dom.js?v=9d1fc3d300ea';
-import { createWeeklySection } from './weekly-notes.js?v=9d1fc3d300ea';
+import { currentWeek as buildCurrentWeek } from './current-week.js?v=ddf5fcbc24a9';
+import { layoutToggle, readLayout } from '../lists/preferences.js?v=ddf5fcbc24a9';
+import { listItems } from '../lists/model.js?v=ddf5fcbc24a9';
+import { cardList } from '../lists/view.js?v=ddf5fcbc24a9';
+import { SUMMARY_PREFERENCES_EVENT } from '../summaries/preferences.js?v=ddf5fcbc24a9';
+import { summarySource, summarizePeriod } from '../summaries/model.js?v=ddf5fcbc24a9';
+import { createPeriodSummary } from '../summaries/view.js?v=ddf5fcbc24a9';
+import { openExpandedDay } from './expanded-day.js?v=ddf5fcbc24a9';
+import { node } from '../../shared/dom.js?v=ddf5fcbc24a9';
+import { createWeeklySection } from './weekly-notes.js?v=ddf5fcbc24a9';
 import {
   NOTE_TYPES,
   categoryOptions,
@@ -17,11 +17,11 @@ import {
   typeBadge,
   noteTags,
   categoryLabel,
-} from '../notes/note-types.js?v=9d1fc3d300ea';
-import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=9d1fc3d300ea';
-import { dateActions } from './date-actions.js?v=9d1fc3d300ea';
-import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=9d1fc3d300ea';
-import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=9d1fc3d300ea';
+} from '../notes/note-types.js?v=ddf5fcbc24a9';
+import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=ddf5fcbc24a9';
+import { dateActions } from './date-actions.js?v=ddf5fcbc24a9';
+import { dayKey, parseDay, timeLabel } from '../../shared/schedule.js?v=ddf5fcbc24a9';
+import { monthWeeks, offsetMonth, noteTitle } from './model.js?v=ddf5fcbc24a9';
 
 const button = (text, label, action) => {
   const el = node('button', '', text);
@@ -58,6 +58,17 @@ export function setupMonthly({
   selection,
   applyWeekly,
 }) {
+  function fitWeekSchedule() {
+    const grid = root.querySelector('.week-hour-schedule .current-week-grid');
+    if (!grid || root.hidden || !grid.getBoundingClientRect) return;
+    const top = grid.getBoundingClientRect().top;
+    if (!Number.isFinite(top) || !Number.isFinite(window.innerHeight)) return;
+    grid.style.setProperty(
+      '--week-schedule-height',
+      Math.max(320, window.innerHeight - top - 20) + 'px',
+    );
+  }
+  window.addEventListener('resize', fitWeekSchedule);
   let allFilters = true;
   let weekMode = 'schedule';
   const filters = new Set(['none', ...Object.keys(NOTE_TYPES)]);
@@ -394,6 +405,7 @@ export function setupMonthly({
         }),
       );
       root.replaceChildren(content);
+      requestAnimationFrame(fitWeekSchedule);
       refreshPeriodSummaries();
       return;
     }
@@ -540,6 +552,7 @@ export function setupMonthly({
       content.append(section);
     }
     root.replaceChildren(content);
+    requestAnimationFrame(fitWeekSchedule);
     refreshPeriodSummaries();
     for (const list of root.querySelectorAll('.month-notes')) observer?.observe(list);
     requestAnimationFrame(measureOverflow);
