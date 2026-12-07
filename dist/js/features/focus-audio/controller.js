@@ -1,8 +1,8 @@
-import { node } from '../../shared/dom.js?v=61ebd849ebbe';
-import { PERSONALITIES, personality } from '../../personalities/index.js?v=61ebd849ebbe';
-import { musicProfile } from './music.js?v=61ebd849ebbe';
-import { FocusAudio } from './audio.js?v=61ebd849ebbe';
-import { restoreAudioSettings } from './settings.js?v=61ebd849ebbe';
+import { node } from '../../shared/dom.js?v=78569282bb65';
+import { PERSONALITIES, personality } from '../../personalities/index.js?v=78569282bb65';
+import { musicProfile } from './music.js?v=78569282bb65';
+import { FocusAudio } from './audio.js?v=78569282bb65';
+import { restoreAudioSettings } from './settings.js?v=78569282bb65';
 const defaults = {
   binaural: false,
   ambient: true,

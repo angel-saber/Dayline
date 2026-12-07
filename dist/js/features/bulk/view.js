@@ -1,8 +1,8 @@
-import { node } from '../../shared/dom.js?v=61ebd849ebbe';
-import { openAvailability } from '../sharing/availability-ui.js?v=61ebd849ebbe';
-import { selectionKey, selectedNotes, matchingNotes, scopeRange } from './model.js?v=61ebd849ebbe';
-import { categoryOptions, typeChips } from '../notes/note-types.js?v=61ebd849ebbe';
-import { openShareNotes } from '../sharing/share-note.js?v=61ebd849ebbe';
+import { node } from '../../shared/dom.js?v=78569282bb65';
+import { openAvailability } from '../sharing/availability-ui.js?v=78569282bb65';
+import { selectionKey, selectedNotes, matchingNotes, scopeRange } from './model.js?v=78569282bb65';
+import { categoryOptions, typeChips } from '../notes/note-types.js?v=78569282bb65';
+import { openShareNotes } from '../sharing/share-note.js?v=78569282bb65';
 
 const button = (text, fn, cls = 'secondary') => {
   const e = node('button', cls, text);

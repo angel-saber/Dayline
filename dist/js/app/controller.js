@@ -1,93 +1,94 @@
-import { setupNoteSearch } from '../features/search/controller.js?v=61ebd849ebbe';
-import { readLayout } from '../features/lists/preferences.js?v=61ebd849ebbe';
-import { listItems, reorderList, saveOrder } from '../features/lists/model.js?v=61ebd849ebbe';
-import { cardList } from '../features/lists/view.js?v=61ebd849ebbe';
-import { activatePracticeNote } from '../features/commitments/planned-note.js?v=61ebd849ebbe';
-import { writeCommitmentAccount } from '../features/commitments/account-state.js?v=61ebd849ebbe';
+import { dayOverview } from '../features/daily/overview.js?v=78569282bb65';
+import { setupNoteSearch } from '../features/search/controller.js?v=78569282bb65';
+import { readLayout } from '../features/lists/preferences.js?v=78569282bb65';
+import { listItems, reorderList, saveOrder } from '../features/lists/model.js?v=78569282bb65';
+import { cardList } from '../features/lists/view.js?v=78569282bb65';
+import { activatePracticeNote } from '../features/commitments/planned-note.js?v=78569282bb65';
+import { writeCommitmentAccount } from '../features/commitments/account-state.js?v=78569282bb65';
 import {
   readAwakeHours,
   setupAwakeHours,
-} from '../features/settings/awake-hours.js?v=61ebd849ebbe';
+} from '../features/settings/awake-hours.js?v=78569282bb65';
 import {
   orderDailySlots,
   readNightOrder,
   setupNightOrder,
-} from '../features/daily/night-order.js?v=61ebd849ebbe';
-import { setupTimingSettings } from '../features/focus/timing-view.js?v=61ebd849ebbe';
-import { setupCommitments } from '../features/commitments/controller.js?v=61ebd849ebbe';
-import { setupDayAdjust } from '../features/day-adjust/view.js?v=61ebd849ebbe';
-import { applySchedule } from '../features/day-adjust/model.js?v=61ebd849ebbe';
-import { bindIntervalLayout } from '../features/daily/timeline-layout.js?v=61ebd849ebbe';
-import { writeLife, scheduleLife } from '../features/yearly/life/model.js?v=61ebd849ebbe';
-import { bindPreciseTime } from '../features/daily/precise-time.js?v=61ebd849ebbe';
-import { setupActivityFavorites } from '../features/activity-favorites/controller.js?v=61ebd849ebbe';
-import { setupYearly } from '../features/yearly/view.js?v=61ebd849ebbe';
+} from '../features/daily/night-order.js?v=78569282bb65';
+import { setupTimingSettings } from '../features/focus/timing-view.js?v=78569282bb65';
+import { setupCommitments } from '../features/commitments/controller.js?v=78569282bb65';
+import { setupDayAdjust } from '../features/day-adjust/view.js?v=78569282bb65';
+import { applySchedule } from '../features/day-adjust/model.js?v=78569282bb65';
+import { bindIntervalLayout } from '../features/daily/timeline-layout.js?v=78569282bb65';
+import { writeLife, scheduleLife } from '../features/yearly/life/model.js?v=78569282bb65';
+import { bindPreciseTime } from '../features/daily/precise-time.js?v=78569282bb65';
+import { setupActivityFavorites } from '../features/activity-favorites/controller.js?v=78569282bb65';
+import { setupYearly } from '../features/yearly/view.js?v=78569282bb65';
 import {
   writeYearly,
   planNextStep,
   carryIntentions,
-} from '../features/yearly/model.js?v=61ebd849ebbe';
+} from '../features/yearly/model.js?v=78569282bb65';
 import {
   setupSummarySettings,
   SUMMARY_PREFERENCES_EVENT,
-} from '../features/summaries/preferences.js?v=61ebd849ebbe';
-import { summarySource, summarizePeriod } from '../features/summaries/model.js?v=61ebd849ebbe';
-import { createPeriodSummary } from '../features/summaries/view.js?v=61ebd849ebbe';
+} from '../features/summaries/preferences.js?v=78569282bb65';
+import { summarySource, summarizePeriod } from '../features/summaries/model.js?v=78569282bb65';
+import { createPeriodSummary } from '../features/summaries/view.js?v=78569282bb65';
 import {
   changeRepeatNotes,
   rescheduleRepeatNotes,
-} from '../features/repeating/series.js?v=61ebd849ebbe';
-import { chooseRepeatScope } from '../features/repeating/scope.js?v=61ebd849ebbe';
-import { createRepeatCycle } from '../features/repeating/model.js?v=61ebd849ebbe';
-import { openRepeatCycle } from '../features/repeating/view.js?v=61ebd849ebbe';
-import { setupVisualizations } from '../features/visualization/controller.js?v=61ebd849ebbe';
-import { validateDay } from '../features/accounts/sync.js?v=61ebd849ebbe';
-import { canKeepEditor } from '../features/notes/editor-sync.js?v=61ebd849ebbe';
-import { setupInspiration } from '../features/inspiration/view.js?v=61ebd849ebbe';
-import { storyNote } from '../features/inspiration/model.js?v=61ebd849ebbe';
-import { setupShortcuts } from '../features/shortcuts/controller.js?v=61ebd849ebbe';
-import { duplicateNote as copyNote } from '../features/notes/duplicate.js?v=61ebd849ebbe';
-import { setupFocusAudio } from '../features/focus-audio/controller.js?v=61ebd849ebbe';
-import { setupPersonalityEffects } from '../personalities/effects.js?v=61ebd849ebbe';
-import { node } from '../shared/dom.js?v=61ebd849ebbe';
-import { setupBackups } from '../features/settings/backups.js?v=61ebd849ebbe';
-import { setupSettings } from '../features/settings/controller.js?v=61ebd849ebbe';
-import { renderNoteLines } from '../features/notes/render.js?v=61ebd849ebbe';
-import { rescheduleNote } from '../features/daily/reschedule.js?v=61ebd849ebbe';
-import { changeWeekly } from '../features/monthly/weekly-model.js?v=61ebd849ebbe';
+} from '../features/repeating/series.js?v=78569282bb65';
+import { chooseRepeatScope } from '../features/repeating/scope.js?v=78569282bb65';
+import { createRepeatCycle } from '../features/repeating/model.js?v=78569282bb65';
+import { openRepeatCycle } from '../features/repeating/view.js?v=78569282bb65';
+import { setupVisualizations } from '../features/visualization/controller.js?v=78569282bb65';
+import { validateDay } from '../features/accounts/sync.js?v=78569282bb65';
+import { canKeepEditor } from '../features/notes/editor-sync.js?v=78569282bb65';
+import { setupInspiration } from '../features/inspiration/view.js?v=78569282bb65';
+import { storyNote } from '../features/inspiration/model.js?v=78569282bb65';
+import { setupShortcuts } from '../features/shortcuts/controller.js?v=78569282bb65';
+import { duplicateNote as copyNote } from '../features/notes/duplicate.js?v=78569282bb65';
+import { setupFocusAudio } from '../features/focus-audio/controller.js?v=78569282bb65';
+import { setupPersonalityEffects } from '../personalities/effects.js?v=78569282bb65';
+import { node } from '../shared/dom.js?v=78569282bb65';
+import { setupBackups } from '../features/settings/backups.js?v=78569282bb65';
+import { setupSettings } from '../features/settings/controller.js?v=78569282bb65';
+import { renderNoteLines } from '../features/notes/render.js?v=78569282bb65';
+import { rescheduleNote } from '../features/daily/reschedule.js?v=78569282bb65';
+import { changeWeekly } from '../features/monthly/weekly-model.js?v=78569282bb65';
 import {
   availableHours,
   dailySlotVisible,
-} from '../features/settings/available-hours.js?v=61ebd849ebbe';
+} from '../features/settings/available-hours.js?v=78569282bb65';
 import {
   attachmentList,
   bindFileDrop,
-} from '../features/attachments/attachments.js?v=61ebd849ebbe';
-import { setupTagSettings } from '../features/notes/tag-settings.js?v=61ebd849ebbe';
-import { setupBulk } from '../features/bulk/view.js?v=61ebd849ebbe';
-import { bulkChange } from '../features/bulk/model.js?v=61ebd849ebbe';
-import { openShareNote } from '../features/sharing/share-note.js?v=61ebd849ebbe';
+} from '../features/attachments/attachments.js?v=78569282bb65';
+import { setupTagSettings } from '../features/notes/tag-settings.js?v=78569282bb65';
+import { setupBulk } from '../features/bulk/view.js?v=78569282bb65';
+import { bulkChange } from '../features/bulk/model.js?v=78569282bb65';
+import { openShareNote } from '../features/sharing/share-note.js?v=78569282bb65';
 import {
   tagBadges,
   categoryOptions,
   collectTagSettings,
-} from '../features/notes/note-types.js?v=61ebd849ebbe';
+} from '../features/notes/note-types.js?v=78569282bb65';
 import {
   setupActivities,
   renderGuidedReports,
-} from '../features/activities/view.js?v=61ebd849ebbe';
-import { attachGuidedPlan } from '../features/activities/model.js?v=61ebd849ebbe';
-import { setupWelcome } from '../features/onboarding/welcome.js?v=61ebd849ebbe';
-import { voice, personality, applyPersonality } from '../personalities/index.js?v=61ebd849ebbe';
-import { setupFocus } from '../features/focus/controller.js?v=61ebd849ebbe';
-import { renderFocusReports } from '../features/focus/reports.js?v=61ebd849ebbe';
+} from '../features/activities/view.js?v=78569282bb65';
+import { attachGuidedPlan } from '../features/activities/model.js?v=78569282bb65';
+import { setupWelcome } from '../features/onboarding/welcome.js?v=78569282bb65';
+import { voice, personality, applyPersonality } from '../personalities/index.js?v=78569282bb65';
+import { setupFocus } from '../features/focus/controller.js?v=78569282bb65';
+import { renderFocusReports } from '../features/focus/reports.js?v=78569282bb65';
 import {
   findFocusNote,
   extendFocusNote,
   attachFocusReport,
-} from '../features/focus/model.js?v=61ebd849ebbe';
-import { setupMonthly } from '../features/monthly/view.js?v=61ebd849ebbe';
-import { moveToDay, quickNotes } from '../features/monthly/model.js?v=61ebd849ebbe';
+} from '../features/focus/model.js?v=78569282bb65';
+import { setupMonthly } from '../features/monthly/view.js?v=78569282bb65';
+import { moveToDay, quickNotes } from '../features/monthly/model.js?v=78569282bb65';
 import {
   dayKey,
   parseDay,
@@ -97,14 +98,14 @@ import {
   untimedLabel,
   dropEntry,
   timeLabel,
-} from '../shared/schedule.js?v=61ebd849ebbe';
-import { load, save } from '../shared/storage.js?v=61ebd849ebbe';
-import { attachGestures } from '../features/daily/gestures.js?v=61ebd849ebbe';
-import { Reminders, resolveReminder } from '../features/reminders/reminders.js?v=61ebd849ebbe';
-import { setupAccounts } from '../features/accounts/accounts.js?v=61ebd849ebbe';
-import { dailyQuote } from '../personalities/quotes.js?v=61ebd849ebbe';
-import { createNoteEditor } from '../features/notes/note-editor.js?v=61ebd849ebbe';
-import { noteTasks } from '../features/notes/formatting/tasks.js?v=61ebd849ebbe';
+} from '../shared/schedule.js?v=78569282bb65';
+import { load, save } from '../shared/storage.js?v=78569282bb65';
+import { attachGestures } from '../features/daily/gestures.js?v=78569282bb65';
+import { Reminders, resolveReminder } from '../features/reminders/reminders.js?v=78569282bb65';
+import { setupAccounts } from '../features/accounts/accounts.js?v=78569282bb65';
+import { dailyQuote } from '../personalities/quotes.js?v=78569282bb65';
+import { createNoteEditor } from '../features/notes/note-editor.js?v=78569282bb65';
+import { noteTasks } from '../features/notes/formatting/tasks.js?v=78569282bb65';
 const $ = (s) => document.querySelector(s);
 let monthly = null;
 let yearly = null;
@@ -930,6 +931,37 @@ function renderTimeline() {
     fragment.append(row);
   }
   $('#timeline').replaceChildren(fragment);
+  let overview = $('#day-overview-host');
+  if (!overview) {
+    overview = node('div');
+    overview.id = 'day-overview-host';
+    $('#timeline').before(overview);
+  }
+  overview.replaceChildren(
+    dayOverview({
+      notes: entries(),
+      clock: state.settings.clock,
+      isToday,
+      minuteNow,
+      open: (entry) => openListNote({ date: selected, entry }),
+      add: (minute) =>
+        openListNote(
+          {
+            date: selected,
+            entry: {
+              id: crypto.randomUUID(),
+              title: '',
+              text: '',
+              minute,
+              done: false,
+              task: false,
+            },
+          },
+          null,
+          true,
+        ),
+    }),
+  );
   if (scheduleDayShown !== selected) {
     scheduleDayShown = selected;
     requestAnimationFrame(() => {
@@ -977,6 +1009,23 @@ function beginRepeat(source, id) {
   });
 }
 function openEditor(container, minute, entry, focusTime = false, repeatScope = null) {
+  const schedulePanel = $('#daily-schedule-section');
+  document.querySelectorAll('.daily-page-section[data-expanded]').forEach((panel) => {
+    if (panel === schedulePanel) return;
+    panel.removeAttribute('data-expanded');
+    const control = panel.querySelector('.panel-expand');
+    if (control) {
+      control.textContent = 'Expand';
+      control.setAttribute('aria-expanded', 'false');
+    }
+  });
+  schedulePanel.setAttribute('data-expanded', '');
+  const expandButton = schedulePanel.querySelector('.panel-expand');
+  if (expandButton) {
+    expandButton.textContent = 'Restore';
+    expandButton.setAttribute('aria-expanded', 'true');
+  }
+
   if (entry?.repeat && !repeatScope) {
     chooseRepeatScope('Edit', (choice) => {
       const fresh = (state.days[selected] || []).find((note) => note.id === entry.id);
@@ -2153,7 +2202,17 @@ commitments = setupCommitments({
     flushEditor();
     if (view !== 'daily') switchView('daily');
     else if (hadEditor) renderTimeline();
-    $('#daily-schedule-section').scrollIntoView({ block: 'start' });
+    const schedulePanel = $('#daily-schedule-section');
+    document
+      .querySelectorAll('.daily-page-section[data-expanded]')
+      .forEach((panel) => panel.removeAttribute('data-expanded'));
+    schedulePanel.setAttribute('data-expanded', '');
+    const expandButton = schedulePanel.querySelector('.panel-expand');
+    if (expandButton) {
+      expandButton.textContent = 'Restore';
+      expandButton.setAttribute('aria-expanded', 'true');
+    }
+    schedulePanel.scrollIntoView({ block: 'start' });
     toast('Drop the commitment at a time on the timeline.');
     return true;
   },

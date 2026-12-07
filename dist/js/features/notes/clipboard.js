@@ -1,9 +1,9 @@
-import { validFormat } from './formatting/format.js?v=61ebd849ebbe';
-import { validTasks, lineRange } from './formatting/tasks.js?v=61ebd849ebbe';
-import { validBullets } from './formatting/bullets.js?v=61ebd849ebbe';
-import { validIndents } from './formatting/indents.js?v=61ebd849ebbe';
-import { replaceText } from './editor-state.js?v=61ebd849ebbe';
-import { richBody } from '../sharing/share-format.js?v=61ebd849ebbe';
+import { validFormat } from './formatting/format.js?v=78569282bb65';
+import { validTasks, lineRange } from './formatting/tasks.js?v=78569282bb65';
+import { validBullets } from './formatting/bullets.js?v=78569282bb65';
+import { validIndents } from './formatting/indents.js?v=78569282bb65';
+import { replaceText } from './editor-state.js?v=78569282bb65';
+import { richBody } from '../sharing/share-format.js?v=78569282bb65';
 
 export const NOTE_CLIPBOARD = 'application/x-dayline-note+json';
 const LIMIT = 1000000;

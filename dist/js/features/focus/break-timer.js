@@ -1,4 +1,4 @@
-import { node } from '../../shared/dom.js?v=61ebd849ebbe';
+import { node } from '../../shared/dom.js?v=78569282bb65';
 export const BREAK_KEY = 'dayline.focus-break.v1';
 export function setupBreakTimer({
   root = document.body,

@@ -1,2 +1,2 @@
 // Compatibility export; the standalone audio feature owns playback.
-export { FocusAudio } from '../focus-audio/audio.js?v=61ebd849ebbe';
+export { FocusAudio } from '../focus-audio/audio.js?v=78569282bb65';
