@@ -1,5 +1,5 @@
-import { parseDay } from './dates.js?v=58ae6980b1d7';
-export { dayKey, parseDay, offsetDay, timeLabel } from './dates.js?v=58ae6980b1d7';
+import { parseDay } from './dates.js?v=b7353f70f8ae';
+export { dayKey, parseDay, offsetDay, timeLabel } from './dates.js?v=b7353f70f8ae';
 export const DEFAULT_SETTINGS = { interval: 60, notifications: false, sound: false, clock: '12' };
 export function slots(interval) {
   if (!Number.isInteger(interval) || interval < 1 || interval > 1440)

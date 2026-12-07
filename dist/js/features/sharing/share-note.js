@@ -1,22 +1,22 @@
-import { flowLines, recoveryLines } from '../focus/flow-model.js?v=58ae6980b1d7';
-import { richBody, escapeHtml, copyFormatted } from './share-format.js?v=58ae6980b1d7';
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { weekStart } from '../monthly/weekly-model.js?v=58ae6980b1d7';
-import { offsetDay } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { indentLevel } from '../notes/formatting/indents.js?v=58ae6980b1d7';
+import { flowLines, recoveryLines } from '../focus/flow-model.js?v=b7353f70f8ae';
+import { richBody, escapeHtml, copyFormatted } from './share-format.js?v=b7353f70f8ae';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { weekStart } from '../monthly/weekly-model.js?v=b7353f70f8ae';
+import { offsetDay } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { indentLevel } from '../notes/formatting/indents.js?v=b7353f70f8ae';
 import {
   shareAttachments,
   prepareShareFiles,
   supportsFileShare,
-} from './share-files.js?v=58ae6980b1d7';
-import { attachmentList } from '../attachments/attachments.js?v=58ae6980b1d7';
-import { parseDay, timeLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { noteTasks } from '../notes/formatting/tasks.js?v=58ae6980b1d7';
-import { NOTE_TYPES, categoryLabel, noteTags } from '../notes/note-types.js?v=58ae6980b1d7';
-import { safeLink } from '../notes/formatting/links.js?v=58ae6980b1d7';
-import { durationLabel } from '../focus/model.js?v=58ae6980b1d7';
-import { dimensions, compassTitle, compassDates } from '../activities/model.js?v=58ae6980b1d7';
-import { activityCatalog, activityFields } from '../activities/catalog.js?v=58ae6980b1d7';
+} from './share-files.js?v=b7353f70f8ae';
+import { attachmentList } from '../attachments/attachments.js?v=b7353f70f8ae';
+import { parseDay, timeLabel } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { noteTasks } from '../notes/formatting/tasks.js?v=b7353f70f8ae';
+import { NOTE_TYPES, categoryLabel, noteTags } from '../notes/note-types.js?v=b7353f70f8ae';
+import { safeLink } from '../notes/formatting/links.js?v=b7353f70f8ae';
+import { durationLabel } from '../focus/model.js?v=b7353f70f8ae';
+import { dimensions, compassTitle, compassDates } from '../activities/model.js?v=b7353f70f8ae';
+import { activityCatalog, activityFields } from '../activities/catalog.js?v=b7353f70f8ae';
 export const SHARE_DEFAULTS = {
   dateTime: true,
   type: true,
@@ -52,7 +52,7 @@ function linkedLine(text, start, format = []) {
 }
 export function shareNoteText(entry, date, options = {}, clock = '12', html = false) {
   const settings = { ...SHARE_DEFAULTS, ...options },
-    parts = [entry.title?.trim() || 'Dayline note'];
+    parts = [entry.title?.trim() || 'Daydreamer note'];
   if (settings.dateTime)
     parts.push(
       entry.weekly
@@ -121,7 +121,7 @@ export function shareNoteText(entry, date, options = {}, clock = '12', html = fa
           `${compassTitle(report.schedule.date)}\nWeekly notes: ${(report.schedule.mode === 'weekly' ? compassDates(report.schedule.date).map(weekStart) : compassDates(report.schedule.date)).join(', ')}${report.schedule.mode === 'weekly' ? ' · undated Weekly Notes' : ' at ' + report.schedule.time}`,
         );
     }
-  parts.push('', 'Planned with Dayline');
+  parts.push('', 'Planned with Daydreamer');
   return parts
     .map((part, index) =>
       html ? (index === bodyIndex ? richBody(entry) : escapeHtml(part)) : part,
@@ -132,11 +132,11 @@ export function shareNotesText(
   items,
   options = {},
   clock = '12',
-  heading = 'Dayline plan',
+  heading = 'Daydreamer plan',
   html = false,
 ) {
   const settings = { ...SHARE_DEFAULTS, ...options },
-    parts = [heading.trim() || 'Dayline plan'];
+    parts = [heading.trim() || 'Daydreamer plan'];
   const ranks = Object.keys(NOTE_TYPES),
     orderedTags = (entry) =>
       noteTags(entry)
@@ -198,11 +198,11 @@ export function shareNotesText(
       .join('\n');
     parts.push(
       '',
-      `${settings.dateTime ? (entry.allDay ? 'All day' : timeLabel(entry.minute, clock)) + ' — ' : ''}${entry.title?.trim() || 'Dayline note'}`,
+      `${settings.dateTime ? (entry.allDay ? 'All day' : timeLabel(entry.minute, clock)) + ' — ' : ''}${entry.title?.trim() || 'Daydreamer note'}`,
     );
     if (text.trim()) parts.push({ html: text });
   }
-  parts.push('', 'Planned with Dayline');
+  parts.push('', 'Planned with Daydreamer');
   return parts
     .map((part) => (typeof part === 'object' ? part.html : html ? escapeHtml(part) : part))
     .join('\n');
@@ -211,7 +211,7 @@ export function shareNotesHtml(items, options = {}, clock = '12', heading = null
   const content =
     heading === null && items.length === 1
       ? shareNoteText(items[0].entry, items[0].date, options, clock, true)
-      : shareNotesText(items, options, clock, heading || 'Dayline plan', true);
+      : shareNotesText(items, options, clock, heading || 'Daydreamer plan', true);
   return `<div style="white-space:pre-wrap;font-family:Arial,sans-serif;line-height:1.5;color:#20242a;background:#ffffff">${content}</div>`;
 }
 export function openShareNote(entry, date, clock = '12') {
@@ -221,7 +221,7 @@ export function openShareNotes(items, clock = '12') {
   if (items.length) return openShareItems(items, clock, true);
 }
 export function emailNoteUrl(title, text) {
-  return `mailto:?subject=${encodeURIComponent(title?.trim() || 'Dayline note')}&body=${encodeURIComponent(text)}`;
+  return `mailto:?subject=${encodeURIComponent(title?.trim() || 'Daydreamer note')}&body=${encodeURIComponent(text)}`;
 }
 function openShareItems(items, clock, multiple) {
   const { entry, date } = items[0];
@@ -233,7 +233,7 @@ function openShareItems(items, clock, multiple) {
   const intro = node(
     'p',
     'field-hint',
-    'Copy formatted notes into email or documents, or share a text copy. Recipients do not need a Dayline account. Formatting depends on the receiving app; Share… and Email use plain text.',
+    'Copy formatted notes into email or documents, or share a text copy. Recipients do not need a Daydreamer account. Formatting depends on the receiving app; Share… and Email use plain text.',
   );
   let preparedFiles = [],
     loadingFiles = false,
@@ -253,10 +253,12 @@ function openShareItems(items, clock, multiple) {
     titleInput = node('input');
   titleInput.type = 'text';
   titleInput.maxLength = 200;
-  titleInput.value = 'Dayline plan';
+  titleInput.value = 'Daydreamer plan';
   titleInput.setAttribute('aria-label', 'Shared plan heading');
   const shareTitle = () =>
-    multiple ? titleInput.value.trim() || 'Dayline plan' : entry.title?.trim() || 'Dayline note';
+    multiple
+      ? titleInput.value.trim() || 'Daydreamer plan'
+      : entry.title?.trim() || 'Daydreamer note';
   function refresh() {
     preview.value = multiple
       ? shareNotesText(items, options, clock, shareTitle())
@@ -377,7 +379,7 @@ function openShareItems(items, clock, multiple) {
     const url = URL.createObjectURL(
       new Blob(
         [
-          '<!doctype html><html><head><meta charset="utf-8"><title>Dayline notes</title></head><body>',
+          '<!doctype html><html><head><meta charset="utf-8"><title>Daydreamer notes</title></head><body>',
           formattedHtml(),
           '</body></html>',
         ],

@@ -1,7 +1,7 @@
-import { downloadText } from '../../../shared/download.js?v=58ae6980b1d7';
-import { categoryOptions, categoryLabel } from '../../notes/note-types.js?v=58ae6980b1d7';
-import { node } from '../../../shared/dom.js?v=58ae6980b1d7';
-import { dayKey } from '../../../shared/dates.js?v=58ae6980b1d7';
+import { downloadText } from '../../../shared/download.js?v=b7353f70f8ae';
+import { categoryOptions, categoryLabel } from '../../notes/note-types.js?v=b7353f70f8ae';
+import { node } from '../../../shared/dom.js?v=b7353f70f8ae';
+import { dayKey } from '../../../shared/dates.js?v=b7353f70f8ae';
 import {
   GROUPS,
   SUGGESTIONS,
@@ -12,7 +12,7 @@ import {
   resolveDate,
   parseList,
   planLifeRows,
-} from './model.js?v=58ae6980b1d7';
+} from './model.js?v=b7353f70f8ae';
 const button = (text, fn) => {
   const el = node('button', 'secondary', text);
   el.type = 'button';
@@ -165,7 +165,7 @@ export function createLifePlanner({
       node(
         'p',
         'field-hint',
-        'Dayline evolves with you: repeat cycles always end. Review and recommit afterwards. All-day reminders do not reserve your timed availability. Reminder delivery also follows Settings.',
+        'Daydreamer evolves with you: repeat cycles always end. Review and recommit afterwards. All-day reminders do not reserve your timed availability. Reminder delivery also follows Settings.',
       ),
     );
     const suggestions = node('div', 'life-categories');

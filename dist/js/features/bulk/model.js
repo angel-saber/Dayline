@@ -1,11 +1,11 @@
-import { dayKey, parseDay, offsetDay } from '../../shared/schedule.js?v=58ae6980b1d7';
+import { dayKey, parseDay, offsetDay } from '../../shared/schedule.js?v=b7353f70f8ae';
 import {
   validNoteType,
   validTags,
   noteTags,
   withTags,
   matchesNoteType,
-} from '../notes/note-types.js?v=58ae6980b1d7';
+} from '../notes/note-types.js?v=b7353f70f8ae';
 export const selectionKey = (date, id) => JSON.stringify([date, id]);
 export function selectedNotes(days, keys) {
   return Object.entries(days)

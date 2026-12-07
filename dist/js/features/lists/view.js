@@ -1,24 +1,35 @@
-import { untimedLabel } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { renderFocusReports } from '../focus/reports.js?v=58ae6980b1d7';
-import { renderGuidedReports } from '../activities/view.js?v=58ae6980b1d7';
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { timeLabel, parseDay } from '../../shared/dates.js?v=58ae6980b1d7';
-import { tagBadges } from '../notes/note-types.js?v=58ae6980b1d7';
-import { commitmentColors } from '../commitments/colors.js?v=58ae6980b1d7';
-import { renderNoteLines } from '../notes/render.js?v=58ae6980b1d7';
-import { noteTasks } from '../notes/formatting/tasks.js?v=58ae6980b1d7';
-import { attachmentList } from '../attachments/attachments.js?v=58ae6980b1d7';
-import { orderedItems, itemKey } from './model.js?v=58ae6980b1d7';
-import { bindListGestures } from './gestures.js?v=58ae6980b1d7';
+import { untimedLabel } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { renderFocusReports } from '../focus/reports.js?v=b7353f70f8ae';
+import { renderGuidedReports } from '../activities/view.js?v=b7353f70f8ae';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { timeLabel, parseDay } from '../../shared/dates.js?v=b7353f70f8ae';
+import { tagBadges } from '../notes/note-types.js?v=b7353f70f8ae';
+import { commitmentColors } from '../commitments/colors.js?v=b7353f70f8ae';
+import { renderNoteLines } from '../notes/render.js?v=b7353f70f8ae';
+import { noteTasks } from '../notes/formatting/tasks.js?v=b7353f70f8ae';
+import { attachmentList } from '../attachments/attachments.js?v=b7353f70f8ae';
+import { orderedItems, itemKey } from './model.js?v=b7353f70f8ae';
+import { bindListGestures } from './gestures.js?v=b7353f70f8ae';
 const statusFilters = new Map();
 const expandedCards = new Map();
+const collapsedCards = new Map();
 const button = (text, action, cls = '') => {
   const b = node('button', cls, text);
   b.type = 'button';
   b.onclick = action;
   return b;
 };
-export function cardList({ items, view, clock, actions, onEdit, onReschedule, onAdd, onPlan }) {
+export function cardList({
+  items,
+  view,
+  clock,
+  actions,
+  onEdit,
+  onReschedule,
+  onAdd,
+  onPlan,
+  defaultExpanded = false,
+}) {
   const section = node('section', 'planner-list-view'),
     tools = node('div', 'planner-list-tools'),
     list = node('div', 'planner-card-list');
@@ -27,6 +38,8 @@ export function cardList({ items, view, clock, actions, onEdit, onReschedule, on
     byKey = new Map(all.map((item) => [itemKey(item), item]));
   if (!expandedCards.has(view)) expandedCards.set(view, new Set());
   const expanded = expandedCards.get(view);
+  if (!collapsedCards.has(view)) collapsedCards.set(view, new Set());
+  const collapsed = collapsedCards.get(view);
   const filter = node('select');
   filter.setAttribute('aria-label', 'Show notes by completion');
   for (const [value, label] of [
@@ -86,12 +99,20 @@ export function cardList({ items, view, clock, actions, onEdit, onReschedule, on
       if (tags) meta.append(tags);
       card.append(meta);
       const details = node('details', 'list-card-details');
-      details.toggleAttribute('open', expanded.has(key));
+      details.toggleAttribute(
+        'open',
+        expanded.has(key) || (defaultExpanded && !collapsed.has(key)),
+      );
       const summary = node('summary', '', 'Details & actions');
       summary.addEventListener('click', (event) => {
         event.preventDefault();
-        if (details.toggleAttribute('open')) expanded.add(key);
-        else expanded.delete(key);
+        if (details.toggleAttribute('open')) {
+          expanded.add(key);
+          collapsed.delete(key);
+        } else {
+          expanded.delete(key);
+          collapsed.add(key);
+        }
       });
       details.append(summary);
       const body = node('div', 'list-card-body');

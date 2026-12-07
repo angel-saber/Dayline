@@ -1,4 +1,4 @@
-import { openAttachmentPreview, downloadAttachmentBlob } from './preview.js?v=58ae6980b1d7';
+import { openAttachmentPreview, downloadAttachmentBlob } from './preview.js?v=b7353f70f8ae';
 // Files stay in this browser; notes contain only small, portable references.
 export const MAX_FILE_SIZE = 10 * 1024 * 1024,
   MAX_ATTACHMENTS = 10,
@@ -35,7 +35,7 @@ function openDatabase() {
       request.onupgradeneeded = () => request.result.createObjectStore('files');
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(new Error('File storage is unavailable in this browser.'));
-      request.onblocked = () => reject(new Error('Close other Dayline tabs and try again.'));
+      request.onblocked = () => reject(new Error('Close other Daydreamer tabs and try again.'));
     }).catch((error) => {
       database = null;
       throw error;

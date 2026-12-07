@@ -1,12 +1,12 @@
-import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=58ae6980b1d7';
-import { commitmentTimelineDrag } from './timeline-drag.js?v=58ae6980b1d7';
-import { commitmentColors } from './colors.js?v=58ae6980b1d7';
+import { reorderCommitments, bindCommitmentReorder } from './reorder.js?v=b7353f70f8ae';
+import { commitmentTimelineDrag } from './timeline-drag.js?v=b7353f70f8ae';
+import { commitmentColors } from './colors.js?v=b7353f70f8ae';
 import {
   commitmentRecords,
   commitmentToken,
   importDeviceCommitments,
-} from './account-state.js?v=58ae6980b1d7';
-import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=58ae6980b1d7';
+} from './account-state.js?v=b7353f70f8ae';
+import { typeChips, categoryOptions, tagBadges } from '../notes/note-types.js?v=b7353f70f8ae';
 import {
   readAwakeHours,
   awakeMinutes,
@@ -15,11 +15,11 @@ import {
   assertCommitmentBudget,
   AWAKE_HOURS_EVENT,
   AWAKE_HOURS_KEY,
-} from '../settings/awake-hours.js?v=58ae6980b1d7';
-import { readTiming } from '../focus/timing.js?v=58ae6980b1d7';
-import { dayKey } from '../../shared/dates.js?v=58ae6980b1d7';
-import { bucket } from '../../shared/schedule.js?v=58ae6980b1d7';
-import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=58ae6980b1d7';
+} from '../settings/awake-hours.js?v=b7353f70f8ae';
+import { readTiming } from '../focus/timing.js?v=b7353f70f8ae';
+import { dayKey } from '../../shared/dates.js?v=b7353f70f8ae';
+import { bucket } from '../../shared/schedule.js?v=b7353f70f8ae';
+import { availableHours, dailySlotVisible } from '../settings/available-hours.js?v=b7353f70f8ae';
 import {
   COMMITMENT_STATE_KEY,
   DURATION_PRESETS,
@@ -33,14 +33,14 @@ import {
   acknowledgePenalty,
   changeItems,
   pendingCommitments,
-} from './game.js?v=58ae6980b1d7';
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
+} from './game.js?v=b7353f70f8ae';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
 import {
   COMMITMENTS_KEY,
   SUGGESTIONS,
   validCommitments,
   practiceProgress,
-} from './model.js?v=58ae6980b1d7';
+} from './model.js?v=b7353f70f8ae';
 function button(text, action, kind = 'secondary') {
   const b = node('button', kind, text);
   b.type = 'button';
@@ -49,6 +49,8 @@ function button(text, action, kind = 'secondary') {
 }
 export function setupCommitments({
   getState,
+  embeddedRoot = null,
+  showEmbedded = () => {},
   getAccountId = () => null,
   saveAccountState = () => false,
   startPractice,
@@ -61,21 +63,26 @@ export function setupCommitments({
   now = () => new Date(),
 }) {
   const launch = document.querySelector('#launch-commitments'),
-    dialog = node('dialog', 'shortcuts-panel commitments-panel');
+    dialog = node(
+      embeddedRoot ? 'section' : 'dialog',
+      embeddedRoot ? 'commitments-inline' : 'shortcuts-panel commitments-panel',
+    );
   dialog.id = 'commitments-panel';
   dialog.setAttribute('aria-labelledby', 'commitments-heading');
-  document.body.append(dialog);
+  (embeddedRoot || document.body).append(dialog);
+  if (embeddedRoot) dialog.open = true;
   launch.setAttribute('aria-controls', dialog.id);
-  launch.setAttribute('aria-haspopup', 'dialog');
+  if (!embeddedRoot) launch.setAttribute('aria-haspopup', 'dialog');
   launch.setAttribute('aria-expanded', 'false');
   const header = node('div', 'shortcuts-header commitment-header'),
     heading = node('h2', '', 'Daily Commitments');
   heading.id = 'commitments-heading';
   function close() {
-    dialog.close();
+    if (!embeddedRoot) dialog.close();
   }
   const closeButton = button('Close', close, 'commitment-close');
-  header.append(heading, closeButton);
+  header.append(heading);
+  if (!embeddedRoot) header.append(closeButton);
   const accountPanel = node('section', 'commitment-account-panel');
   const status = node('p', 'field-hint');
   status.setAttribute('role', 'status');
@@ -217,7 +224,7 @@ export function setupCommitments({
     ),
   );
   dialog.append(
-    node('p', 'commitment-eyebrow', 'DAYLINE / DAILY PRACTICE'),
+    node('p', 'commitment-eyebrow', 'DAYDREAMER / DAILY PRACTICE'),
     header,
     node('p', 'commitment-subtitle', 'A little time. Every day.'),
     capacity,
@@ -733,6 +740,13 @@ export function setupCommitments({
     }
   });
   function open() {
+    if (embeddedRoot) {
+      showEmbedded();
+      read();
+      render();
+      dialog.scrollIntoView({ block: 'start' });
+      return;
+    }
     if ([...document.querySelectorAll('dialog[open]')].length) return;
     returnFocus = document.activeElement;
     read();
@@ -796,7 +810,7 @@ export function setupCommitments({
       // Keep an open form draft intact; its stale-save check protects incoming changes.
       if (dialog.open && composer.open) {
         status.textContent =
-          'Account commitments changed. Close and reopen this list before saving your draft.';
+          'Account commitments changed. Cancel your draft and try again with the latest version.';
         return;
       }
       read();

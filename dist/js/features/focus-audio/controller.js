@@ -1,8 +1,8 @@
-import { node } from '../../shared/dom.js?v=58ae6980b1d7';
-import { PERSONALITIES, personality } from '../../personalities/index.js?v=58ae6980b1d7';
-import { musicProfile } from './music.js?v=58ae6980b1d7';
-import { FocusAudio } from './audio.js?v=58ae6980b1d7';
-import { restoreAudioSettings } from './settings.js?v=58ae6980b1d7';
+import { node } from '../../shared/dom.js?v=b7353f70f8ae';
+import { PERSONALITIES, personality } from '../../personalities/index.js?v=b7353f70f8ae';
+import { musicProfile } from './music.js?v=b7353f70f8ae';
+import { FocusAudio } from './audio.js?v=b7353f70f8ae';
+import { restoreAudioSettings } from './settings.js?v=b7353f70f8ae';
 const defaults = {
   binaural: false,
   ambient: true,
@@ -71,7 +71,7 @@ export function setupFocusAudio({ audio = new FocusAudio(), storage = localStora
     statusLine.setAttribute('role', 'status');
     const header = node('div', 'focus-window-header');
     header.append(
-      node('span', 'eyebrow', 'DAYLINE · FOCUS AUDIO'),
+      node('span', 'eyebrow', 'DAYDREAMER · FOCUS AUDIO'),
       button('Minimize audio', minimize),
     );
     dialog.replaceChildren(

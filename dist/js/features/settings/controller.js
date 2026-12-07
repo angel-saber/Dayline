@@ -3,7 +3,7 @@ import {
   validAvailableHours,
   hourInput,
   inputMinute,
-} from './available-hours.js?v=58ae6980b1d7';
+} from './available-hours.js?v=b7353f70f8ae';
 const $ = (selector) => document.querySelector(selector);
 export function setupSettings({
   getState,
@@ -35,7 +35,7 @@ export function setupSettings({
     const state = getState(),
       reminders = getReminders();
     let status =
-      'Keep Dayline open. Sounds can play while you use another tab after audio is activated here. Browsers may delay or suspend background reminders, especially on a locked phone. Closed-tab alerts are not supported; device settings may silence sounds.';
+      'Keep Daydreamer open. Sounds can play while you use another tab after audio is activated here. Browsers may delay or suspend background reminders, especially on a locked phone. Closed-tab alerts are not supported; device settings may silence sounds.';
     if (!globalThis.Notification)
       status += ' System notifications are unavailable here; in-app reminders still work.';
     else if (Notification.permission === 'denied')

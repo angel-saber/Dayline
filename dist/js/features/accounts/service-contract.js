@@ -1,5 +1,5 @@
 // Interfaces used by the planner. HTTP paths, SDKs and credential formats stay
-// in providers/. A replacement maps its subject IDs to stable Dayline user IDs.
+// in providers/. A replacement maps its subject IDs to stable Daydreamer user IDs.
 export const AUTH_METHODS = Object.freeze([
   'readSession',
   'sendCode',

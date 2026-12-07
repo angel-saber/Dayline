@@ -1,5 +1,5 @@
-import { reminderChime } from './reminder-chime.js?v=58ae6980b1d7';
-import { dayKey, dueEntries, bucket, dailySlotKey } from '../../shared/schedule.js?v=58ae6980b1d7';
+import { reminderChime } from './reminder-chime.js?v=b7353f70f8ae';
+import { dayKey, dueEntries, bucket, dailySlotKey } from '../../shared/schedule.js?v=b7353f70f8ae';
 export class Reminders {
   constructor(getState, onDue, onError, onOpen = () => {}, onAudioState = () => {}) {
     this.getState = getState;
@@ -79,7 +79,7 @@ export class Reminders {
       this.audio.pause();
       throw new Error(
         error.name === 'NotAllowedError'
-          ? 'Your browser blocked the reminder sound. Click Test sound in Settings; in Safari, allow autoplay for Dayline.'
+          ? 'Your browser blocked the reminder sound. Click Test sound in Settings; in Safari, allow autoplay for Daydreamer.'
           : error.message,
       );
     } finally {
@@ -102,7 +102,7 @@ export class Reminders {
     this.onDue(entry, target);
     if (globalThis.Notification?.permission === 'granted') {
       try {
-        const notification = new Notification('Dayline · It’s time', {
+        const notification = new Notification('Daydreamer · It’s time', {
           body: entry.title ? `${entry.title}\n${entry.text}` : entry.text,
           tag: token,
         });

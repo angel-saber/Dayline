@@ -8,17 +8,17 @@
       content="#f5f4ef" /><meta
       name="description"
       content="A quiet space to plan your day, one interval at a time." /><title
-      >Dayline — A little room for your day</title
+      >Daydreamer — A little room for your day</title
     ><link
       rel="icon"
       href="./icon.svg"
       type="image/svg+xml" /><script src="./js/personalities/appearance.js?v=f7d46584125e"></script
-    ><link rel="stylesheet" href="./styles.css?v=58ae6980b1d7"
+    ><link rel="stylesheet" href="./styles.css?v=b7353f70f8ae"
   /></head>
   <body>
     <header class="topbar"
-      ><a class="brand" href="./" aria-label="Dayline home"
-        ><span class="brand-icon">◒</span> dayline<span class="brand-dot">.</span></a
+      ><a class="brand" href="./" aria-label="Daydreamer home"
+        ><span class="brand-icon">◒</span> daydreamer<span class="brand-dot">.</span></a
       ><nav id="planner-nav" aria-label="Main navigation" hidden
         ><button id="daily-tab" class="tab active" aria-selected="true">Daily</button
         ><button id="monthly-tab" class="tab" aria-selected="false">Monthly</button
@@ -34,10 +34,11 @@
         <div class="eyebrow">YOUR DAY, WHEREVER YOU ARE</div>
         <h1 id="auth-heading">A little space.<br />Always yours.</h1>
         <p class="intro"
-          >Use Dayline without an account, or sign in to keep your notes with you across devices.</p
+          >Use Daydreamer without an account, or sign in to keep your notes with you across
+          devices.</p
         >
         <form id="auth-form" class="auth-card">
-          <h2>Welcome to Dayline</h2>
+          <h2>Welcome to Daydreamer</h2>
           <p class="field-hint"
             >Account sign-in is currently for invited testing only. Everyone can continue without an
             account.</p
@@ -95,9 +96,6 @@
         >
       </section>
       <div id="planner" hidden>
-        <button id="launch-commitments" class="commitments-launch secondary" type="button"
-          >Daily Commitments</button
-        >
         <div class="planner-tool-dock">
           <button id="launch-shortcuts" class="shortcuts-launch secondary" type="button"
             >Shortcuts</button
@@ -128,34 +126,73 @@
             ><h1 id="day-heading"></h1
             ><button id="today-top" class="pill">Today <span>↗</span></button></div
           >
-          <div id="daily-period-summary"></div>
-          <p id="daily-quote" class="intro">A small beginning is still a beginning.</p>
-          <div id="daily-adjust"></div>
-          <div id="daily-select-controls"></div>
-          <div class="day-summary"
-            ><div
-              ><span class="status-dot"></span
-              ><span id="summary">A fresh page for your day</span></div
-            ><button id="interval-shortcut" class="text-button"
-              >1-hour intervals <span>⌄</span></button
-            ></div
+          <nav class="daily-section-nav" aria-label="Daily sections">
+            <a href="#daily-schedule-section">Schedule</a>
+            <a href="#daily-list-section">List</a>
+            <a href="#daily-commitments-section">Daily Commitments</a>
+            <a href="#daily-free-section">Free notes</a>
+          </nav>
+          <section
+            id="daily-schedule-section"
+            class="daily-page-section"
+            aria-labelledby="daily-schedule-heading"
           >
-          <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
-          <div class="timeline-top"
-            ><span>TIME</span><span data-voice="daily.columnHeading">YOUR PLANS & LITTLE NOTES</span
-            ><button class="text-button" id="jump-now">Jump to now ↓</button></div
+            <h2 id="daily-schedule-heading">Schedule</h2>
+            <div id="daily-period-summary"></div>
+            <p id="daily-quote" class="intro">A small beginning is still a beginning.</p>
+            <div id="daily-adjust"></div>
+            <div id="daily-select-controls"></div>
+            <div class="day-summary"
+              ><div
+                ><span class="status-dot"></span
+                ><span id="summary">A fresh page for your day</span></div
+              ><button id="interval-shortcut" class="text-button"
+                >1-hour intervals <span>⌄</span></button
+              ></div
+            >
+            <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+            <div class="timeline-top"
+              ><span>TIME</span
+              ><span data-voice="daily.columnHeading">YOUR PLANS & LITTLE NOTES</span
+              ><button class="text-button" id="jump-now">Jump to now ↓</button></div
+            >
+            <div id="timeline" class="timeline"></div>
+            <div class="day-end"
+              ><span>✧</span>
+              <span class="day-end-copy" data-voice="daily.endMessage"
+                >A day doesn’t have to be full to be a good one.</span
+              ></div
+            >
+            <div class="gesture-guide"
+              ><span>→ swipe to complete</span><span>← swipe to delete</span
+              ><span>⠿ hold handle to move</span></div
+            >
+          </section>
+          <section
+            id="daily-list-section"
+            class="daily-page-section"
+            aria-labelledby="daily-list-heading"
           >
-          <div id="timeline" class="timeline"></div>
-          <div class="day-end"
-            ><span>✧</span>
-            <span class="day-end-copy" data-voice="daily.endMessage"
-              >A day doesn’t have to be full to be a good one.</span
-            ></div
+            <h2 id="daily-list-heading">List</h2>
+            <div id="daily-card-list"></div>
+          </section>
+          <section
+            id="daily-commitments-section"
+            class="daily-page-section"
+            aria-label="Daily Commitments"
           >
-          <div class="gesture-guide"
-            ><span>→ swipe to complete</span><span>← swipe to delete</span
-            ><span>⠿ hold handle to move</span></div
+            <button id="launch-commitments" type="button" hidden>Daily Commitments</button>
+            <div id="daily-commitments"></div>
+          </section>
+          <section
+            id="daily-free-section"
+            class="daily-page-section"
+            aria-labelledby="daily-free-heading"
           >
+            <h2 id="daily-free-heading">Free notes</h2>
+            <p class="field-hint">Ideas, thoughts, and anything else for this day.</p>
+            <div id="daily-free-notes"></div>
+          </section>
         </section>
         <section id="monthly-view" hidden aria-labelledby="month-heading"></section>
         <section id="yearly-view" hidden aria-labelledby="yearly-heading"></section>
@@ -358,8 +395,8 @@
             ><button id="test-sound" class="secondary">♫ Test sound</button
             ><p id="sound-status" class="field-hint" role="status"></p
             ><p class="notice" id="notification-status"
-              >Keep Dayline open for reminders. Closed-app alerts aren’t supported in this version.
-              Device settings may silence sound.</p
+              >Keep Daydreamer open for reminders. Closed-app alerts aren’t supported in this
+              version. Device settings may silence sound.</p
             ></div
           >
           <div class="settings-card"
@@ -439,5 +476,5 @@
       ></dialog
     >
     <div class="sr-only" id="announcer" aria-live="polite"></div>
-    <script type="module" src="./js/app.js?v=58ae6980b1d7"></script> </body
+    <script type="module" src="./js/app.js?v=b7353f70f8ae"></script> </body
 ></html>

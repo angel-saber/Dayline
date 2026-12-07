@@ -1,22 +1,22 @@
-import { validListOrder } from '../features/lists/model.js?v=58ae6980b1d7';
-import { validCommitmentState } from '../features/commitments/game.js?v=58ae6980b1d7';
-import { validLifeData } from '../features/yearly/life/model.js?v=58ae6980b1d7';
-import { validYearly, validYearlySource } from '../features/yearly/model.js?v=58ae6980b1d7';
-import { validRepeat } from '../features/repeating/series.js?v=58ae6980b1d7';
-import { validIndents } from '../features/notes/formatting/indents.js?v=58ae6980b1d7';
-import { validAvailableHours } from '../features/settings/available-hours.js?v=58ae6980b1d7';
-import { validAttachments } from '../features/attachments/attachments.js?v=58ae6980b1d7';
+import { validListOrder } from '../features/lists/model.js?v=b7353f70f8ae';
+import { validCommitmentState } from '../features/commitments/game.js?v=b7353f70f8ae';
+import { validLifeData } from '../features/yearly/life/model.js?v=b7353f70f8ae';
+import { validYearly, validYearlySource } from '../features/yearly/model.js?v=b7353f70f8ae';
+import { validRepeat } from '../features/repeating/series.js?v=b7353f70f8ae';
+import { validIndents } from '../features/notes/formatting/indents.js?v=b7353f70f8ae';
+import { validAvailableHours } from '../features/settings/available-hours.js?v=b7353f70f8ae';
+import { validAttachments } from '../features/attachments/attachments.js?v=b7353f70f8ae';
 import {
   validNoteType,
   validTags,
   validTagSettings,
-} from '../features/notes/note-types.js?v=58ae6980b1d7';
-import { validGuidedReports } from '../features/activities/model.js?v=58ae6980b1d7';
-import { validBullets } from '../features/notes/formatting/bullets.js?v=58ae6980b1d7';
-import { validFocusReports } from '../features/focus/model.js?v=58ae6980b1d7';
-import { DEFAULT_SETTINGS } from './schedule.js?v=58ae6980b1d7';
-import { validFormat } from '../features/notes/formatting/format.js?v=58ae6980b1d7';
-import { validTasks } from '../features/notes/formatting/tasks.js?v=58ae6980b1d7';
+} from '../features/notes/note-types.js?v=b7353f70f8ae';
+import { validGuidedReports } from '../features/activities/model.js?v=b7353f70f8ae';
+import { validBullets } from '../features/notes/formatting/bullets.js?v=b7353f70f8ae';
+import { validFocusReports } from '../features/focus/model.js?v=b7353f70f8ae';
+import { DEFAULT_SETTINGS } from './schedule.js?v=b7353f70f8ae';
+import { validFormat } from '../features/notes/formatting/format.js?v=b7353f70f8ae';
+import { validTasks } from '../features/notes/formatting/tasks.js?v=b7353f70f8ae';
 const KEY = 'dayline.v1';
 export function validState(value) {
   if (
@@ -26,7 +26,7 @@ export function validState(value) {
     typeof value.days !== 'object' ||
     Array.isArray(value.days)
   )
-    throw new Error('This is not a Dayline backup.');
+    throw new Error('This is not a Daydreamer backup.');
   const days = {};
   for (const [key, entries] of Object.entries(value.days)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Array.isArray(entries))
@@ -108,7 +108,7 @@ export function validState(value) {
         result.commitmentId = e.commitmentId;
       }
       if (e.repeat !== undefined) result.repeat = validRepeat(e.repeat);
-      for (const field of ['allDay', 'remind'])
+      for (const field of ['allDay', 'remind', 'dailyFree'])
         if (e[field] !== undefined) {
           if (typeof e[field] !== 'boolean') throw new Error('Invalid all-day reminder.');
           result[field] = e[field];

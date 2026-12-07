@@ -1,4 +1,4 @@
-// Original summaries based on the linked sources; takeaways are Dayline interpretations.
+// Original summaries based on the linked sources; takeaways are Daydreamer interpretations.
 export const STORIES = [
   {
     id: 'story-001',

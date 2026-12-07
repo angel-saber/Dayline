@@ -1,14 +1,14 @@
-import { cloudConfig } from './config.js?v=58ae6980b1d7';
-import { createAccountServices } from './services.js?v=58ae6980b1d7';
-import { takeSignInReturn } from './sign-in-return.js?v=58ae6980b1d7';
-import { SyncEngine, mergeGuestDays, clearSyncedDrafts } from './sync.js?v=58ae6980b1d7';
-import { load, save, validState } from '../../shared/storage.js?v=58ae6980b1d7';
+import { cloudConfig } from './config.js?v=b7353f70f8ae';
+import { createAccountServices } from './services.js?v=b7353f70f8ae';
+import { takeSignInReturn } from './sign-in-return.js?v=b7353f70f8ae';
+import { SyncEngine, mergeGuestDays, clearSyncedDrafts } from './sync.js?v=b7353f70f8ae';
+import { load, save, validState } from '../../shared/storage.js?v=b7353f70f8ae';
 import {
   deviceNotes,
   countDeviceNotes,
   preserveDeviceNotes,
-} from './device-notes.js?v=58ae6980b1d7';
-import { PreferencesSync, sharedPreferences } from './preferences-sync.js?v=58ae6980b1d7';
+} from './device-notes.js?v=b7353f70f8ae';
+import { PreferencesSync, sharedPreferences } from './preferences-sync.js?v=b7353f70f8ae';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -69,7 +69,7 @@ export function setupAccounts({
       ? 'Your notes and settings sync with this account. Notification permission and audio activation must be enabled separately on each device.'
       : auth?.enabled
         ? 'Sign in to keep your notes and settings with you across devices.'
-        : 'Use Dayline without an account. Account access is not available yet.';
+        : 'Use Daydreamer without an account. Account access is not available yet.';
     $('#sign-in-button').hidden = !!user;
     $('#reopen-welcome').hidden = viewIsLogin;
     $('#sign-out-button').hidden = !user;
@@ -94,7 +94,7 @@ export function setupAccounts({
     $('#import-device-notes').hidden = !user || !hasGuest;
     $('#device-notes-notice').hidden = !user || (!count && !deviceError);
     $('#device-notes-message').textContent = deviceError
-      ? 'Dayline could not read this browser’s device notes. They have not been replaced by your account. Download a device recovery copy before clearing browser data.'
+      ? 'Daydreamer could not read this browser’s device notes. They have not been replaced by your account. Download a device recovery copy before clearing browser data.'
       : `You’re viewing your account notes. ${count} ${count === 1 ? 'note is' : 'notes are'} still saved separately in this browser. Add them to your account to see them here.`;
     $('#review-device-notes').hidden = !hasGuest;
     $('#backup-description').textContent = user
@@ -507,7 +507,7 @@ export function setupAccounts({
     } else if (session) enterAccount(session);
     else if (!auth?.enabled)
       $('#auth-message').textContent =
-        'Account sign-in and sign-up are not available yet. Continue without an account to use Dayline on this device.';
+        'Account sign-in and sign-up are not available yet. Continue without an account to use Daydreamer on this device.';
   } catch (error) {
     $('#auth-message').textContent = error.message;
   }
