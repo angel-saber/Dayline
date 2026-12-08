@@ -1006,6 +1006,7 @@ function renderTimeline() {
       minuteNow,
       open: (entry) => openListNote({ date: selected, entry }),
       setCompletion: (entry, done) => complete(entry.id, done),
+      remove: (entry) => deleteNoteAt(selected, entry.id),
       add: (minute) =>
         openListNote(
           {
@@ -1348,7 +1349,7 @@ attachGestures($('#timeline'), {
   interval: () => state.settings.interval,
   clock: () => state.settings.clock,
   complete: (id) => complete(id, true),
-  swipeLeft: (id) => complete(id, false),
+  swipeLeft: (id) => entries().find((entry) => entry.id === id)?.done ? complete(id, false) : deleteNoteAt(selected, id),
   remove,
   move(id, minute, targetId) {
     moveWithinDay(selected, id, minute, targetId, null, true);
