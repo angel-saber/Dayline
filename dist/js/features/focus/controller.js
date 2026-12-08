@@ -473,7 +473,7 @@ export function setupFocus(api) {
 
       save();
     }
-    fields.prepend(node('p', 'focus-cycle-clock focus-prep-countdown'));
+    if (session.cycle) fields.prepend(stageDial('Preparation'), breathingQuote());
     const commitment = node('section', 'focus-commitment');
     commitment.append(node('h2', '', voice('focus.commitmentHeading')));
     const mantra = node('textarea', 'focus-mantra-input');
@@ -535,9 +535,7 @@ export function setupFocus(api) {
     if (session.cycle) stats.append(node('p', 'focus-next-break', 'Next · ' + (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes + ' min long break' : session.timing.breakMinutes + ' min short break')));
     const timer = node('section', 'focus-work-timer');
     const dial = node('div', 'focus-work-dial');
-    const orbit = node('span', 'focus-timer-orbit');
-    orbit.setAttribute('aria-hidden', 'true');
-    dial.append(orbit, node('span', 'focus-work-clock'));
+    dial.append(node('span', 'focus-work-clock'));
     timer.append(node('h2', '', session.cycle ? 'Round ' + session.cycle.round + ' of ' + (Math.ceil(session.cycle.round / session.timing.rounds) * session.timing.rounds) : 'Work session'), dial, stats);
     if (session.cycle) {
       const pause = button(session.cycle.pausedAt ? 'Resume' : 'Pause', () => {
@@ -891,11 +889,23 @@ export function setupFocus(api) {
     backdropPress = false;
     if (dismiss) minimize();
   });
+  function stageDial(label) {
+    const section = node('section', 'focus-stage-timer');
+    const dial = node('div', 'focus-work-dial');
+    dial.append(node('span', 'focus-work-clock'));
+    section.append(node('h2', '', label), dial);
+    return section;
+  }
+  function breathingQuote() {
+    const ideas = focusIdeas(INSPIRATION);
+    return node('blockquote', 'focus-breathing-quote', ideas[session.seed % ideas.length]);
+  }
   function cycleRest() {
     base(session.cycle.stage === 'checkin' ? 'Round goal reached' : 'Time to rest');
     const restClock = node('p', 'focus-cycle-clock focus-rest-clock');
     restClock.setAttribute('data-stage', session.cycle.stage);
-    dialog.append(restClock);
+    if (session.cycle.stage === 'break') dialog.append(stageDial('Rest'), breathingQuote());
+    else dialog.append(restClock);
     if (session.cycle.stage === 'break') dialog.append(button(session.cycle.pausedAt === undefined ? 'Pause break' : 'Resume break', () => { session.cycle = togglePause(session.cycle, Date.now()); save(); render(); }));
     const next = () => {
       session.cycle = session.cycle.stage === 'checkin'
@@ -920,7 +930,7 @@ export function setupFocus(api) {
     if (dial) {
       dial.setAttribute('data-paused', String(session.cycle?.pausedAt !== undefined));
       const deadline = session.cycle?.deadline ?? workDeadline(session);
-      const total = (session.timing?.workMinutes || 25) * 60000;
+      const total = (session.cycle?.stage === 'prep' ? session.timing.prepMinutes : session.cycle?.stage === 'break' ? (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) : session.timing?.workMinutes || 25) * 60000;
       const remaining = session.cycle ? cycleRemaining(session.cycle, Date.now()) : deadline === null ? elapsed : Math.max(0, deadline - Date.now());
       const seconds = Math.ceil(remaining / 1000);
       dial.querySelector('.focus-work-clock').textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
