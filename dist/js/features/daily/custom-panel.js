@@ -46,10 +46,10 @@ export function setupCustomDailyPanel({
   let lastQuote = '';
   function render() {
     body.replaceChildren();
-    const date = getDate();
-    const state = getState();
-    const start = offsetDay(date, -parseDay(date).getDay());
     if (mode === 'week') {
+      const date = getDate();
+      const state = getState();
+      const start = offsetDay(date, -parseDay(date).getDay());
       const end = offsetDay(start, 6);
       for (let day = offsetDay(date, 1); day <= end; day = offsetDay(day, 1)) {
         const notes = (state.days[day] || []).filter(
@@ -68,7 +68,7 @@ export function setupCustomDailyPanel({
               'field-hint',
               notes
                 .slice(0, 2)
-                .map((note) => note.title || note.text.split('\n')[0])
+                .map((note) => note.title || (note.text || '').split('\n')[0])
                 .join(' · '),
             ),
           );
@@ -76,6 +76,9 @@ export function setupCustomDailyPanel({
       if (!body.childElementCount)
         body.append(node('p', 'field-hint', 'You’ve reached the end of this week.'));
     } else if (mode === 'summary') {
+      const date = getDate();
+      const state = getState();
+      const start = offsetDay(date, -parseDay(date).getDay());
       const from = offsetDay(start, -7),
         until = offsetDay(start, -1);
       const summary = summarizePeriod(summarySource(state.days), from, until, true);
@@ -88,8 +91,11 @@ export function setupCustomDailyPanel({
         button('Open last week', () => openDate(from)),
       );
     } else if (mode === 'activities') {
-      for (const activity of activities.list())
+      const entries = activities.list();
+      for (const activity of entries)
         body.append(button(activity.title, () => activities.launch(activity.id)));
+      if (!entries.length)
+        body.append(node('p', 'field-hint', 'No activities are available yet.'));
     } else if (mode === 'audio') {
       body.append(
         button('Open Focus Audio', openAudio),
@@ -102,7 +108,8 @@ export function setupCustomDailyPanel({
       body.append(node('blockquote', '', lastQuote), button('Another quote', render));
     }
   }
-  picker.addEventListener('change', () => {
+  function selectMode() {
+    if (!PANEL_CHOICES.some(([value]) => value === picker.value)) return;
     mode = picker.value;
     try {
       storage.setItem(CUSTOM_PANEL_KEY, mode);
@@ -110,7 +117,9 @@ export function setupCustomDailyPanel({
       toast('Could not remember this panel choice on this device.');
     }
     render();
-  });
+  }
+  picker.addEventListener('change', selectMode);
+  picker.addEventListener('input', selectMode);
   window.addEventListener('storage', (event) => {
     if (event.key !== CUSTOM_PANEL_KEY && event.key !== null) return;
     try {
