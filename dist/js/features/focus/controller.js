@@ -401,7 +401,7 @@ export function setupFocus(api) {
     }
   }
   function beginFocus() {
-    if (!session.practice && session.timing?.mode === 'timed') session.cycle ||= { round: 1, stage: 'work', deadline: Date.now() + session.timing.workMinutes * 60000 };
+    if (!session.practice && session.timing?.mode === 'interval') session.cycle ||= { round: 1, stage: 'work', deadline: Date.now() + session.timing.workMinutes * 60000 };
     for (const input of session.timing?.mode === 'timed'
       ? dialog.querySelectorAll('.focus-timing-controls input')
       : []) {
@@ -479,12 +479,12 @@ export function setupFocus(api) {
     fields.append(noteSection());
     session.timing ||= sessionTiming(readTiming());
     fields.append(timingControls(session.timing, () => {
-      if (!session.practice && session.timing.mode === 'timed') {
+      if (!session.practice && session.timing.mode === 'interval') {
         session.cycle = { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
       } else delete session.cycle;
       save();
     }));
-    if (!session.practice && session.timing.mode === 'timed') {
+    if (!session.practice && session.timing.mode === 'interval') {
       session.cycle ||= { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
       fields.prepend(node('p', 'focus-cycle-clock'));
       save();
