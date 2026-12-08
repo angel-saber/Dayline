@@ -208,15 +208,24 @@ function duplicate(date, id) {
   }
 }
 function complete(id, desired) {
-  const e = entries().find((e) => e.id === id);
-  if (e && (desired === undefined || e.done !== desired)) {
-    const saved = commit(
-      entries().map((e) => (e.id === id ? { ...e, done: !e.done } : e)),
-      e.done ? 'Note reopened' : 'A little progress. Note completed.',
-    );
-    if (saved && !e.done)
-      window.dispatchEvent(new CustomEvent('dayline:effect', { detail: { kind: 'complete' } }));
+  return completeNoteAt(selected, id, desired);
+}
+function completeNoteAt(date, id, desired) {
+  const before = state.days;
+  const entry = (before[date] || []).find((note) => note.id === id);
+  if (!entry) return false;
+  const done = desired === undefined ? !entry.done : !!desired;
+  if (!!entry.done === done) return true;
+  state.days = { ...before, [date]: before[date].map((note) => note.id === id ? { ...note, done } : note) };
+  if (!persist()) {
+    state.days = before;
+    return false;
   }
+  undo = { days: before };
+  refreshPlanner();
+  toast(done ? 'A little progress. Note completed.' : 'Note reopened', true);
+  if (done) window.dispatchEvent(new CustomEvent('dayline:effect', { detail: { kind: 'complete' } }));
+  return true;
 }
 function deleteNoteAt(date, id, scope = null) {
   const entry = (state.days[date] || []).find((note) => note.id === id);
@@ -1979,6 +1988,8 @@ const focus = setupFocus({
     return true;
   },
   duplicateNote: duplicate,
+  completeNote: completeNoteAt,
+  deleteNote: deleteNoteAt,
   openAudio: () => focusAudio.open(),
   fadeAudio: () => focusAudio.fadeForRecovery(),
   audioMiniPlayer: () => focusAudio.miniPlayer(),
