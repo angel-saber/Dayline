@@ -15,7 +15,7 @@ export function productiveTime(cycle, now) {
 }
 export function togglePause(cycle, now) {
   if (cycle.stage !== 'work' && cycle.stage !== 'break' && cycle.stage !== 'prep') return cycle;
-  if (cycle.pausedAt === undefined) return { ...cycle, pausedAt: now };
+  if (cycle.pausedAt === undefined) return { ...cycle, pausedAt: Math.min(now, cycle.deadline) };
   const { pausedAt, ...rest } = cycle;
   const delta = Math.max(0, now - pausedAt);
   return { ...rest, deadline: cycle.deadline + delta, ...(cycle.stage === 'work' ? { workStarted: cycle.workStarted + delta } : {}) };
