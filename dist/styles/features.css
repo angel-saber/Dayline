@@ -5686,3 +5686,7 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 .focus-audio-mini select, .focus-audio-mini button { font-size: 12px; padding: 4px; min-height: 28px; }
 .focus-audio-mini input { width: 100%; }
 .focus-mini-audio-status:empty { display: none; }
+
+.focus-audio-mini { grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; }
+.focus-audio-mini select { grid-column: auto; width: 100%; }
+.focus-audio-mini .focus-mini-play, .focus-audio-mini .focus-mini-mixer { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; display: grid; place-items: center; }
