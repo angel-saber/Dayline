@@ -420,7 +420,7 @@ export function setupFocus(api) {
     flowView = null;
     flushNote();
     commitFocus(session, api.getState(), Date.now());
-    if (session.cycle) { session.cycle.stage = 'work'; session.cycle.deadline = Date.now() + session.timing.workMinutes * 60000; }
+    if (session.cycle) { session.cycle.stage = 'work'; session.cycle.workStarted = Date.now(); session.cycle.deadline = session.cycle.workStarted + session.timing.workMinutes * 60000; }
     breakTimer.stop();
     const committed = save();
     transition = true;
@@ -682,6 +682,7 @@ export function setupFocus(api) {
     flushNote();
     advanceFocus(session, api.getState(), Math.max(session.startedAt, endAt - 1));
     session.endedAt = Math.max(session.startedAt, endAt);
+    if (session.cycle?.stage === 'work') session.cycle.workMs = (session.cycle.workMs || 0) + Math.max(0, Math.min(endAt, session.cycle.deadline) - (session.cycle.workStarted || session.startedAt));
     session.phase = 'reflect';
     const timing = session.timing || sessionTiming(readTiming());
     session.recovery ||= newRecovery(session.endedAt - session.startedAt);
@@ -706,7 +707,7 @@ export function setupFocus(api) {
       node(
         'p',
         'focus-lead',
-        `${durationLabel(session.endedAt - session.startedAt)} ${voice('focus.reflectionDurationSuffix')}`,
+        `${durationLabel(session.cycle?.workMs ?? (session.endedAt - session.startedAt))} ${voice('focus.reflectionDurationSuffix')}`,
       ),
     );
     for (const [key, label] of [
@@ -898,7 +899,8 @@ export function setupFocus(api) {
       } else {
         session.cycle.round++;
         session.cycle.stage = 'work';
-        session.cycle.deadline = Date.now() + session.timing.workMinutes * 60000;
+        session.cycle.workStarted = Date.now();
+      session.cycle.deadline = session.cycle.workStarted + session.timing.workMinutes * 60000;
       }
       save();
       render();
@@ -959,13 +961,14 @@ export function setupFocus(api) {
       if (c.stage === 'prep') beginFocus();
       else if (c.stage === 'work') {
         flushNote();
+        c.workMs = (c.workMs || 0) + Math.max(0, c.deadline - (c.workStarted || session.startedAt));
         c.stage = c.round % session.timing.rounds === 0 ? 'checkin' : 'break';
         c.deadline = Date.now() + (c.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) * 60000;
         save();
         if (dialog.open) render();
         if (session.timing.sound) api.ringTimer?.('Work round complete');
       } else if (c.stage === 'break') {
-        c.round++; c.stage = 'work'; c.deadline = Date.now() + session.timing.workMinutes * 60000;
+        c.round++; c.stage = 'work'; c.workStarted = Date.now(); c.deadline = c.workStarted + session.timing.workMinutes * 60000;
         save(); if (dialog.open) render();
       }
     }
