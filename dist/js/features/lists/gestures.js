@@ -3,7 +3,7 @@ export function bindListGestures(list, { complete, remove, reorder }) {
     suppress = false,
     frame;
   function clear() {
-    cancelAnimationFrame(frame);
+    if (frame !== undefined) cancelAnimationFrame(frame);
     active?.row.classList.remove('list-dragging', 'list-swiping');
     active?.row.style.removeProperty('--swipe');
     list
@@ -71,7 +71,7 @@ export function bindListGestures(list, { complete, remove, reorder }) {
     if (!active.drag) {
       const dx = event.clientX - active.x;
       const dy = event.clientY - active.y;
-      if (!active.swiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (!active.swiping && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         active.swiping = true;
         active.row.classList.add('list-swiping');
         active.row.setPointerCapture?.(event.pointerId);
@@ -106,7 +106,7 @@ export function bindListGestures(list, { complete, remove, reorder }) {
       suppress = !!a.swiping;
       const dx = event.clientX - a.x,
         dy = event.clientY - a.y;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         suppress = true;
         dx > 0 ? complete(a.key) : remove(a.key);
       }
