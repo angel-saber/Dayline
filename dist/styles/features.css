@@ -5589,3 +5589,31 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
     padding-inline: 2px;
   }
 }
+
+/* Keep the compact schedule height while allowing the lower row to grow. */
+@media (min-width: 701px) {
+  .daily-dashboard:not(:has([data-expanded])) {
+    height: auto;
+    grid-template-rows: max(240px, calc(var(--daily-dashboard-height, 500px) * 0.8)) minmax(min-content, auto);
+  }
+}
+
+.daily-dashboard > #daily-free-section,
+.daily-dashboard > #daily-custom-section {
+  height: auto;
+  min-height: min-content;
+  overflow: visible;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+
+.daily-dashboard:has([data-expanded]):has(#daily-free-section[data-expanded]),
+.daily-dashboard:has([data-expanded]):has(#daily-custom-section[data-expanded]) {
+  height: auto;
+  grid-template-rows: auto;
+}
+
+.daily-custom-content > button {
+  white-space: normal;
+  min-width: 0;
+}
