@@ -33,6 +33,7 @@ import {
 import { createNoteEditor } from '../notes/note-editor.js?v=abd8c6e611a3';
 import { renderFormatted } from '../notes/formatting/format.js?v=abd8c6e611a3';
 import { noteTasks } from '../notes/formatting/tasks.js?v=abd8c6e611a3';
+import { bindCompletionSwipe } from '../daily/completion-swipe.js?v=abd8c6e611a3';
 const KEY = 'dayline.focus.v1';
 
 const button = (text, action, className = 'secondary') => {
@@ -278,6 +279,16 @@ export function setupFocus(api) {
         body = node('div', 'focus-note'),
         tools = node('div', 'focus-note-actions');
       card.dataset.noteId = entry.id;
+      card.classList.toggle('focus-note-done', !!entry.done);
+      const check = node('input', 'focus-note-check');
+      check.type = 'checkbox';
+      check.checked = !!entry.done;
+      check.setAttribute('aria-label', (entry.done ? 'Reopen note: ' : 'Complete note: ') + (entry.title || 'Untitled note'));
+      const setDone = (done) => { flushNote(); if (!api.completeNote?.(p.date, entry.id, done)) check.checked = !!entry.done; refreshNotes(); };
+      check.addEventListener('change', () => setDone(check.checked));
+      const remove = () => { flushNote(); api.deleteNote?.(p.date, entry.id); refreshNotes(); };
+      bindCompletionSwipe(card, () => setDone(true), () => entry.done ? setDone(false) : remove());
+      card.append(check);
       const badge = tagBadges(entry);
       if (badge) card.append(badge);
       card.append(
@@ -363,9 +374,7 @@ export function setupFocus(api) {
         node(
           'p',
           'field-hint',
-          p.text
-            ? `Earlier note: ${p.title || p.text}`
-            : 'No note is planned for this interval yet. You can add one here.',
+          'No note is planned for this interval yet. You can add one here.',
         ),
       );
     section.append(addHost);
