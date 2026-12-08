@@ -459,9 +459,10 @@ export function setupFocus(api) {
     }));
     if (!session.practice && session.timing.mode === 'interval') {
       session.cycle ||= { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
-      fields.prepend(node('p', 'focus-cycle-clock focus-prep-countdown'));
+
       save();
     }
+    fields.prepend(node('p', 'focus-cycle-clock focus-prep-countdown'));
     const commitment = node('section', 'focus-commitment');
     commitment.append(node('h2', '', voice('focus.commitmentHeading')));
     const mantra = node('textarea', 'focus-mantra-input');
@@ -498,6 +499,7 @@ export function setupFocus(api) {
     );
     commitment.append(mantra, controls);
     dialog.append(fields, commitment, settings);
+    tickLabels();
   }
   function active() {
     base(voice('focus.activeHeading'));
