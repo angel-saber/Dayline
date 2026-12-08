@@ -535,7 +535,9 @@ export function setupFocus(api) {
     if (session.cycle) stats.append(node('p', 'focus-next-break', 'Next · ' + (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes + ' min long break' : session.timing.breakMinutes + ' min short break')));
     const timer = node('section', 'focus-work-timer');
     const dial = node('div', 'focus-work-dial');
-    dial.append(node('span', 'focus-work-clock'));
+    const orbit = node('span', 'focus-timer-orbit');
+    orbit.setAttribute('aria-hidden', 'true');
+    dial.append(orbit, node('span', 'focus-work-clock'));
     timer.append(node('h2', '', session.cycle ? 'Round ' + session.cycle.round + ' of ' + (Math.ceil(session.cycle.round / session.timing.rounds) * session.timing.rounds) : 'Work session'), dial, stats);
     if (session.cycle) {
       const pause = button(session.cycle.pausedAt ? 'Resume' : 'Pause', () => {
@@ -891,7 +893,9 @@ export function setupFocus(api) {
   });
   function cycleRest() {
     base(session.cycle.stage === 'checkin' ? 'Round goal reached' : 'Time to rest');
-    dialog.append(node('p', 'focus-cycle-clock'));
+    const restClock = node('p', 'focus-cycle-clock focus-rest-clock');
+    restClock.setAttribute('data-stage', session.cycle.stage);
+    dialog.append(restClock);
     if (session.cycle.stage === 'break') dialog.append(button(session.cycle.pausedAt === undefined ? 'Pause break' : 'Resume break', () => { session.cycle = togglePause(session.cycle, Date.now()); save(); render(); }));
     const next = () => {
       session.cycle = session.cycle.stage === 'checkin'
@@ -912,7 +916,9 @@ export function setupFocus(api) {
       (session.endedAt || Date.now()) - (session.startedAt || Date.now()),
     );
     const dial = dialog.querySelector('.focus-work-dial');
+    if (cycleClock) cycleClock.setAttribute('data-paused', String(session.cycle?.pausedAt !== undefined));
     if (dial) {
+      dial.setAttribute('data-paused', String(session.cycle?.pausedAt !== undefined));
       const deadline = session.cycle?.deadline ?? workDeadline(session);
       const total = (session.timing?.workMinutes || 25) * 60000;
       const remaining = session.cycle ? cycleRemaining(session.cycle, Date.now()) : deadline === null ? elapsed : Math.max(0, deadline - Date.now());
