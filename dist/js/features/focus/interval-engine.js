@@ -40,3 +40,18 @@ export function advanceCycle(cycle, timing, now) {
   if (cycle.stage === 'break') return beginRound(cycle, timing, now, cycle.round + 1);
   return cycle;
 }
+
+ // Accept older interval drafts without changing their original deadlines.
+export function restoreCycle(cycle, timing, phase, startedAt) {
+  if (!cycle || timing?.mode !== 'interval' || !Number.isSafeInteger(cycle.round) || cycle.round < 1 ||
+      !['prep', 'work', 'break', 'checkin'].includes(cycle.stage) || !Number.isFinite(cycle.deadline) ||
+      (phase === 'prepare') !== (cycle.stage === 'prep')) throw Error('Invalid interval draft.');
+  const result = { ...cycle, workMs: cycle.workMs ?? 0 };
+  if (!Number.isFinite(result.workMs) || result.workMs < 0) throw Error('Invalid productive time.');
+  if (result.stage === 'work') {
+    result.workStarted ??= Math.max(startedAt, result.deadline - timing.workMinutes * minute);
+    if (!Number.isFinite(result.workStarted) || result.workStarted > result.deadline) throw Error('Invalid work start.');
+  }
+  if (result.pausedAt !== undefined && (!Number.isFinite(result.pausedAt) || result.pausedAt > result.deadline || (result.stage === 'work' && result.pausedAt < result.workStarted))) throw Error('Invalid pause.');
+  return result;
+}
