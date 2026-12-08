@@ -34,6 +34,7 @@ import { createNoteEditor } from '../notes/note-editor.js?v=abd8c6e611a3';
 import { renderFormatted } from '../notes/formatting/format.js?v=abd8c6e611a3';
 import { noteTasks } from '../notes/formatting/tasks.js?v=abd8c6e611a3';
 import { bindCompletionSwipe } from '../daily/completion-swipe.js?v=abd8c6e611a3';
+import { startCycle, beginRound, remaining as cycleRemaining, productiveTime, togglePause, startBreak, endRound, advanceCycle } from './interval-engine.js?v=abd8c6e611a3';
 const KEY = 'dayline.focus.v1';
 
 const button = (text, action, className = 'secondary') => {
@@ -408,7 +409,7 @@ export function setupFocus(api) {
     }
   }
   function beginFocus() {
-    if (!session.practice && session.timing?.mode === 'interval') session.cycle ||= { round: 1, stage: 'work', deadline: Date.now() + session.timing.workMinutes * 60000 };
+    if (!session.practice && session.timing?.mode === 'interval') session.cycle ||= startCycle(session.timing, Date.now());
     for (const input of session.timing?.mode === 'timed'
       ? dialog.querySelectorAll('.focus-timing-controls input')
       : []) {
@@ -428,7 +429,7 @@ export function setupFocus(api) {
     flowView = null;
     flushNote();
     commitFocus(session, api.getState(), Date.now());
-    if (session.cycle) { session.cycle.stage = 'work'; session.cycle.workStarted = Date.now(); session.cycle.deadline = session.cycle.workStarted + session.timing.workMinutes * 60000; }
+    if (session.cycle) session.cycle = beginRound(session.cycle, session.timing, Date.now());
     breakTimer.stop();
     const committed = save();
     transition = true;
@@ -461,13 +462,13 @@ export function setupFocus(api) {
     settings.append(node('summary', '', 'Timer settings'));
     settings.append(timingControls(session.timing, () => {
       if (!session.practice && session.timing.mode === 'interval') {
-        session.cycle = { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
+        session.cycle = startCycle(session.timing, Date.now());
       } else delete session.cycle;
       save();
       tickLabels();
     }));
     if (!session.practice && session.timing.mode === 'interval') {
-      session.cycle ||= { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
+      session.cycle ||= startCycle(session.timing, Date.now());
 
       save();
     }
@@ -537,11 +538,10 @@ export function setupFocus(api) {
     timer.append(node('h2', '', session.cycle ? 'Round ' + session.cycle.round + ' of ' + (Math.ceil(session.cycle.round / session.timing.rounds) * session.timing.rounds) : 'Work session'), dial, stats);
     if (session.cycle) {
       const pause = button(session.cycle.pausedAt ? 'Resume' : 'Pause', () => {
-        const c = session.cycle;
-        if (c.pausedAt) { const delta = Date.now() - c.pausedAt; c.deadline += delta; c.workStarted += delta; delete c.pausedAt; } else c.pausedAt = Date.now();
+        session.cycle = togglePause(session.cycle, Date.now());
         save(); pause.textContent = c.pausedAt ? 'Resume' : 'Pause'; tickLabels();
       });
-      timer.append(pause, button('Skip to break', () => { const c = session.cycle; const now = c.pausedAt || Date.now(); c.workMs = (c.workMs || 0) + Math.max(0, Math.min(now, c.deadline) - c.workStarted); delete c.pausedAt; c.workStarted = Date.now(); c.deadline = c.workStarted; tick(); }));
+      timer.append(pause, button('Skip to break', () => { flushNote(); session.cycle = endRound(session.cycle, session.timing, Date.now()); save(); render(); }));
     }
     const pages = node('div', 'focus-page-nav');
     const previous = button('← Previous interval', () => {
@@ -680,7 +680,7 @@ export function setupFocus(api) {
     flushNote();
     advanceFocus(session, api.getState(), Math.max(session.startedAt, endAt - 1));
     session.endedAt = Math.max(session.startedAt, endAt);
-    if (session.cycle?.stage === 'work') session.cycle.workMs = (session.cycle.workMs || 0) + Math.max(0, Math.min(session.cycle.pausedAt || endAt, session.cycle.deadline) - (session.cycle.workStarted || session.startedAt));
+    if (session.cycle?.stage === 'work') session.cycle = { ...session.cycle, workMs: productiveTime(session.cycle, endAt) };
     session.phase = 'reflect';
     const timing = session.timing || sessionTiming(readTiming());
     session.recovery ||= newRecovery(session.endedAt - session.startedAt);
@@ -891,15 +891,9 @@ export function setupFocus(api) {
     base(session.cycle.stage === 'checkin' ? 'Round goal reached' : 'Time to rest');
     dialog.append(node('p', 'focus-cycle-clock'));
     const next = () => {
-      if (session.cycle.stage === 'checkin') {
-        session.cycle.stage = 'break';
-        session.cycle.deadline = Date.now() + (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) * 60000;
-      } else {
-        session.cycle.round++;
-        session.cycle.stage = 'work';
-        session.cycle.workStarted = Date.now();
-      session.cycle.deadline = session.cycle.workStarted + session.timing.workMinutes * 60000;
-      }
+      session.cycle = session.cycle.stage === 'checkin'
+        ? startBreak(session.cycle, session.timing, Date.now())
+        : beginRound(session.cycle, session.timing, Date.now(), session.cycle.round + 1);
       save();
       render();
     };
@@ -909,7 +903,7 @@ export function setupFocus(api) {
   function tickLabels() {
     if (!session) return;
     const cycleClock = dialog.querySelector('.focus-cycle-clock');
-    if (cycleClock && session.cycle) cycleClock.textContent = 'Round ' + session.cycle.round + ' · ' + (session.cycle.stage === 'checkin' ? 'Choose whether to continue' : durationLabel(Math.max(0, session.cycle.deadline - Date.now())));
+    if (cycleClock && session.cycle) cycleClock.textContent = 'Round ' + session.cycle.round + ' · ' + (session.cycle.stage === 'checkin' ? 'Choose whether to continue' : durationLabel(cycleRemaining(session.cycle, Date.now())));
     const elapsed = Math.max(
       0,
       (session.endedAt || Date.now()) - (session.startedAt || Date.now()),
@@ -918,7 +912,7 @@ export function setupFocus(api) {
     if (dial) {
       const deadline = session.cycle?.deadline ?? workDeadline(session);
       const total = (session.timing?.workMinutes || 25) * 60000;
-      const remaining = deadline === null ? elapsed : Math.max(0, deadline - (session.cycle?.pausedAt || Date.now()));
+      const remaining = session.cycle ? cycleRemaining(session.cycle, Date.now()) : deadline === null ? elapsed : Math.max(0, deadline - Date.now());
       const seconds = Math.ceil(remaining / 1000);
       dial.querySelector('.focus-work-clock').textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
       dial.style.setProperty('--focus-progress', String(deadline === null ? 100 : Math.max(0, Math.min(100, remaining / total * 100))) + '%');
@@ -963,20 +957,21 @@ export function setupFocus(api) {
   }
   function tick() {
     if (!session) return;
-    if (session.cycle && !session.cycle.pausedAt && session.owner === owner && session.phase !== 'reflect' && Date.now() >= session.cycle.deadline && !transition) {
-      const c = session.cycle;
-      if (c.stage === 'prep') beginFocus();
-      else if (c.stage === 'work') {
-        flushNote();
-        c.workMs = (c.workMs || 0) + Math.max(0, c.deadline - (c.workStarted || session.startedAt));
-        c.stage = c.round % session.timing.rounds === 0 ? 'checkin' : 'break';
-        c.deadline = Date.now() + (c.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) * 60000;
-        save();
-        if (dialog.open) render();
-        if (session.timing.sound) api.ringTimer?.('Work round complete');
-      } else if (c.stage === 'break') {
-        c.round++; c.stage = 'work'; c.workStarted = Date.now(); c.deadline = c.workStarted + session.timing.workMinutes * 60000;
-        save(); if (dialog.open) render();
+    if (session.cycle && session.owner === owner && session.phase !== 'reflect' && !transition && !document.querySelector('#planner')?.hidden) {
+      const previous = session.cycle;
+      const now = Date.now();
+      if (previous.pausedAt === undefined && cycleRemaining(previous, now) === 0) {
+        if (previous.stage === 'prep') beginFocus();
+        else {
+          const next = advanceCycle(previous, session.timing, now);
+          if (next !== previous) {
+            flushNote();
+            session.cycle = next;
+            save();
+            if (dialog.open) render();
+            if (session.timing.sound) api.ringTimer?.(previous.stage === 'work' ? 'Work round complete' : 'Break complete');
+          }
+        }
       }
     }
     if (
