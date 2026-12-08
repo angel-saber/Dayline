@@ -642,6 +642,9 @@ function openListNote(item, scope = null, create = false) {
 }
 const journalDrafts = new Map();
 let journalWriter = null;
+let journalCompose = null;
+let journalList = null;
+let journalKey = null;
 function renderDailyList() {
   function section(host, free) {
     host.replaceChildren(
@@ -679,11 +682,18 @@ function renderDailyList() {
   }
   section($('#daily-card-list'), false);
   const journal = $('#daily-free-notes');
-  section(journal, true);
   const date = selected;
   const owner = accounts?.accountId() || 'guest';
   const key = owner + '/' + date;
+  if (journalKey === key && journalCompose?.parentElement === journal && journalList?.parentElement === journal) {
+    section(journalList, true);
+    return;
+  }
+  journalWriter?.flush();
   journalWriter?.destroy();
+  journalKey = key;
+  journalList = node('div');
+  section(journalList, true);
   const compose = node('form', 'journal-compose');
   const draft = journalDrafts.get(key);
   const initial = typeof draft === 'string' ? { text: draft } : draft || { text: '' };
@@ -729,12 +739,16 @@ function renderDailyList() {
       status.textContent = 'Could not save. Your writing is still here.';
       return;
     }
+    journalWriter.destroy();
+    journalWriter = null;
     journalDrafts.delete(key);
+    journalKey = null;
     undo = { days: { [date]: structuredClone(before[date] || []) } };
     renderDailyList();
     toast('Journal entry saved.', true);
   });
-  journal.prepend(compose);
+  journalCompose = compose;
+  journal.replaceChildren(compose, journalList);
 }
 let scheduleDayShown = null;
 function renderTimeline() {
