@@ -23,7 +23,7 @@ export function bindCompletionSwipe(element, complete, reopen) {
     )
       return;
     const button = event.target.closest('button');
-    if (button && button !== element && !button.matches('.commitment-start')) return;
+    if (button && button !== element && !button.matches('.commitment-start,.week-card-title')) return;
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false };
   });
   element.addEventListener('pointermove', (event) => {
