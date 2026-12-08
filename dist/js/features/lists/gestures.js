@@ -45,6 +45,7 @@ export function bindListGestures(list, { complete, remove, reorder }) {
       y: event.clientY,
       lastY: event.clientY,
       drag: !!handle,
+      capture: handle || event.target,
       target: null,
       after: false,
     };
@@ -71,13 +72,16 @@ export function bindListGestures(list, { complete, remove, reorder }) {
     if (!active.drag) {
       const dx = event.clientX - active.x;
       const dy = event.clientY - active.y;
+      if (!active.swiping && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.25) { clear(); return; }
       if (!active.swiping && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         active.swiping = true;
         active.row.classList.add('list-swiping');
-        active.row.setPointerCapture?.(event.pointerId);
+        active.capture.setPointerCapture?.(event.pointerId);
       }
-      if (active.swiping)
+      if (active.swiping) {
+        if (event.cancelable) event.preventDefault();
         active.row.style.setProperty('--swipe', `${Math.max(-110, Math.min(110, dx))}px`);
+      }
       return;
     }
     event.preventDefault();
@@ -106,7 +110,7 @@ export function bindListGestures(list, { complete, remove, reorder }) {
       suppress = !!a.swiping;
       const dx = event.clientX - a.x,
         dy = event.clientY - a.y;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (Math.abs(dx) > 48 && (a.swiping || Math.abs(dx) > Math.abs(dy) * 1.25)) {
         suppress = true;
         dx > 0 ? complete(a.key) : remove(a.key);
       }
@@ -114,7 +118,7 @@ export function bindListGestures(list, { complete, remove, reorder }) {
     if (suppress) setTimeout(() => (suppress = false), 0);
   });
   list.addEventListener('pointercancel', clear);
-  list.addEventListener('lostpointercapture', clear);
+  list.addEventListener('lostpointercapture', (event) => { if (active?.capture === event.target && active.id === event.pointerId) clear(); });
   list.addEventListener('keydown', (event) => {
     const handle = event.target.closest('.list-reorder');
     if (!handle || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
