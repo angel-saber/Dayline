@@ -687,7 +687,7 @@ export function setupFocus(api) {
     session.recovery ||= newRecovery(session.endedAt - session.startedAt);
     session.recovery.minutes = sessionBreakSuggestion({ ...session, timing });
     if (timedOut) timing.alerted = true;
-    if (timing.mode === 'timed' && timing.autoBreak && !timing.breakStarted) {
+    if (!session.cycle && timing.mode === 'timed' && timing.autoBreak && !timing.breakStarted) {
       session.recovery.startTimer = true;
     }
     api.fadeAudio?.()?.catch?.((e) => api.toast(e.message));
@@ -892,9 +892,14 @@ export function setupFocus(api) {
     base(session.cycle.stage === 'checkin' ? 'Round goal reached' : 'Time to rest');
     dialog.append(node('p', 'focus-cycle-clock'));
     const next = () => {
-      session.cycle.round++;
-      session.cycle.stage = 'work';
-      session.cycle.deadline = Date.now() + session.timing.workMinutes * 60000;
+      if (session.cycle.stage === 'checkin') {
+        session.cycle.stage = 'break';
+        session.cycle.deadline = Date.now() + (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) * 60000;
+      } else {
+        session.cycle.round++;
+        session.cycle.stage = 'work';
+        session.cycle.deadline = Date.now() + session.timing.workMinutes * 60000;
+      }
       save();
       render();
     };
