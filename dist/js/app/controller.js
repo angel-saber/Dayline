@@ -413,6 +413,23 @@ function patchListNote(item, values) {
     'Note updated.',
   );
 }
+function dropScheduleNote(source, entry, target, minute) {
+  if (source === target) return moveWithinDay(source, entry.id, minute, null, null, true);
+  if (minute < 0 || entry.repeat) {
+    openMove(entry.id, null, source);
+    $('#move-date').value = target;
+    if (minute >= 0)
+      $('#move-time').value = String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
+    return;
+  }
+  try {
+    const before = state.days;
+    const time = String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
+    return saveListDays(rescheduleNote(before, source, entry.id, target, time), before, 'Note rescheduled.');
+  } catch (error) {
+    toast(error.message);
+  }
+}
 function listActions() {
   return {
     setDone(item, done) {
@@ -462,6 +479,7 @@ function listActions() {
         toast(error.message);
       }
     },
+    dropSchedule: dropScheduleNote,
     edit: openListNote,
     reschedule(item) {
       openMove(item.entry.id, null, item.date);
@@ -958,6 +976,9 @@ function renderTimeline() {
   overview.replaceChildren(
     dayOverview({
       notes: entries(),
+      date: selected,
+      reserveUntimed: true,
+      onDrop: (entry, target, minute) => dropScheduleNote(selected, entry, target, minute),
       clock: state.settings.clock,
       isToday,
       minuteNow,
@@ -971,7 +992,8 @@ function renderTimeline() {
               id: crypto.randomUUID(),
               title: '',
               text: '',
-              minute,
+              minute: minute ?? 0,
+              allDay: minute === null,
               done: false,
               task: false,
             },
