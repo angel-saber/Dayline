@@ -14,6 +14,7 @@ export function renderFocusReports(container, reports = []) {
     details.append(
       node('summary', '', `Focus session · ${when} · ${durationLabel(report.workMs ?? report.durationMs)}`),
     );
+    if (report.workMs !== undefined) details.append(node('p', 'field-hint', `Focused work · ${durationLabel(report.workMs)} · Non-work time · ${durationLabel(report.durationMs - report.workMs)} · Total session · ${durationLabel(report.durationMs)}`));
     if (report.timing)
       details.append(
         node(
@@ -21,7 +22,7 @@ export function renderFocusReports(container, reports = []) {
           'field-hint',
           report.timing.mode === 'timed'
             ? `Timed session · ${report.timing.workMinutes} min planned · ${report.recovery?.minutes ?? report.timing.breakMinutes} min suggested break`
-            : 'Untimed session · Flowtime break guidance',
+            : report.timing.mode === 'interval' ? `Interval session · ${report.timing.workMinutes} min work · ${report.timing.breakMinutes} min short break · ${report.timing.longBreakMinutes} min long break` : 'Untimed session · Flowtime break guidance',
         ),
       );
     if (report.practice)

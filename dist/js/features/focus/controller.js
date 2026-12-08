@@ -19,6 +19,7 @@ import { tagBadges, categoryOptions, noteTags } from '../notes/note-types.js?v=a
 import { voice, focusMantras, focusIdeas } from '../../personalities/index.js?v=abd8c6e611a3';
 import { dayKey, timeLabel, bucket } from '../../shared/schedule.js?v=abd8c6e611a3';
 import {
+  focusTimeSummary,
   focusIntervalNotes,
   newFocus,
   newPracticeFocus,
@@ -921,7 +922,7 @@ export function setupFocus(api) {
     }
     const elapsedNode = dialog.querySelector('.focus-elapsed');
     if (elapsedNode) elapsedNode.hidden = !!session.flow?.hideClock;
-    if (elapsedNode) elapsedNode.textContent = 'Session · ' + durationLabel(elapsed);
+    if (elapsedNode) elapsedNode.textContent = session.cycle ? 'Focused · ' + durationLabel(focusTimeSummary(session).workMs) + ' · Session · ' + durationLabel(elapsed) : 'Session · ' + durationLabel(elapsed);
     const position = dialog.querySelector('.focus-live-position');
     if (position)
       position.textContent = session.practice
