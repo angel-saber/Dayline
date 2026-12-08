@@ -5649,3 +5649,33 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
   .focus-work-timer { padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .focus-work-dial { transition: none; } }
+
+.focus-working { padding: clamp(12px, 2vw, 24px); }
+.focus-working > h1 { font-size: clamp(22px, 3vw, 32px); margin-block: 8px; }
+.focus-working .focus-window-header { gap: 6px; }
+.focus-working .focus-window-header button { padding: 6px 10px; min-height: 32px; }
+.focus-working .focus-save-status:empty { display: none; }
+.focus-working .focus-workspace { gap: 8px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.focus-session-intention { grid-column: 1 / -1; border-radius: 10px; background: color-mix(in srgb, var(--green) 9%, transparent); padding: 8px 12px; }
+.focus-session-intention h2 { font-size: 12px; margin: 0; }
+.focus-session-intention p { font-size: 17px; margin: 4px 0; }
+.focus-working .focus-work-note { grid-row: auto; max-height: 36dvh; overflow: auto; min-height: 160px; }
+.focus-working .focus-notes-section { border: 0; padding: 0; margin: 0; background: transparent; }
+.focus-working .focus-work-timer { padding: 8px; gap: 4px; justify-content: center; }
+.focus-working .focus-work-timer h2 { font-size: 15px; margin: 0; }
+.focus-working .focus-work-dial { width: min(100%, 112px); background: conic-gradient(var(--green) var(--focus-progress), color-mix(in srgb, var(--green) 18%, transparent) 0); }
+.focus-working .focus-work-clock { font-size: 28px; }
+.focus-working .focus-stats { margin: 0; padding: 0; gap: 4px; }
+.focus-working .focus-stats p { margin: 0; }
+.focus-working .focus-stats button { padding: 4px 8px; min-height: 28px; }
+.focus-working .focus-encouragement { grid-column: 1 / -1; padding: 8px 12px; }
+.focus-working .focus-work-footer { position: static; display: flex; justify-content: flex-end; padding-block: 8px; }
+.focus-working .focus-work-footer .focus-finish { position: static; margin: 0; }
+@media (max-width: 600px) {
+ .focus-working .focus-workspace { grid-template-columns: minmax(0, 1fr); }
+ .focus-working .focus-work-note { max-height: 28dvh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+ .focus-prep-countdown { animation: focus-breathe 5s ease-in-out infinite; }
+}
+@keyframes focus-breathe { 50% { opacity: .75; transform: scale(.97); } }

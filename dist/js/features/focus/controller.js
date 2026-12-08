@@ -128,7 +128,7 @@ export function setupFocus(api) {
     flowView?.destroy();
     flowView = null;
     flushNote();
-    dialog.classList.remove('focus-preparing');
+    dialog.classList.remove('focus-preparing', 'focus-working');
     dialog.replaceChildren();
     const header = node('div', 'focus-window-header'),
       heading = node('h1', '', title);
@@ -249,7 +249,7 @@ export function setupFocus(api) {
       heading = node('div', 'focus-section-heading');
     const addHost = node('div', 'focus-add-note');
     heading.append(
-      node('h2', '', voice('focus.noteHeading')),
+      node('h2', '', 'Workspace'),
       ...(session.practice ? [] : [button('Add a note', () => editNote(addHost))]),
     );
     section.append(
@@ -503,6 +503,7 @@ export function setupFocus(api) {
   }
   function active() {
     base(voice('focus.activeHeading'));
+    dialog.classList.add('focus-working');
     const stats = node('div', 'focus-stats');
     stats.append(node('span', 'focus-elapsed'), node('span', 'focus-live-position'));
     const clockToggle = button(
@@ -520,11 +521,19 @@ export function setupFocus(api) {
       target.setAttribute('role', 'status');
       stats.append(target);
     }
-    if (session.cycle) stats.append(node('p', 'focus-cycle-clock'));
+    if (session.cycle) stats.append(node('p', 'focus-next-break', 'Next · ' + (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes + ' min long break' : session.timing.breakMinutes + ' min short break')));
     const timer = node('section', 'focus-work-timer');
     const dial = node('div', 'focus-work-dial');
     dial.append(node('span', 'focus-work-clock'));
-    timer.append(node('h2', '', 'Work session'), dial, stats);
+    timer.append(node('h2', '', session.cycle ? 'Round ' + session.cycle.round + ' of ' + (Math.ceil(session.cycle.round / session.timing.rounds) * session.timing.rounds) : 'Work session'), dial, stats);
+    if (session.cycle) {
+      const pause = button(session.cycle.pausedAt ? 'Resume' : 'Pause', () => {
+        const c = session.cycle;
+        if (c.pausedAt) { const delta = Date.now() - c.pausedAt; c.deadline += delta; c.workStarted += delta; delete c.pausedAt; } else c.pausedAt = Date.now();
+        save(); pause.textContent = c.pausedAt ? 'Resume' : 'Pause'; tickLabels();
+      });
+      timer.append(pause, button('Skip to break', () => { const c = session.cycle; const now = c.pausedAt || Date.now(); c.workMs = (c.workMs || 0) + Math.max(0, Math.min(now, c.deadline) - c.workStarted); delete c.pausedAt; c.workStarted = Date.now(); c.deadline = c.workStarted; tick(); }));
+    }
     const pages = node('div', 'focus-page-nav');
     const previous = button('← Previous interval', () => {
         flushNote();
@@ -556,7 +565,9 @@ export function setupFocus(api) {
       );
     const workspace = node('section', 'focus-workspace');
     const work = node('section', 'focus-work-note');
-    work.append(node('h2', '', 'Intention'), node('p', 'focus-intention-display', session.intention?.trim() || 'Focus on the current task.'));
+    const intention = node('section', 'focus-session-intention');
+    intention.append(node('h2', '', 'Session Intention'), node('p', 'focus-intention-display', session.intention?.trim() || 'Focus on the current task.'));
+    workspace.append(intention);
     if (session.pages.length > 1) work.append(pages);
     work.append(noteSection());
     const found = resolve(),
@@ -641,7 +652,9 @@ export function setupFocus(api) {
       save();
     });
     interruptions.append(log);
-    dialog.append(interruptions, activities, button('Finish session', finish, 'primary focus-finish'));
+    const footer = node('div', 'focus-work-footer');
+    footer.append(button('Finish session', finish, 'primary focus-finish'));
+    dialog.append(interruptions, activities, footer);
     tickLabels();
   }
   function finish(at = null, timedOut = false) {
@@ -653,7 +666,7 @@ export function setupFocus(api) {
     flushNote();
     advanceFocus(session, api.getState(), Math.max(session.startedAt, endAt - 1));
     session.endedAt = Math.max(session.startedAt, endAt);
-    if (session.cycle?.stage === 'work') session.cycle.workMs = (session.cycle.workMs || 0) + Math.max(0, Math.min(endAt, session.cycle.deadline) - (session.cycle.workStarted || session.startedAt));
+    if (session.cycle?.stage === 'work') session.cycle.workMs = (session.cycle.workMs || 0) + Math.max(0, Math.min(session.cycle.pausedAt || endAt, session.cycle.deadline) - (session.cycle.workStarted || session.startedAt));
     session.phase = 'reflect';
     const timing = session.timing || sessionTiming(readTiming());
     session.recovery ||= newRecovery(session.endedAt - session.startedAt);
@@ -891,7 +904,7 @@ export function setupFocus(api) {
     if (dial) {
       const deadline = session.cycle?.deadline ?? workDeadline(session);
       const total = (session.timing?.workMinutes || 25) * 60000;
-      const remaining = deadline === null ? elapsed : Math.max(0, deadline - Date.now());
+      const remaining = deadline === null ? elapsed : Math.max(0, deadline - (session.cycle?.pausedAt || Date.now()));
       const seconds = Math.ceil(remaining / 1000);
       dial.querySelector('.focus-work-clock').textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
       dial.style.setProperty('--focus-progress', String(deadline === null ? 100 : Math.max(0, Math.min(100, remaining / total * 100))) + '%');
@@ -936,7 +949,7 @@ export function setupFocus(api) {
   }
   function tick() {
     if (!session) return;
-    if (session.cycle && session.owner === owner && session.phase !== 'reflect' && Date.now() >= session.cycle.deadline && !transition) {
+    if (session.cycle && !session.cycle.pausedAt && session.owner === owner && session.phase !== 'reflect' && Date.now() >= session.cycle.deadline && !transition) {
       const c = session.cycle;
       if (c.stage === 'prep') beginFocus();
       else if (c.stage === 'work') {
