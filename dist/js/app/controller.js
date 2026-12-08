@@ -1981,6 +1981,7 @@ const focus = setupFocus({
   duplicateNote: duplicate,
   openAudio: () => focusAudio.open(),
   fadeAudio: () => focusAudio.fadeForRecovery(),
+  audioMiniPlayer: () => focusAudio.miniPlayer(),
   openShortcuts: () => shortcuts.open(),
   moreActivities: () => activityFavorites.list(),
   openMoreActivity: (id) => activityFavorites.launch(id, { allowDialog: $('.focus-window') }),

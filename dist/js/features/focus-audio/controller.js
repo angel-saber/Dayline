@@ -53,12 +53,55 @@ export function setupFocusAudio({ audio = new FocusAudio(), storage = localStora
     if (el) el.textContent = error;
   }
   function buttons() {
+    for (const mini of document.querySelectorAll('.focus-audio-mini')) {
+      mini.querySelector('button').textContent = audio.playing ? 'Pause audio' : 'Play audio';
+      mini.querySelector('button').disabled = playbackPending;
+      mini.querySelector('select').value = audioSettings.soundtrack;
+      mini.querySelector('input').value = audioSettings.ambientVolume;
+    }
     launch.textContent = audio.playing ? 'Focus Audio · Playing' : 'Launch Focus Audio';
     const toggle = dialog.querySelector('.focus-audio-playback');
     if (toggle) {
       toggle.textContent = audio.playing ? 'Pause audio' : 'Play audio';
       toggle.disabled = playbackPending;
     }
+  }
+  function miniPlayer() {
+    const mini = node('section', 'focus-audio-mini');
+    const select = node('select');
+    select.setAttribute('aria-label', 'Quick focus soundtrack');
+    for (const { id } of Object.values(PERSONALITIES)) {
+      const option = node('option', '', musicProfile(id).label);
+      option.value = id;
+      select.append(option);
+    }
+    select.value = audioSettings.soundtrack;
+    const volume = node('input');
+    volume.type = 'range';
+    volume.min = 0;
+    volume.max = 100;
+    volume.value = audioSettings.ambientVolume;
+    volume.setAttribute('aria-label', 'Quick soundtrack volume');
+    const play = button(audio.playing ? 'Pause audio' : 'Play audio', async () => {
+      if (playbackPending) return;
+      playbackPending = true;
+      buttons();
+      try {
+        if (audio.playing) await audio.fadeOut();
+        else await audio.play({ ...audioSettings, layout: audioSettings.soundtrack });
+      } catch (e) { error = e.message; mini.querySelector('.focus-mini-audio-status').textContent = error; }
+      finally { playbackPending = false; buttons(); }
+    });
+    async function change() {
+      save();
+      try { if (audio.playing) await audio.play({ ...audioSettings, layout: audioSettings.soundtrack }); }
+      catch (e) { mini.querySelector('.focus-mini-audio-status').textContent = e.message; }
+      buttons();
+    }
+    select.addEventListener('change', () => { audioSettings.soundtrack = select.value; audioSettings.ambient = true; change(); });
+    volume.addEventListener('input', () => { audioSettings.ambientVolume = Number(volume.value); change(); });
+    mini.append(node('h3', '', 'Focus Audio'), play, select, volume, button('Mixer', open), node('p', 'focus-mini-audio-status'));
+    return mini;
   }
   function minimize() {
     dialog.close();
@@ -319,6 +362,7 @@ export function setupFocusAudio({ audio = new FocusAudio(), storage = localStora
       save();
     }
     if (dialog.open) render();
+    buttons();
   });
   window.addEventListener('pagehide', () => audio.stop());
   buttons();
@@ -329,6 +373,7 @@ export function setupFocusAudio({ audio = new FocusAudio(), storage = localStora
       if (dialog.open) render();
     },
     open,
+    miniPlayer,
     minimize,
     get playing() {
       return audio.playing;

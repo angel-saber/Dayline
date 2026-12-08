@@ -5679,3 +5679,10 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
  .focus-prep-countdown { animation: focus-breathe 5s ease-in-out infinite; }
 }
 @keyframes focus-breathe { 50% { opacity: .75; transform: scale(.97); } }
+
+.focus-audio-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
+.focus-audio-mini h3, .focus-audio-mini select, .focus-audio-mini input, .focus-mini-audio-status { grid-column: 1 / -1; min-width: 0; margin: 0; }
+.focus-audio-mini h3 { font-size: 13px; }
+.focus-audio-mini select, .focus-audio-mini button { font-size: 12px; padding: 4px; min-height: 28px; }
+.focus-audio-mini input { width: 100%; }
+.focus-mini-audio-status:empty { display: none; }
