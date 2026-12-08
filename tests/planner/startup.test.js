@@ -762,7 +762,9 @@ test('the assembled planner starts, switches views/personalities, edits settings
     );
     assert.ok(commit);
     assert.equal(document.querySelector('.focus-preparation-help'), null);
-    assert.ok(document.querySelector('.focus-prep-countdown'));
+    assert.ok(document.querySelector('.focus-stage-timer .focus-work-dial'));
+    assert.ok(document.querySelector('.focus-stage-timer .focus-work-clock'));
+    assert.ok(document.querySelector('.focus-breathing-quote'));
     assert.ok(document.querySelector('.focus-mantra-input'));
     assert.equal(document.querySelector('.focus-prep-settings').hasAttribute('open'), false);
     assert.equal(document.querySelector('.focus-simple-intention textarea').value, 'Write an opening');
