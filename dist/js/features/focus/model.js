@@ -179,6 +179,7 @@ export function focusReport(session) {
     startedAt: session.startedAt,
     endedAt,
     durationMs: Math.max(0, endedAt - session.startedAt),
+    ...(session.cycle ? { workMs: session.cycle.workMs || 0 } : {}),
     mantra: session.mantra,
     logs: [
       ...(session.flow?.parked.trim()
@@ -238,6 +239,7 @@ export function validFocusReports(value) {
       startedAt: r.startedAt,
       endedAt: r.endedAt,
       durationMs: r.durationMs,
+      ...(Number.isFinite(r.workMs) && r.workMs >= 0 && r.workMs <= r.durationMs ? { workMs: r.workMs } : {}),
       mantra: r.mantra,
       logs,
       ...(r.timing !== undefined ? { timing: validTiming(r.timing) } : {}),
