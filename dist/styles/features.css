@@ -5623,3 +5623,29 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 .focus-simple-intention textarea { width: 100%; box-sizing: border-box; }
 .focus-prep-settings { margin-block: 12px; }
 .list-swiping, .completion-swiping { transition: none !important; will-change: transform; }
+
+@property --focus-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+.focus-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.focus-work-note, .focus-work-timer { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.focus-work-note { grid-row: span 2; }
+.focus-intention-display { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 12px; }
+.focus-work-timer { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.focus-work-dial { width: min(100%, 160px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--green) var(--focus-progress), transparent 0); position: relative; transition: --focus-progress 1s linear; }
+.focus-work-dial::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--paper, Canvas); }
+.focus-work-clock { position: relative; font-size: clamp(24px, 5vw, 38px); font-weight: 700; font-variant-numeric: tabular-nums; }
+.focus-work-timer .focus-stats { font-size: 12px; justify-content: center; }
+.focus-work-timer .focus-cycle-clock { font-size: 12px; }
+.focus-encouragement { margin: 0; padding: 10px; min-width: 0; }
+.focus-encouragement h2 { font-size: 14px; margin: 0 0 4px; }
+.focus-encouragement p { font-size: 13px; margin: 0; }
+@media (max-width: 600px) {
+  .focus-workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .focus-work-note { grid-row: auto; }
+  .focus-work-dial { width: 110px; }
+  .focus-work-timer { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .focus-work-dial { transition: none; } }

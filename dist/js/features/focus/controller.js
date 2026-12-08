@@ -521,7 +521,10 @@ export function setupFocus(api) {
       stats.append(target);
     }
     if (session.cycle) stats.append(node('p', 'focus-cycle-clock'));
-    dialog.append(stats);
+    const timer = node('section', 'focus-work-timer');
+    const dial = node('div', 'focus-work-dial');
+    dial.append(node('span', 'focus-work-clock'));
+    timer.append(node('h2', '', 'Work session'), dial, stats);
     const pages = node('div', 'focus-page-nav');
     const previous = button('← Previous interval', () => {
         flushNote();
@@ -551,8 +554,11 @@ export function setupFocus(api) {
           render();
         }),
       );
-    if (session.pages.length > 1) dialog.append(pages);
-    dialog.append(noteSection());
+    const workspace = node('section', 'focus-workspace');
+    const work = node('section', 'focus-work-note');
+    work.append(node('h2', '', 'Intention'), node('p', 'focus-intention-display', session.intention?.trim() || 'Focus on the current task.'));
+    if (session.pages.length > 1) work.append(pages);
+    work.append(noteSection());
     const found = resolve(),
       current = session.pages.at(-1);
     if (
@@ -587,13 +593,12 @@ export function setupFocus(api) {
           }
         }),
       );
-      dialog.append(extend);
+      work.append(extend);
     }
-    const inspiration = node('details', 'focus-section focus-inspiration-pocket');
+    const inspiration = node('section', 'focus-section focus-inspiration-pocket focus-encouragement');
     inspiration.append(
-      node('summary', '', voice('focus.inspirationHeading')),
+      node('h2', '', voice('focus.inspirationHeading')),
       node('p', 'focus-inspiration'),
-      node('small', 'field-hint', voice('focus.inspirationHint')),
     );
     const quickActivities = node('div', 'focus-activity-shortcuts');
     quickActivities.setAttribute('aria-label', 'More activities');
@@ -605,8 +610,10 @@ export function setupFocus(api) {
       quick.dataset.moreActivity = id;
       quickActivities.append(quick);
     }
-    inspiration.append(quickActivities);
-    dialog.append(inspiration);
+    const activities = node('details', 'focus-work-activities');
+    activities.append(node('summary', '', 'More activities'), quickActivities);
+    workspace.append(work, timer, inspiration);
+    dialog.append(workspace);
     const interruptions = node('section', 'focus-section');
     interruptions.append(
       node('h2', '', 'Interruption log'),
@@ -634,7 +641,7 @@ export function setupFocus(api) {
       save();
     });
     interruptions.append(log);
-    dialog.append(interruptions, button('Finish session', finish, 'primary focus-finish'));
+    dialog.append(interruptions, activities, button('Finish session', finish, 'primary focus-finish'));
     tickLabels();
   }
   function finish(at = null, timedOut = false) {
@@ -880,6 +887,15 @@ export function setupFocus(api) {
       0,
       (session.endedAt || Date.now()) - (session.startedAt || Date.now()),
     );
+    const dial = dialog.querySelector('.focus-work-dial');
+    if (dial) {
+      const deadline = session.cycle?.deadline ?? workDeadline(session);
+      const total = (session.timing?.workMinutes || 25) * 60000;
+      const remaining = deadline === null ? elapsed : Math.max(0, deadline - Date.now());
+      const seconds = Math.ceil(remaining / 1000);
+      dial.querySelector('.focus-work-clock').textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+      dial.style.setProperty('--focus-progress', String(deadline === null ? 100 : Math.max(0, Math.min(100, remaining / total * 100))) + '%');
+    }
     const elapsedNode = dialog.querySelector('.focus-elapsed');
     if (elapsedNode) elapsedNode.hidden = !!session.flow?.hideClock;
     if (elapsedNode) elapsedNode.textContent = 'Session · ' + durationLabel(elapsed);
