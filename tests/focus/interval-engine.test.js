@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startCycle, advanceCycle, togglePause, remaining, productiveTime, startBreak, endRound } from '../../dist/js/features/focus/interval-engine.js';
+import { restoreCycle, startCycle, advanceCycle, togglePause, remaining, productiveTime, startBreak, endRound } from '../../dist/js/features/focus/interval-engine.js';
 const m = 60000;
 const timing = { prepMinutes: 2, workMinutes: 25, breakMinutes: 5, longBreakMinutes: 30, longEvery: 4, rounds: 4 };
 test('four work rounds, short breaks, check-in and long break', () => {
@@ -38,4 +38,20 @@ test('late wake caps productive time and starts a fresh break', () => {
   const next = advanceCycle(c, timing, 100*m);
   assert.equal(next.workMs, 25*m);
   assert.equal(next.deadline, 105*m);
+});
+
+test('restore older work drafts without resetting deadline', () => {
+  const prefs = { ...timing, mode: 'interval' };
+  const c = restoreCycle({ round: 2, stage: 'work', deadline: 40*m }, prefs, 'active', 2*m);
+  assert.equal(c.workStarted, 15*m);
+  assert.equal(c.deadline, 40*m);
+  assert.equal(c.workMs, 0);
+});
+test('restore paused break and reject invalid cycle state', () => {
+  const prefs = { ...timing, mode: 'interval' };
+  const c = restoreCycle({ round: 1, stage: 'break', deadline: 32*m, pausedAt: 29*m, workMs: 25*m }, prefs, 'active', 2*m);
+  assert.equal(remaining(c, 90*m), 3*m);
+  assert.equal(advanceCycle(c, prefs, 90*m), c);
+  assert.throws(() => restoreCycle({ ...c, round: 0 }, prefs, 'active', 2*m));
+  assert.throws(() => restoreCycle({ ...c, workMs: -1 }, prefs, 'active', 2*m));
 });
