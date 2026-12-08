@@ -13,9 +13,54 @@ export function dayOverview({
   move,
   setCompletion,
   reserveUntimed = false,
+  date,
+  onDrop,
 }) {
   const overview = node('div', 'day-overview');
   overview.setAttribute('aria-label', 'Whole day schedule');
+  function dropTarget(row, minute, entries) {
+    if (!onDrop || !date) return;
+    row.dataset.scheduleDate = date;
+    row.dataset.scheduleMinute = String(minute ?? -1);
+    if (entries.length !== 1) return;
+    const handle = node('span', 'overview-drag-handle', '⠿');
+    handle.title = 'Drag to reschedule';
+    handle.style.touchAction = 'none';
+    handle.style.cursor = 'grab';
+    handle.style.padding = '0 6px';
+    row.append(handle);
+    handle.addEventListener('click', (event) => event.stopPropagation());
+    handle.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.stopPropagation();
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+      const startX = event.clientX, startY = event.clientY;
+      let target = null;
+      function clear() {
+        if (target) target.style.removeProperty('outline');
+        target = null;
+        handle.removeEventListener('pointermove', inspect);
+        handle.removeEventListener('pointerup', finish);
+        handle.removeEventListener('pointercancel', clear);
+      }
+      function inspect(e) {
+        if (target) target.style.removeProperty('outline');
+        target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-schedule-date]');
+        if (target) target.style.outline = '2px solid var(--ink)';
+      }
+      function finish(e) {
+        inspect(e);
+        const destination = target;
+        clear();
+        if (destination && Math.hypot(e.clientX - startX, e.clientY - startY) > 8)
+          onDrop(entries[0], destination.dataset.scheduleDate, Number(destination.dataset.scheduleMinute));
+      }
+      handle.addEventListener('pointermove', inspect);
+      handle.addEventListener('pointerup', finish);
+      handle.addEventListener('pointercancel', clear);
+    });
+  }
   function choose(entries, minute) {
     if (entries.length === 1 && !move) return open(entries[0]);
     if (!entries.length) return add(minute);
@@ -86,6 +131,7 @@ export function dayOverview({
     button.disabled = !untimed.length && !move;
     if (!untimed.length) button.textContent = '—';
     button.onclick = () => choose(untimed, null);
+    dropTarget(button, null, untimed);
     overview.append(button);
   }
   const hours = node('div', 'day-overview-hours');
@@ -114,6 +160,7 @@ export function dayOverview({
         () => setCompletion(entries[0], false),
       );
     }
+    dropTarget(row, minute, entries);
     hours.append(row);
   }
   overview.append(hours);
