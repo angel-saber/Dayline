@@ -855,6 +855,7 @@ export function setupFocus(api) {
     render();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    tick();
     buttons();
   }
   launch.addEventListener('click', start);
@@ -890,6 +891,7 @@ export function setupFocus(api) {
   function cycleRest() {
     base(session.cycle.stage === 'checkin' ? 'Round goal reached' : 'Time to rest');
     dialog.append(node('p', 'focus-cycle-clock'));
+    if (session.cycle.stage === 'break') dialog.append(button(session.cycle.pausedAt === undefined ? 'Pause break' : 'Resume break', () => { session.cycle = togglePause(session.cycle, Date.now()); save(); render(); }));
     const next = () => {
       session.cycle = session.cycle.stage === 'checkin'
         ? startBreak(session.cycle, session.timing, Date.now())
@@ -992,7 +994,7 @@ export function setupFocus(api) {
       } else finish(workDeadline(session), true);
       if (ring) api.ringTimer?.(session.practice ? 'Practice target reached' : 'Focus time is up');
     }
-    if (!session.practice && session.owner === owner && session.phase !== 'reflect' && (!session.cycle || session.cycle.stage === 'work')) {
+    if (!session.practice && session.owner === owner && session.phase !== 'reflect' && (!session.cycle || (session.cycle.stage === 'work' && session.cycle.pausedAt === undefined))) {
       const slot = api.getState(),
         last = session.pages.at(-1).key;
       // Flush an open note before changing its interval page.
