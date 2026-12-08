@@ -5675,9 +5675,7 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
  .focus-working .focus-workspace { grid-template-columns: minmax(0, 1fr); }
  .focus-working .focus-work-note { max-height: 28dvh; }
 }
-@media (prefers-reduced-motion: no-preference) {
- .focus-prep-countdown { animation: focus-breathe 5s ease-in-out infinite; }
-}
+
 @keyframes focus-breathe { 50% { opacity: .75; transform: scale(.97); } }
 
 .focus-audio-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
@@ -5701,34 +5699,12 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 .focus-note-done .focus-note h3 { text-decoration: line-through; opacity: .65; }
 .focus-note-card.completion-swiping { transform: translateX(var(--swipe, 0px)); transition: none; }
 
-/* Personality timer skins: progress remains controlled exclusively by the clock. */
-.focus-timer-orbit { position: absolute; inset: 2px; border-radius: inherit; pointer-events: none; z-index: 1; }
-.focus-work-clock { z-index: 2; }
-:root[data-layout='zen'] .focus-timer-orbit { border: 1px solid var(--green); opacity: .35; }
-:root[data-layout='builder'] .focus-working .focus-work-dial { border-radius: 18px; }
-:root[data-layout='builder'] .focus-work-dial::before { border-radius: 13px; }
-:root[data-layout='builder'] .focus-timer-orbit { border: 1px dashed var(--green); }
-:root[data-layout='founder'] .focus-timer-orbit { inset: 8px; border: 1px solid var(--green); opacity: .45; }
-:root[data-layout='founder'] .focus-work-clock { font-family: Georgia, serif; }
-:root[data-layout='poet'] .focus-timer-orbit { border: 1px solid #ff6476; box-shadow: 0 0 10px #ff647655; }
-:root[data-layout='poet'] .focus-work-clock { font-family: Georgia, serif; }
-:root[data-layout='astronaut'] .focus-timer-orbit { border: 1px dashed var(--green); }
-:root[data-layout='astronaut'] .focus-timer-orbit::after { content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--green); top: 0; left: 50%; }
-:root[data-layout='gamer'] .focus-working .focus-work-dial { border-radius: 22%; }
-:root[data-layout='gamer'] .focus-work-dial::before { border-radius: 19%; }
-:root[data-layout='gamer'] .focus-timer-orbit { border: 2px dotted var(--green); }
-.focus-rest-clock { font-size: clamp(1.6rem, 5vw, 2.5rem); font-variant-numeric: tabular-nums; text-align: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
-@keyframes focus-orbit-turn { to { transform: rotate(360deg); } }
-@keyframes focus-orbit-glow { 50% { opacity: .45; } }
-@keyframes focus-orbit-scan { 50% { opacity: .3; } }
+
+.focus-stage-timer { display: grid; justify-items: center; gap: 8px; padding: 12px; }
+.focus-stage-timer h2 { margin: 0; font-size: 15px; }
+.focus-stage-timer .focus-work-dial { width: min(100%, 112px); background: conic-gradient(var(--green) var(--focus-progress), color-mix(in srgb, var(--green) 18%, transparent) 0); }
+.focus-stage-timer .focus-work-clock { font-size: 28px; }
+.focus-breathing-quote { text-align: center; margin: 12px auto; max-width: 48ch; line-height: 1.6; font-style: italic; }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-layout='zen'] .focus-timer-orbit { animation: focus-orbit-glow 6s ease-in-out infinite; }
-  :root[data-layout='builder'] .focus-timer-orbit { animation: focus-orbit-scan 3s steps(3) infinite; }
-  :root[data-layout='founder'] .focus-timer-orbit { animation: focus-orbit-glow 8s ease-in-out infinite; }
-  :root[data-layout='poet'] .focus-timer-orbit { animation: focus-orbit-glow 4s ease-in-out infinite; }
-  :root[data-layout='astronaut'] .focus-timer-orbit { animation: focus-orbit-turn 24s linear infinite; }
-  :root[data-layout='gamer'] .focus-timer-orbit { animation: focus-orbit-scan 2s steps(4) infinite; }
-  .focus-rest-clock[data-stage='break'] { animation: focus-breathe 6s ease-in-out infinite; }
+  .focus-breathing-quote { animation: focus-breathe 6s ease-in-out infinite; }
 }
-.focus-work-dial[data-paused='true'] .focus-timer-orbit,
-.focus-rest-clock[data-paused='true'] { animation-play-state: paused; }
