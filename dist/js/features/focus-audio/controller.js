@@ -52,8 +52,23 @@ export function setupFocusAudio({ audio = new FocusAudio(), storage = localStora
     const el = dialog.querySelector('.focus-audio-status');
     if (el) el.textContent = error;
   }
+  function miniIcon(name) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.7');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', name === 'play' ? 'M9 5l11 7-11 7z' : name === 'pause' ? 'M9 5v14M15 5v14' : 'M4 7h16M4 17h16M8 4v6M16 14v6');
+    svg.append(path);
+    return svg;
+  }
   function syncMiniPlay(play) {
-    play.textContent = audio.playing ? 'Ⅱ' : '▶';
+    play.replaceChildren(miniIcon(audio.playing ? 'pause' : 'play'));
     play.setAttribute('aria-label', audio.playing ? 'Pause audio' : 'Play audio');
     play.title = audio.playing ? 'Pause audio' : 'Play audio';
     play.disabled = playbackPending;
@@ -107,7 +122,8 @@ export function setupFocusAudio({ audio = new FocusAudio(), storage = localStora
     volume.addEventListener('input', () => { audioSettings.ambientVolume = Number(volume.value); change(); });
     play.classList.add('focus-mini-play');
     syncMiniPlay(play);
-    const mixer = button('⚙', open, 'secondary focus-mini-mixer');
+    const mixer = button('', open, 'secondary focus-mini-mixer');
+    mixer.append(miniIcon('settings'));
     mixer.setAttribute('aria-label', 'Open Focus Audio mixer');
     mixer.title = 'Audio settings';
     mini.append(node('h3', '', 'Focus Audio'), play, select, mixer, volume, node('p', 'focus-mini-audio-status'));
