@@ -1,3 +1,4 @@
+import { restoreCycle } from './interval-engine.js?v=abd8c6e611a3';
 import { plannedCommitmentNote } from '../commitments/planned-note.js?v=abd8c6e611a3';
 import { validTiming, sessionTiming, TIMING_DEFAULTS } from './timing.js?v=abd8c6e611a3';
 import { validCommitment } from '../commitments/model.js?v=abd8c6e611a3';
@@ -323,6 +324,7 @@ export function validFocusDraft(s) {
       throw new Error('Invalid focus interval page.');
   }
   if (s.timing !== undefined) s.timing = validTiming(s.timing);
+  if (s.cycle !== undefined) s.cycle = restoreCycle(s.cycle, s.timing, s.phase, s.startedAt);
   if (s.practice !== undefined) {
     s.practice = validCommitment(s.practice);
     if (
