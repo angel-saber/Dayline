@@ -413,19 +413,27 @@ function patchListNote(item, values) {
     'Note updated.',
   );
 }
-function dropScheduleNote(source, entry, target, minute) {
-  if (source === target) return moveWithinDay(source, entry.id, minute, null, null, true);
-  if (minute < 0 || entry.repeat) {
-    openMove(entry.id, null, source);
-    $('#move-date').value = target;
-    if (minute >= 0)
-      $('#move-time').value = String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
+function dropScheduleNote(source, entry, target, minute, scope = null) {
+  if (source === target) return moveWithinDay(source, entry.id, minute, null, scope, true);
+  const current = state.days[source]?.find((note) => note.id === entry.id);
+  if (!current) return;
+  if (current.repeat && !scope) {
+    chooseRepeatScope('Reschedule', (choice) => dropScheduleNote(source, entry, target, minute, choice));
     return;
   }
   try {
     const before = state.days;
-    const time = String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
-    return saveListDays(rescheduleNote(before, source, entry.id, target, time), before, 'Note rescheduled.');
+    const time = String(Math.floor(Math.max(0, minute) / 60)).padStart(2, '0') + ':' + String(Math.max(0, minute) % 60).padStart(2, '0');
+    const series = current.repeat ? rescheduleRepeatNotes(before, source, entry.id, target, time, scope) : null;
+    let next = series?.days || (minute < 0 ? moveToDay(before, source, entry.id, target) : rescheduleNote(before, source, entry.id, target, time));
+    if (minute < 0) {
+      if (current.repeat && scope === 'following') {
+        toast('Use the repeat editor to move the entire series to Anytime.');
+        return;
+      }
+      next = { ...next, [target]: next[target].map((note) => note.id === entry.id ? { ...note, allDay: true, dayPeriod: 'anytime', remind: false } : note) };
+    }
+    return saveListDays(next, before, 'Note rescheduled.');
   } catch (error) {
     toast(error.message);
   }
