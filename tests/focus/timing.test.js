@@ -42,7 +42,7 @@ test('timing validates preferences and snapshots; Flowtime bands and work deadli
     [90, 15],
   ])
     assert.equal(flowtimeBreak(minutes * 60000), want);
-  const custom = { ...TIMING_DEFAULTS, flowThresholds: [10, 20, 30], flowBreaks: [2, 4, 6, 8] };
+  const custom = { ...TIMING_DEFAULTS, mode: 'timed', flowThresholds: [10, 20, 30], flowBreaks: [2, 4, 6, 8] };
   assert.equal(flowtimeBreak(21 * 60000, custom), 6);
   const p = sessionTiming(custom, 30);
   custom.flowBreaks[0] = 99;
@@ -215,8 +215,8 @@ test('regular Focus timing choices switch; Settings validate and retain failed d
     controls.querySelector('[data-mode="timed"]').click();
     assert.equal(value.mode, 'timed');
     assert.equal(controls.querySelector('.focus-timing-fields').hidden, false);
-    assert.equal(controls.querySelectorAll('.focus-timing-header [data-mode]').length, 2);
-    assert.equal(controls.querySelectorAll('.focus-timing-duration input').length, 2);
+    assert.equal(controls.querySelectorAll('.focus-timing-header [data-mode]').length, 3);
+    assert.equal(controls.querySelectorAll('.focus-timing-duration input').length, 6);
     assert.ok(controls.querySelector('.focus-timing-hint').hidden);
     assert.match(
       controls.querySelector('.focus-timing-auto-break').textContent,
@@ -251,6 +251,7 @@ test('untimed Focus never expires and uses its customized Flowtime snapshot when
     const draft = newFocus(state, now(), 'untimed', 'original-owner');
     draft.timing = sessionTiming({
       ...TIMING_DEFAULTS,
+      mode: 'untimed',
       sound: false,
       flowThresholds: [10, 20, 40],
       flowBreaks: [2, 4, 9, 15],
