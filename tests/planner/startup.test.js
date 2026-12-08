@@ -740,38 +740,13 @@ test('the assembled planner starts, switches views/personalities, edits settings
       /Choose how you will move through this/,
     );
     assert.deepEqual(JSON.parse(local.getItem('dayline.v1')).days, fixture.days);
-    // Notes remain the planning surface; optional preparation stays lightweight.
-    assert.equal(document.querySelector('.flow-compact'), null);
-    const inlineParts = [...document.querySelectorAll('.focus-help-sections .flow-part')];
-    assert.equal(inlineParts.length, 4);
-    assert.ok(inlineParts.every((part) => !part.open && !part.hidden));
-    assert.ok(inlineParts.every((part) => part.querySelector('summary').textContent.endsWith('?')));
-    const goalHelp = document.querySelector('[data-support-area="goals"]');
-    goalHelp.open = true;
-    [...goalHelp.querySelectorAll('button')]
-      .find((b) => b.textContent === 'A rough version')
-      .click();
-    const firstAction = goalHelp.querySelector(
-      '[aria-label="What is the smallest action that would move that forward?"]',
-    );
-    firstAction.value = 'Write an opening';
-    firstAction.dispatchEvent(new window.Event('input'));
-    goalHelp.open = false;
-    assert.equal(
-      JSON.parse(local.getItem('dayline.focus.v1')).flow.steps[0].action,
-      'Write an opening',
-    );
-    [...document.querySelectorAll('.focus-help-sections button')]
-      .find((b) => b.textContent === 'Make a rough version')
-      .click();
-    [...document.querySelectorAll('.focus-help-sections button')]
-      .find((b) => b.textContent === 'Being judged')
-      .click();
-    const parked = document.querySelector('[aria-label="Park distractions before starting"]');
-    parked.value = 'Remember to reply later';
-    parked.dispatchEvent(new window.Event('input'));
-    assert.equal(document.querySelector('.flow-support-choices'), null);
-    assert.equal(document.querySelector('.flow-compact'), null);
+    const goal = document.querySelector('.focus-simple-intention textarea');
+    assert.ok(goal);
+    goal.value = 'Write an opening';
+    goal.dispatchEvent(new window.Event('input'));
+    assert.equal(JSON.parse(local.getItem('dayline.focus.v1')).intention, 'Write an opening');
+    assert.equal(document.querySelector('.focus-help-sections'), null);
+    assert.equal(document.querySelector('.focus-notes-section'), null);
     const gamer = document.querySelector('input[name="layout"][value="gamer"]');
     gamer.checked = true;
     gamer.dispatchEvent(new window.Event('change'));
@@ -786,50 +761,20 @@ test('the assembled planner starts, switches views/personalities, edits settings
       (button) => button.textContent === 'Commit',
     );
     assert.ok(commit);
-    const preparationHelp = document.querySelector('.focus-preparation-help');
-    assert.ok(preparationHelp);
-    assert.ok(!preparationHelp.open);
-    assert.equal(
-      preparationHelp.querySelector('summary').textContent,
-      'Need help getting started?',
-    );
-    assert.equal(preparationHelp.querySelectorAll('.flow-part').length, 4);
-    assert.equal(preparationHelp.contains(commit), false);
-    const commitmentSection = commit.closest('.focus-commitment');
-    const prepBody = document.querySelector('.focus-prep-scroll');
-    assert.ok(prepBody.contains(preparationHelp));
-    assert.equal(prepBody.nextElementSibling, commitmentSection);
-    assert.ok(prepBody.querySelector('.focus-notes-section'));
-    assert.equal(prepBody.querySelector('.focus-notes-section').closest('details'), null);
-    preparationHelp.open = true;
-    assert.ok(preparationHelp.querySelector('[data-support-area="balance"]'));
-    preparationHelp.open = false;
+    assert.equal(document.querySelector('.focus-preparation-help'), null);
+    assert.ok(document.querySelector('.focus-prep-countdown'));
+    assert.ok(document.querySelector('.focus-mantra-input'));
+    assert.equal(document.querySelector('.focus-prep-settings').hasAttribute('open'), false);
+    assert.equal(document.querySelector('.focus-simple-intention textarea').value, 'Write an opening');
     commit.click();
     await new Promise((resolve) => setTimeout(resolve, 1150));
     assert.equal(document.querySelector('.personality-burst')?.dataset.kind, 'focus-commit');
     assert.equal(document.querySelector('.focus-next-move'), null);
-    assert.match(
-      document.querySelector('.focus-preparation-reference').textContent,
-      /Make a rough version before refining it/,
-    );
-    assert.match(
-      document.querySelector('.focus-preparation-reference').textContent,
-      /This attempt doesn’t need an audience yet/,
-    );
-    assert.match(
-      document.querySelector('.focus-preparation-reference').textContent,
-      /Remember to reply later/,
-    );
-    const startBeforeEdit = JSON.parse(local.getItem('dayline.focus.v1')).startedAt;
-    [...document.querySelectorAll('.focus-preparation-reference button')]
-      .find((b) => b.textContent === 'Edit preparation')
-      .click();
-    const inlineEditor = document.querySelector('.focus-edit-preparation');
-    assert.equal(inlineEditor.open, true);
-    assert.equal(inlineEditor.querySelectorAll('.flow-part').length, 4);
-    inlineEditor.open = false;
-    assert.equal(JSON.parse(local.getItem('dayline.focus.v1')).startedAt, startBeforeEdit);
+    assert.equal(document.querySelector('.focus-preparation-reference'), null);
+    assert.equal(document.querySelector('.focus-edit-preparation'), null);
+    assert.equal(document.querySelector('.focus-simple-intention'), null);
     assert.equal(JSON.parse(local.getItem('dayline.focus.v1')).phase, 'active');
+    assert.equal(JSON.parse(local.getItem('dayline.focus.v1')).intention, 'Write an opening');
 
     assert.equal(document.querySelector('.personality-burst')?.parentNode, document.body);
     const focusQuick = [
@@ -942,7 +887,7 @@ test('the assembled planner starts, switches views/personalities, edits settings
       .flatMap((note) => note.focusReports || [])
       .at(-1);
     assert.equal(savedSession.flow.outcome, '');
-    assert.match(savedSession.logs[0].text, /Remember to reply later/);
+    assert.equal(completedDraft.intention, 'Write an opening');
     assert.ok(savedSession.recovery.startTimer);
     assert.equal(local.getItem('dayline.focus-audio.v1'), independentAudio);
     document.querySelector('#yearly-tab').click();

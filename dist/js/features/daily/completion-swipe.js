@@ -30,7 +30,7 @@ export function bindCompletionSwipe(element, complete, reopen) {
     if (!pointer || pointer.id !== event.pointerId) return;
     const dx = event.clientX - pointer.x;
     const dy = event.clientY - pointer.y;
-    if (!pointer.horizontal && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (!pointer.horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.25) {
       pointer.horizontal = true;
       element.setPointerCapture?.(event.pointerId);
     }
@@ -42,9 +42,9 @@ export function bindCompletionSwipe(element, complete, reopen) {
     if (!pointer || pointer.id !== event.pointerId) return;
     const dx = event.clientX - pointer.x;
     const dy = event.clientY - pointer.y;
-    suppress = pointer.horizontal || (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.5);
+    suppress = pointer.horizontal || (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25);
     clear();
-    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
       if (dx > 0) complete();
       else reopen();
     }

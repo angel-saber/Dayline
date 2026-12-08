@@ -7,9 +7,7 @@ import {
 } from './timing.js?v=abd8c6e611a3';
 import { timingControls } from './timing-view.js?v=abd8c6e611a3';
 import {
-  createFlowPreparation,
   recoverySection,
-  preparationReference,
 } from './flow-view.js?v=abd8c6e611a3';
 import { newFlow, newRecovery } from './flow-model.js?v=abd8c6e611a3';
 import { setupBreakTimer } from './break-timer.js?v=abd8c6e611a3';
@@ -409,6 +407,7 @@ export function setupFocus(api) {
     }
     if (session.timing?.sound) api.primeTimerSound?.();
     const mantra = dialog.querySelector('.focus-mantra-input');
+    if (!session.mantra.trim() && session.cycle?.stage === 'prep' && Date.now() >= session.cycle.deadline) session.mantra = focusMantras(MANTRAS)[0] || 'One thing at a time.';
     if (!session.mantra.trim()) {
       mantra?.setCustomValidity('Choose or write a mantra first.');
       mantra?.reportValidity();
@@ -436,61 +435,34 @@ export function setupFocus(api) {
         );
     }, 1100);
   }
-  function helpSections() {
-    flowView = createFlowPreparation({
-      flow: flow(),
-      onChange: save,
-      onAudio: () => api.openAudio(),
-      onSaveWarmup(text) {
-        const found = resolve(),
-          current = found?.entry;
-        const result = api.editNote(
-          found?.date || page().date,
-          current?.id || null,
-          page().minute,
-          {
-            ...(current || {
-              title: 'Focus warm-up',
-              minute: page().minute,
-              format: [],
-              tasks: [],
-              bullets: [],
-              indents: [],
-              tags: [],
-              attachments: [],
-            }),
-            tasks: noteTasks(current),
-            text: [current?.text, text].filter(Boolean).join('\n\n'),
-          },
-          'one',
-        );
-        if (!result) return false;
-        page().noteId = result.id;
-        refreshPageSnapshot();
-        return true;
-      },
-    });
-    return flowView.element;
-  }
   function prepare() {
     base(voice('focus.preparationHeading'));
     dialog.classList.add('focus-preparing');
     const fields = node('div', 'focus-prep-fields focus-prep-scroll');
-    fields.append(noteSection());
+    const intention = node('label', 'focus-simple-intention', 'Intention / goal');
+    const goal = node('textarea');
+    goal.rows = 3;
+    goal.value = session.intention || '';
+    goal.placeholder = 'What do you want to accomplish?';
+    goal.oninput = () => { session.intention = goal.value; save(); };
+    intention.append(goal);
+    fields.append(intention);
     session.timing ||= sessionTiming(readTiming());
-    fields.append(timingControls(session.timing, () => {
+    const settings = node('details', 'focus-prep-settings');
+    settings.append(node('summary', '', 'Timer settings'));
+    settings.append(timingControls(session.timing, () => {
       if (!session.practice && session.timing.mode === 'interval') {
         session.cycle = { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
       } else delete session.cycle;
       save();
+      tickLabels();
     }));
     if (!session.practice && session.timing.mode === 'interval') {
       session.cycle ||= { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
-      fields.prepend(node('p', 'focus-cycle-clock'));
+
       save();
     }
-    const support = node('details', 'focus-preparation-help focus-prep-fields');
-    support.append(node('summary', '', 'Need help getting started?'), helpSections());
+    fields.prepend(node('p', 'focus-cycle-clock focus-prep-countdown'));
     const commitment = node('section', 'focus-commitment');
     commitment.append(node('h2', '', voice('focus.commitmentHeading')));
     const mantra = node('textarea', 'focus-mantra-input');
@@ -526,19 +498,11 @@ export function setupFocus(api) {
       ),
     );
     commitment.append(mantra, controls);
-    fields.append(support);
-    dialog.append(fields, commitment);
+    dialog.append(fields, commitment, settings);
+    tickLabels();
   }
   function active() {
     base(voice('focus.activeHeading'));
-    dialog.append(node('p', 'focus-mantra', session.mantra));
-    const editHelp = node('details', 'focus-edit-preparation');
-    editHelp.append(node('summary', '', 'Edit preparation'), helpSections());
-    const reference = preparationReference(flow(), () => {
-      editHelp.open = true;
-      editHelp.scrollIntoView?.({ block: 'nearest' });
-    });
-
     const stats = node('div', 'focus-stats');
     stats.append(node('span', 'focus-elapsed'), node('span', 'focus-live-position'));
     const clockToggle = button(
@@ -588,7 +552,7 @@ export function setupFocus(api) {
         }),
       );
     if (session.pages.length > 1) dialog.append(pages);
-    dialog.append(noteSection(), reference, editHelp);
+    dialog.append(noteSection());
     const found = resolve(),
       current = session.pages.at(-1);
     if (
