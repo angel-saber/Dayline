@@ -55,3 +55,34 @@ test('restore paused break and reject invalid cycle state', () => {
   assert.throws(() => restoreCycle({ ...c, round: 0 }, prefs, 'active', 2*m));
   assert.throws(() => restoreCycle({ ...c, workMs: -1 }, prefs, 'active', 2*m));
 });
+
+test('skip paused work preserves productive duration and starts fresh break', () => {
+  let c = advanceCycle(startCycle(timing, 0), timing, 2*m);
+  c = togglePause(c, 12*m);
+  c = endRound(c, timing, 80*m);
+  assert.equal(c.workMs, 10*m);
+  assert.equal(c.stage, 'break');
+  assert.equal(c.deadline, 85*m);
+  assert.equal(c.pausedAt, undefined);
+});
+test('pause at or after deadline remains restorable', () => {
+  const prefs = { ...timing, mode: 'interval' };
+  let c = advanceCycle(startCycle(prefs, 0), prefs, 2*m);
+  c = togglePause(c, 28*m);
+  assert.equal(c.pausedAt, 27*m);
+  assert.equal(remaining(restoreCycle(c, prefs, 'active', 2*m), 90*m), 0);
+});
+test('custom round goals and long break cadence remain independent', () => {
+  const prefs = { ...timing, workMinutes: 3, breakMinutes: 1, longBreakMinutes: 7, longEvery: 2, rounds: 3 };
+  let c = advanceCycle(startCycle(prefs, 0), prefs, 2*m);
+  c = advanceCycle(c, prefs, c.deadline);
+  assert.equal(c.deadline, 6*m);
+  c = advanceCycle(c, prefs, c.deadline);
+  c = advanceCycle(c, prefs, c.deadline);
+  assert.equal(c.deadline, 16*m);
+  c = advanceCycle(c, prefs, c.deadline);
+  c = advanceCycle(c, prefs, c.deadline);
+  assert.equal(c.stage, 'checkin');
+  assert.equal(c.workMs, 9*m);
+  assert.equal(advanceCycle(c, prefs, 100*m), c);
+});
