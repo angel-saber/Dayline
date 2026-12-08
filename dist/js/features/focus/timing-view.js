@@ -13,14 +13,16 @@ export function timingControls(timing, onChange) {
   );
   const fields = node('div', 'focus-timing-fields');
   function sync() {
-    fields.hidden = timing.mode !== 'timed';
-    hint.hidden = timing.mode === 'timed';
+    fields.hidden = timing.mode === 'untimed';
+    for (const label of fields.querySelectorAll('[data-interval-only]')) label.hidden = timing.mode !== 'interval';
+    hint.hidden = timing.mode !== 'untimed';
     for (const b of choices.children)
       b.setAttribute('aria-pressed', String(b.dataset.mode === timing.mode));
   }
   for (const [mode, text] of [
     ['untimed', 'No limit'],
     ['timed', 'Timed'],
+    ['interval', 'Intervals'],
   ]) {
     const b = node('button', 'secondary', text);
     b.type = 'button';
@@ -61,6 +63,7 @@ export function timingControls(timing, onChange) {
         onChange();
       } else input.setCustomValidity(`Choose 1–${max} whole minutes.`);
     };
+    if (!['workMinutes', 'breakMinutes'].includes(key)) label.dataset.intervalOnly = 'true';
     label.append(input);
     fields.append(label);
   }
@@ -103,6 +106,7 @@ export function setupTimingSettings({
   for (const [value, text] of [
     ['untimed', 'No time limit · Flowtime'],
     ['timed', 'Timed session'],
+    ['interval', 'Repeating intervals'],
   ]) {
     const option = node('option', '', text);
     option.value = value;
