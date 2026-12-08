@@ -5695,3 +5695,8 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 .focus-audio-mini button svg { width: 19px; height: 19px; pointer-events: none; }
 .focus-audio-mini input[type='range'] { accent-color: var(--green); }
 .focus-audio-mini .focus-mini-play:hover, .focus-audio-mini .focus-mini-mixer:hover { background: color-mix(in srgb, var(--green) 10%, transparent); }
+
+.focus-note-card { position: relative; touch-action: pan-y; padding-inline-start: 40px; }
+.focus-note-check { position: absolute; inset-inline-start: 12px; top: 14px; width: 18px; height: 18px; accent-color: var(--green); }
+.focus-note-done .focus-note h3 { text-decoration: line-through; opacity: .65; }
+.focus-note-card.completion-swiping { transform: translateX(var(--swipe, 0px)); transition: none; }
