@@ -813,7 +813,9 @@ test('the assembled planner starts, switches views/personalities, edits settings
       .find((button) => button.textContent === 'Close')
       .click();
     assert.equal(document.querySelector('.focus-window').open, true);
-    document.querySelector('.focus-open-audio').click();
+    assert.equal(document.querySelector('.focus-open-audio'), null);
+    assert.equal(document.querySelector('.focus-mini-play').getAttribute('aria-label'), 'Play audio');
+    document.querySelector('.focus-mini-mixer').click();
     assert.equal(document.querySelector('.focus-audio-window').open, true);
     assert.equal(document.querySelector('.focus-window .focus-soundtrack-select'), null);
     for (const [mode, label] of [
@@ -843,6 +845,7 @@ test('the assembled planner starts, switches views/personalities, edits settings
       document.querySelector('#launch-focus-audio').textContent,
       'Focus Audio · Playing',
     );
+    assert.equal(document.querySelector('.focus-mini-play').getAttribute('aria-label'), 'Pause audio');
     const independentAudio = local.getItem('dayline.focus-audio.v1');
     [...document.querySelectorAll('.focus-audio-window button')]
       .find((button) => button.textContent === 'Minimize audio')
