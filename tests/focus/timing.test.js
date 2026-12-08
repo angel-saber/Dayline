@@ -53,7 +53,7 @@ test('timing validates preferences and snapshots; Flowtime bands and work deadli
   assert.equal(timerDue(s, 1801000), true);
   p.alerted = true;
   assert.equal(timerDue(s, 2000000), false);
-  s.timing = sessionTiming();
+  s.timing = sessionTiming({ ...TIMING_DEFAULTS, mode: 'untimed' });
   assert.equal(workDeadline(s), null);
   assert.equal(timerDue(s, 1e12), false);
 });
@@ -393,3 +393,13 @@ test('regular timed work waits through reflection and failed report saves; skipp
     assert.equal(JSON.parse(storage.getItem(BREAK_KEY)).until, closedAt + 5 * 60000);
     assert.equal(document.querySelector('.focus-window').open, false);
   }));
+
+test('interval defaults and custom round settings survive validation', () => {
+  assert.equal(TIMING_DEFAULTS.prepMinutes, 2);
+  assert.equal(TIMING_DEFAULTS.workMinutes, 25);
+  assert.equal(TIMING_DEFAULTS.breakMinutes, 5);
+  assert.equal(TIMING_DEFAULTS.longBreakMinutes, 30);
+  assert.equal(TIMING_DEFAULTS.longEvery, 4);
+  assert.equal(validTiming({ ...TIMING_DEFAULTS, rounds: 8 }).rounds, 8);
+  assert.throws(() => validTiming({ ...TIMING_DEFAULTS, longEvery: 0 }));
+});
