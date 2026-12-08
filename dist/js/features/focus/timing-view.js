@@ -34,13 +34,17 @@ export function timingControls(timing, onChange) {
     choices.append(b);
   }
   for (const [key, text, max] of [
+    ['prepMinutes', 'Preparation minutes', 120],
     ['workMinutes', 'Work minutes', 1440],
-    ['breakMinutes', 'Break minutes', 120],
+    ['breakMinutes', 'Short break minutes', 120],
+    ['longBreakMinutes', 'Long break minutes', 120],
+    ['longEvery', 'Long break every N rounds', 100],
+    ['rounds', 'Work rounds before check-in', 100],
   ]) {
     const label = node(
         'label',
         'focus-timing-duration',
-        key === 'workMinutes' ? 'Work (min)' : 'Break (min)',
+        text,
       ),
       input = node('input');
     input.type = 'number';
@@ -121,6 +125,10 @@ export function setupTimingSettings({
     form.append(label);
     inputs[key] = input;
   }
+  number('prepMinutes', 'Preparation minutes', current.prepMinutes, 120);
+  number('longBreakMinutes', 'Long break minutes', current.longBreakMinutes, 120);
+  number('longEvery', 'Long break every N rounds', current.longEvery, 100);
+  number('rounds', 'Rounds before check-in', current.rounds, 100);
   number('workMinutes', 'Default timed work minutes', current.workMinutes, 1440);
   number('breakMinutes', 'Timed-session break minutes', current.breakMinutes, 120);
   for (const [key, text] of [
@@ -189,6 +197,7 @@ export function setupTimingSettings({
     try {
       const next = validTiming({
         mode: mode.value,
+        ...Object.fromEntries(['prepMinutes', 'longBreakMinutes', 'longEvery', 'rounds'].map(key => [key, Number(inputs[key].value)])),
         workMinutes: Number(inputs.workMinutes.value),
         breakMinutes: Number(inputs.breakMinutes.value),
         autoBreak: inputs.autoBreak.checked,
