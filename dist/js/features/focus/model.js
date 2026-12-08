@@ -1,4 +1,4 @@
-import { restoreCycle } from './interval-engine.js?v=abd8c6e611a3';
+import { restoreCycle, productiveTime } from './interval-engine.js?v=abd8c6e611a3';
 import { plannedCommitmentNote } from '../commitments/planned-note.js?v=abd8c6e611a3';
 import { validTiming, sessionTiming, TIMING_DEFAULTS } from './timing.js?v=abd8c6e611a3';
 import { validCommitment } from '../commitments/model.js?v=abd8c6e611a3';
@@ -173,6 +173,13 @@ export function extendFocusNote(days, id, sourceDate, targetDate, targetMinute, 
   for (const date of touched) next[date].sort((a, b) => a.minute - b.minute);
   return next;
 }
+export function focusTimeSummary(session, now = Date.now()) {
+  const elapsedMs = Math.max(0, (session.endedAt ?? now) - (session.startedAt ?? now));
+  const workMs = session.cycle
+    ? Math.min(elapsedMs, Math.max(0, session.phase === 'reflect' ? session.cycle.workMs || 0 : productiveTime(session.cycle, now)))
+    : elapsedMs;
+  return { elapsedMs, workMs, nonWorkMs: elapsedMs - workMs };
+}
 export function focusReport(session) {
   const endedAt = session.endedAt ?? Date.now();
   return {
@@ -180,7 +187,7 @@ export function focusReport(session) {
     startedAt: session.startedAt,
     endedAt,
     durationMs: Math.max(0, endedAt - session.startedAt),
-    ...(session.cycle ? { workMs: session.cycle.workMs || 0 } : {}),
+    ...(session.cycle ? { workMs: focusTimeSummary(session, endedAt).workMs } : {}),
     mantra: session.mantra,
     logs: [
       ...(session.flow?.parked.trim()
