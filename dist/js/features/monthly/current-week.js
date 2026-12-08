@@ -145,6 +145,8 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
       content.append(
         dayOverview({
           notes,
+          date,
+          onDrop: (entry, target, minute) => actions.dropSchedule?.(date, entry, target, minute),
           clock: state.settings.clock,
           isToday: date === dayKey(),
           minuteNow: now.getHours() * 60 + now.getMinutes(),
