@@ -739,6 +739,8 @@ function renderDailyList() {
       status.textContent = 'Could not save. Your writing is still here.';
       return;
     }
+    journalWriter.destroy();
+    journalWriter = null;
     journalDrafts.delete(key);
     journalKey = null;
     undo = { days: { [date]: structuredClone(before[date] || []) } };
