@@ -5690,3 +5690,8 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 .focus-audio-mini { grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; }
 .focus-audio-mini select { grid-column: auto; width: 100%; }
 .focus-audio-mini .focus-mini-play, .focus-audio-mini .focus-mini-mixer { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+
+.focus-audio-mini .focus-mini-play, .focus-audio-mini .focus-mini-mixer { color: var(--green); background: transparent; border: 1px solid color-mix(in srgb, var(--green) 25%, transparent); box-shadow: none; }
+.focus-audio-mini button svg { width: 19px; height: 19px; pointer-events: none; }
+.focus-audio-mini input[type='range'] { accent-color: var(--green); }
+.focus-audio-mini .focus-mini-play:hover, .focus-audio-mini .focus-mini-mixer:hover { background: color-mix(in srgb, var(--green) 10%, transparent); }
