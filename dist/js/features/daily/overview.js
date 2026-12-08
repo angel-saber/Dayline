@@ -128,7 +128,7 @@ export function dayOverview({
       `Untimed · ${untimed.length} ${untimed.length === 1 ? 'plan' : 'plans'}`,
     );
     button.type = 'button';
-    button.disabled = !untimed.length && !move;
+    button.disabled = !untimed.length && !move && !onDrop;
     if (!untimed.length) button.textContent = '—';
     button.onclick = () => choose(untimed, null);
     dropTarget(button, null, untimed);
