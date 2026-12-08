@@ -1,6 +1,6 @@
 export const TIMING_KEY = 'dayline.focus-timing.v1';
 export const TIMING_DEFAULTS = Object.freeze({
-  mode: 'timed',
+  mode: 'interval',
   workMinutes: 25,
   prepMinutes: 2,
   longBreakMinutes: 30,
@@ -15,7 +15,7 @@ export const TIMING_DEFAULTS = Object.freeze({
 export function validTiming(value) {
   if (
     !value ||
-    !['timed', 'untimed'].includes(value.mode) ||
+    !['timed', 'untimed', 'interval'].includes(value.mode) ||
     !Number.isInteger(value.workMinutes) ||
     value.workMinutes < 1 ||
     value.workMinutes > 1440 ||
