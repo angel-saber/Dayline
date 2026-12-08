@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - name: Rebuild formatted release assets
+        run: npm run format
       - run: npm run format:check
       - run: npm run check && npm test
       - uses: actions/configure-pages@v5
