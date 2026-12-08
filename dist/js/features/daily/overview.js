@@ -22,12 +22,14 @@ export function dayOverview({
     if (!onDrop || !date) return;
     row.dataset.scheduleDate = date;
     row.dataset.scheduleMinute = String(minute ?? -1);
-    if (entries.length !== 1) return;
+    for (const entry of entries) {
     const handle = node('span', 'overview-drag-handle', '⠿');
-    handle.title = 'Drag to reschedule';
+    handle.title = 'Drag ' + (entry.title || entry.text?.split('\n')[0] || 'note') + ' to reschedule';
+    handle.setAttribute('aria-label', handle.title);
     handle.style.touchAction = 'none';
     handle.style.cursor = 'grab';
     handle.style.padding = '0 6px';
+    if (entries.length > 1) handle.textContent = '⠿ ' + (entry.title || entry.text?.split('\n')[0] || 'Note');
     row.append(handle);
     handle.addEventListener('click', (event) => event.stopPropagation());
     handle.addEventListener('pointerdown', (event) => {
@@ -37,7 +39,27 @@ export function dayOverview({
       handle.setPointerCapture(event.pointerId);
       const startX = event.clientX, startY = event.clientY;
       let target = null;
+      let frame;
+      let x = startX, y = startY;
+      function scroll() {
+        const hit = document.elementFromPoint(x, y);
+        let parent = hit;
+        while (parent && parent !== document.body) {
+          if (parent.scrollHeight > parent.clientHeight && /auto|scroll/.test(getComputedStyle(parent).overflowY)) {
+            const rect = parent.getBoundingClientRect();
+            if (y < rect.top + 30) parent.scrollTop -= 8;
+            else if (y > rect.bottom - 30) parent.scrollTop += 8;
+            break;
+          }
+          parent = parent.parentElement;
+        }
+        if (y < 45) window.scrollBy(0, -8);
+        else if (y > innerHeight - 45) window.scrollBy(0, 8);
+        frame = requestAnimationFrame(scroll);
+      }
+      frame = requestAnimationFrame(scroll);
       function clear() {
+        cancelAnimationFrame(frame);
         if (target) target.style.removeProperty('outline');
         target = null;
         handle.removeEventListener('pointermove', inspect);
@@ -45,6 +67,8 @@ export function dayOverview({
         handle.removeEventListener('pointercancel', clear);
       }
       function inspect(e) {
+        x = e.clientX;
+        y = e.clientY;
         if (target) target.style.removeProperty('outline');
         target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-schedule-date]');
         if (target) target.style.outline = '2px solid var(--ink)';
@@ -54,12 +78,13 @@ export function dayOverview({
         const destination = target;
         clear();
         if (destination && Math.hypot(e.clientX - startX, e.clientY - startY) > 8)
-          onDrop(entries[0], destination.dataset.scheduleDate, Number(destination.dataset.scheduleMinute));
+          onDrop(entry, destination.dataset.scheduleDate, Number(destination.dataset.scheduleMinute));
       }
       handle.addEventListener('pointermove', inspect);
       handle.addEventListener('pointerup', finish);
       handle.addEventListener('pointercancel', clear);
     });
+    }
   }
   function choose(entries, minute) {
     if (entries.length === 1 && !move) return open(entries[0]);
