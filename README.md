@@ -1,22 +1,34 @@
-# Dayline
+# Daydreamer
 
-Dayline is a browser-based daily planner and focus workspace. Plan in time intervals, write and format notes, rearrange your schedule, and turn a plan into a focused work session.
+**A little room for your day.**
 
-## Website features
+Daydreamer is a browser-based personal planning, focus and reflection workspace. Bring your daily schedule, longer-term intentions, creative ideas and mindful routines together in one adaptable space.
 
-- Daily timeline with 15-minute, 30-minute, 1-hour, 2-hour, 4-hour, or custom intervals.
-- Note titles, bold, italic, underline, colored highlights, and individual checkbox tasks.
-- Swipe to complete or delete, drag to reschedule, and accessible move controls.
-- Monthly overview with quick note creation, date navigation, and cross-day moves.
-- Flexible Yearly planning with an elapsed-time bar, optional annual direction, collapsible quarters, intentions, reflections, linked next steps, and reviewed carry-forward. Reshape, move or set aside intentions without overdue scores.
-- Inspiration Library with 100 source-linked stories, filters, role-model favorites and an option to save a story to Daily.
-- A Shortcuts side panel with Google Meet, Google Drive and editable custom web links saved on this device; accessible during Focus. No API setup required.
-- Standalone Focus Audio with its own launcher, soundtrack/layer controls, tempo presets and background playback independent of Focus sessions.
-- Zen, Builder, Founder, Poet, Astronaut, and Gamer layouts with matching personality copy and daily quotes.
-- Focus Mode with a commitment, editable interval notes, generated music, separate ambient/binaural/metronome layers, audio presets, inspiration, interruption logs, optional reflection, and saved session reports.
-- Minimize Focus Mode using its button or by clicking outside the window; audio continues while the page remains open.
-- Automatic device-local saving, JSON backup export/restore, and optional browser reminders with sound.
-- Private tester account sign-in and a guest path. First-time users start at the sign-in page. After sign-in or choosing to continue without an account, the introduction appears over Daily with interval setup and live personality previews.
+## Explore Daydreamer
+
+### Plan your time
+- **Daily:** custom time intervals, available hours, exact-time appointments, untimed plans, To Do, Daily Commitments and Journal. Add, duplicate, complete, reschedule and drag notes; create finite recurring schedules and edit individual occurrences or future repeats.
+- **Meet Your Day:** review and organize your day through a guided planning experience.
+- **Your Space:** choose a rest-of-week preview, last-week summary, activity shortcuts, Focus Audio or motivational quotes.
+- **Monthly:** calendar, current-week Schedule, To Do and Journal views, undated Weekly Notes, date navigation and period summaries.
+- **Yearly:** annual direction, quarterly intentions, reflections, linked next steps, selective carry-forward and life-support planning.
+
+### Capture and organize
+- Rich-text notes with titles, highlights, bold, italic, underline, bullets, indentation, links and individual checkbox tasks.
+- Tags, search, attachments, bulk selection, moving, tagging, deletion and sharing.
+- Share individual notes, collections or available time; preview before sharing.
+
+### Focus and recharge
+- Focus Mode: commitment, mantra, interval notes, interruption log, optional reflection, breaks and saved session reports. Minimize the session while continuing to work.
+- Focus Audio: independent music, ambience, binaural tones and metronome controls, tempo presets and playback while the page remains open.
+- Guided visualization, breathing, planning, Untangle My Thoughts, The Two-Minute Start and Monthly Compass. Save supported activity reports to notes and favorite activities for quick access.
+- Inspiration Library: source-linked stories, role models, search, filters and favorites.
+
+### Make it yours
+- Six personalities: Zen, Builder, Founder, Poet, Astronaut and Gamer, with distinct themes, language, quotes and original soundtracks.
+- Shortcuts to Google Meet, Google Drive and custom websites.
+- Browser reminders, sound, configurable planning preferences and JSON backup/restore.
+- Guest planning without an account; invited testers can sync notes and selected preferences. Attachment binaries remain device-local.
 
 ## Run locally
 
