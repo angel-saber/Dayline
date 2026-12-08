@@ -1,7 +1,11 @@
 export const TIMING_KEY = 'dayline.focus-timing.v1';
 export const TIMING_DEFAULTS = Object.freeze({
-  mode: 'untimed',
-  workMinutes: 30,
+  mode: 'interval',
+  workMinutes: 25,
+  prepMinutes: 2,
+  longBreakMinutes: 30,
+  longEvery: 4,
+  rounds: 4,
   breakMinutes: 5,
   autoBreak: true,
   sound: true,
@@ -11,7 +15,7 @@ export const TIMING_DEFAULTS = Object.freeze({
 export function validTiming(value) {
   if (
     !value ||
-    !['timed', 'untimed'].includes(value.mode) ||
+    !['timed', 'untimed', 'interval'].includes(value.mode) ||
     !Number.isInteger(value.workMinutes) ||
     value.workMinutes < 1 ||
     value.workMinutes > 1440 ||
@@ -39,6 +43,11 @@ export function validTiming(value) {
     flowThresholds: [...value.flowThresholds],
     flowBreaks: [...value.flowBreaks],
   };
+  for (const [key, max] of [['prepMinutes', 120], ['longBreakMinutes', 120], ['longEvery', 100], ['rounds', 100]]) {
+    const n = value[key] ?? TIMING_DEFAULTS[key];
+    if (!Number.isInteger(n) || n < 1 || n > max) throw Error('Invalid interval setting.');
+    result[key] = n;
+  }
   for (const key of ['alerted', 'breakStarted'])
     if (value[key] !== undefined) {
       if (typeof value[key] !== 'boolean') throw Error('Invalid timer status.');

@@ -12,6 +12,7 @@ export function dayOverview({
   add,
   move,
   setCompletion,
+  remove,
   reserveUntimed = false,
   date,
   onDrop,
@@ -111,7 +112,8 @@ export function dayOverview({
           },
           () => {
             dialog.close();
-            setCompletion(entry, false);
+            if (entry.done || !remove) setCompletion(entry, false);
+            else remove(entry);
           },
         );
       button.onclick = () => {
@@ -182,7 +184,7 @@ export function dayOverview({
       bindCompletionSwipe(
         row,
         () => setCompletion(entries[0], true),
-        () => setCompletion(entries[0], false),
+        () => entries[0].done || !remove ? setCompletion(entries[0], false) : remove(entries[0]),
       );
     }
     dropTarget(row, minute, entries);

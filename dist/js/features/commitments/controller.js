@@ -559,7 +559,7 @@ export function setupCommitments({
       bindCompletionSwipe(
         row,
         () => mark(true),
-        () => mark(false),
+        () => done ? mark(false) : menuActions.querySelector('button:last-child')?.click(),
       );
       const start = button(
         item.title,

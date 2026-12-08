@@ -42,7 +42,7 @@ test('timing validates preferences and snapshots; Flowtime bands and work deadli
     [90, 15],
   ])
     assert.equal(flowtimeBreak(minutes * 60000), want);
-  const custom = { ...TIMING_DEFAULTS, flowThresholds: [10, 20, 30], flowBreaks: [2, 4, 6, 8] };
+  const custom = { ...TIMING_DEFAULTS, mode: 'timed', flowThresholds: [10, 20, 30], flowBreaks: [2, 4, 6, 8] };
   assert.equal(flowtimeBreak(21 * 60000, custom), 6);
   const p = sessionTiming(custom, 30);
   custom.flowBreaks[0] = 99;
@@ -53,7 +53,7 @@ test('timing validates preferences and snapshots; Flowtime bands and work deadli
   assert.equal(timerDue(s, 1801000), true);
   p.alerted = true;
   assert.equal(timerDue(s, 2000000), false);
-  s.timing = sessionTiming();
+  s.timing = sessionTiming({ ...TIMING_DEFAULTS, mode: 'untimed' });
   assert.equal(workDeadline(s), null);
   assert.equal(timerDue(s, 1e12), false);
 });
@@ -215,8 +215,8 @@ test('regular Focus timing choices switch; Settings validate and retain failed d
     controls.querySelector('[data-mode="timed"]').click();
     assert.equal(value.mode, 'timed');
     assert.equal(controls.querySelector('.focus-timing-fields').hidden, false);
-    assert.equal(controls.querySelectorAll('.focus-timing-header [data-mode]').length, 2);
-    assert.equal(controls.querySelectorAll('.focus-timing-duration input').length, 2);
+    assert.equal(controls.querySelectorAll('.focus-timing-header [data-mode]').length, 3);
+    assert.equal(controls.querySelectorAll('.focus-timing-duration input').length, 6);
     assert.ok(controls.querySelector('.focus-timing-hint').hidden);
     assert.match(
       controls.querySelector('.focus-timing-auto-break').textContent,
@@ -251,6 +251,7 @@ test('untimed Focus never expires and uses its customized Flowtime snapshot when
     const draft = newFocus(state, now(), 'untimed', 'original-owner');
     draft.timing = sessionTiming({
       ...TIMING_DEFAULTS,
+      mode: 'untimed',
       sound: false,
       flowThresholds: [10, 20, 40],
       flowBreaks: [2, 4, 9, 15],
@@ -393,3 +394,13 @@ test('regular timed work waits through reflection and failed report saves; skipp
     assert.equal(JSON.parse(storage.getItem(BREAK_KEY)).until, closedAt + 5 * 60000);
     assert.equal(document.querySelector('.focus-window').open, false);
   }));
+
+test('interval defaults and custom round settings survive validation', () => {
+  assert.equal(TIMING_DEFAULTS.prepMinutes, 2);
+  assert.equal(TIMING_DEFAULTS.workMinutes, 25);
+  assert.equal(TIMING_DEFAULTS.breakMinutes, 5);
+  assert.equal(TIMING_DEFAULTS.longBreakMinutes, 30);
+  assert.equal(TIMING_DEFAULTS.longEvery, 4);
+  assert.equal(validTiming({ ...TIMING_DEFAULTS, rounds: 8 }).rounds, 8);
+  assert.throws(() => validTiming({ ...TIMING_DEFAULTS, longEvery: 0 }));
+});

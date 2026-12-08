@@ -12,7 +12,7 @@ export function renderFocusReports(container, reports = []) {
         minute: '2-digit',
       });
     details.append(
-      node('summary', '', `Focus session · ${when} · ${durationLabel(report.durationMs)}`),
+      node('summary', '', `Focus session · ${when} · ${durationLabel(report.workMs ?? report.durationMs)}`),
     );
     if (report.timing)
       details.append(

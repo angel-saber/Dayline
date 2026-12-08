@@ -401,6 +401,7 @@ export function setupFocus(api) {
     }
   }
   function beginFocus() {
+    if (!session.practice && session.timing?.mode === 'interval') session.cycle ||= { round: 1, stage: 'work', deadline: Date.now() + session.timing.workMinutes * 60000 };
     for (const input of session.timing?.mode === 'timed'
       ? dialog.querySelectorAll('.focus-timing-controls input')
       : []) {
@@ -419,6 +420,7 @@ export function setupFocus(api) {
     flowView = null;
     flushNote();
     commitFocus(session, api.getState(), Date.now());
+    if (session.cycle) { session.cycle.stage = 'work'; session.cycle.workStarted = Date.now(); session.cycle.deadline = session.cycle.workStarted + session.timing.workMinutes * 60000; }
     breakTimer.stop();
     const committed = save();
     transition = true;
@@ -476,7 +478,17 @@ export function setupFocus(api) {
     const fields = node('div', 'focus-prep-fields focus-prep-scroll');
     fields.append(noteSection());
     session.timing ||= sessionTiming(readTiming());
-    fields.append(timingControls(session.timing, save));
+    fields.append(timingControls(session.timing, () => {
+      if (!session.practice && session.timing.mode === 'interval') {
+        session.cycle = { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
+      } else delete session.cycle;
+      save();
+    }));
+    if (!session.practice && session.timing.mode === 'interval') {
+      session.cycle ||= { round: 1, stage: 'prep', deadline: Date.now() + session.timing.prepMinutes * 60000 };
+      fields.prepend(node('p', 'focus-cycle-clock'));
+      save();
+    }
     const support = node('details', 'focus-preparation-help focus-prep-fields');
     support.append(node('summary', '', 'Need help getting started?'), helpSections());
     const commitment = node('section', 'focus-commitment');
@@ -544,6 +556,7 @@ export function setupFocus(api) {
       target.setAttribute('role', 'status');
       stats.append(target);
     }
+    if (session.cycle) stats.append(node('p', 'focus-cycle-clock'));
     dialog.append(stats);
     const pages = node('div', 'focus-page-nav');
     const previous = button('← Previous interval', () => {
@@ -663,18 +676,19 @@ export function setupFocus(api) {
   function finish(at = null, timedOut = false) {
     const endAt = Math.min(
       Number.isFinite(at) ? at : Date.now(),
-      session.practice ? Infinity : (workDeadline(session) ?? Infinity),
+      session.practice || session.cycle ? Infinity : (workDeadline(session) ?? Infinity),
     );
     syncOutcomeTags();
     flushNote();
     advanceFocus(session, api.getState(), Math.max(session.startedAt, endAt - 1));
     session.endedAt = Math.max(session.startedAt, endAt);
+    if (session.cycle?.stage === 'work') session.cycle.workMs = (session.cycle.workMs || 0) + Math.max(0, Math.min(endAt, session.cycle.deadline) - (session.cycle.workStarted || session.startedAt));
     session.phase = 'reflect';
     const timing = session.timing || sessionTiming(readTiming());
     session.recovery ||= newRecovery(session.endedAt - session.startedAt);
     session.recovery.minutes = sessionBreakSuggestion({ ...session, timing });
     if (timedOut) timing.alerted = true;
-    if (timing.mode === 'timed' && timing.autoBreak && !timing.breakStarted) {
+    if (!session.cycle && timing.mode === 'timed' && timing.autoBreak && !timing.breakStarted) {
       session.recovery.startTimer = true;
     }
     api.fadeAudio?.()?.catch?.((e) => api.toast(e.message));
@@ -693,7 +707,7 @@ export function setupFocus(api) {
       node(
         'p',
         'focus-lead',
-        `${durationLabel(session.endedAt - session.startedAt)} ${voice('focus.reflectionDurationSuffix')}`,
+        `${durationLabel(session.cycle?.workMs ?? (session.endedAt - session.startedAt))} ${voice('focus.reflectionDurationSuffix')}`,
       ),
     );
     for (const [key, label] of [
@@ -767,7 +781,8 @@ export function setupFocus(api) {
     if (!session) return;
     refreshPageSnapshot();
     syncOutcomeTags();
-    if (session.phase === 'prepare') prepare();
+    if (session.cycle && ['break', 'checkin'].includes(session.cycle.stage) && session.phase === 'active') cycleRest();
+    else if (session.phase === 'prepare') prepare();
     else if (session.phase === 'reflect') reflect();
     else active();
     buttons();
@@ -874,8 +889,29 @@ export function setupFocus(api) {
     backdropPress = false;
     if (dismiss) minimize();
   });
+  function cycleRest() {
+    base(session.cycle.stage === 'checkin' ? 'Round goal reached' : 'Time to rest');
+    dialog.append(node('p', 'focus-cycle-clock'));
+    const next = () => {
+      if (session.cycle.stage === 'checkin') {
+        session.cycle.stage = 'break';
+        session.cycle.deadline = Date.now() + (session.cycle.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) * 60000;
+      } else {
+        session.cycle.round++;
+        session.cycle.stage = 'work';
+        session.cycle.workStarted = Date.now();
+      session.cycle.deadline = session.cycle.workStarted + session.timing.workMinutes * 60000;
+      }
+      save();
+      render();
+    };
+    dialog.append(button(session.cycle.stage === 'checkin' ? 'Keep going' : 'Skip break', next), button('Finish session', () => finish(), 'primary'));
+    tickLabels();
+  }
   function tickLabels() {
     if (!session) return;
+    const cycleClock = dialog.querySelector('.focus-cycle-clock');
+    if (cycleClock && session.cycle) cycleClock.textContent = 'Round ' + session.cycle.round + ' · ' + (session.cycle.stage === 'checkin' ? 'Choose whether to continue' : durationLabel(Math.max(0, session.cycle.deadline - Date.now())));
     const elapsed = Math.max(
       0,
       (session.endedAt || Date.now()) - (session.startedAt || Date.now()),
@@ -892,7 +928,7 @@ export function setupFocus(api) {
           : 'Reviewing an earlier interval';
     const target = dialog.querySelector('.practice-time-target');
     const deadline = workDeadline(session);
-    if (target && deadline !== null) {
+    if (target && deadline !== null && !session.cycle) {
       const remaining = Math.max(0, deadline - Date.now());
       target.textContent =
         session.practice && remaining === 0
@@ -920,8 +956,24 @@ export function setupFocus(api) {
   }
   function tick() {
     if (!session) return;
+    if (session.cycle && session.owner === owner && session.phase !== 'reflect' && Date.now() >= session.cycle.deadline && !transition) {
+      const c = session.cycle;
+      if (c.stage === 'prep') beginFocus();
+      else if (c.stage === 'work') {
+        flushNote();
+        c.workMs = (c.workMs || 0) + Math.max(0, c.deadline - (c.workStarted || session.startedAt));
+        c.stage = c.round % session.timing.rounds === 0 ? 'checkin' : 'break';
+        c.deadline = Date.now() + (c.round % session.timing.longEvery === 0 ? session.timing.longBreakMinutes : session.timing.breakMinutes) * 60000;
+        save();
+        if (dialog.open) render();
+        if (session.timing.sound) api.ringTimer?.('Work round complete');
+      } else if (c.stage === 'break') {
+        c.round++; c.stage = 'work'; c.workStarted = Date.now(); c.deadline = c.workStarted + session.timing.workMinutes * 60000;
+        save(); if (dialog.open) render();
+      }
+    }
     if (
-      session.owner === owner &&
+      !session.cycle && session.owner === owner &&
       !document.querySelector('#planner')?.hidden &&
       timerDue(session, Date.now())
     ) {
@@ -938,7 +990,7 @@ export function setupFocus(api) {
       } else finish(workDeadline(session), true);
       if (ring) api.ringTimer?.(session.practice ? 'Practice target reached' : 'Focus time is up');
     }
-    if (!session.practice && session.owner === owner && session.phase !== 'reflect') {
+    if (!session.practice && session.owner === owner && session.phase !== 'reflect' && (!session.cycle || session.cycle.stage === 'work')) {
       const slot = api.getState(),
         last = session.pages.at(-1).key;
       // Flush an open note before changing its interval page.

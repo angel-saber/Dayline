@@ -172,7 +172,9 @@ export function cardList({
     complete: (key) =>
       actions.setDone ? actions.setDone(byKey.get(key), true) : actions.complete(byKey.get(key)),
     remove: (key) =>
-      actions.setDone ? actions.setDone(byKey.get(key), false) : actions.remove(byKey.get(key)),
+      byKey.get(key)?.entry.done && actions.setDone
+        ? actions.setDone(byKey.get(key), false)
+        : actions.remove(byKey.get(key)),
     reorder: (source, target, after) => actions.reorder(view, all, source, target, after),
   });
   renderRows();

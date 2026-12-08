@@ -13,14 +13,16 @@ export function timingControls(timing, onChange) {
   );
   const fields = node('div', 'focus-timing-fields');
   function sync() {
-    fields.hidden = timing.mode !== 'timed';
-    hint.hidden = timing.mode === 'timed';
+    fields.hidden = timing.mode === 'untimed';
+    for (const label of fields.querySelectorAll('[data-interval-only]')) label.hidden = timing.mode !== 'interval';
+    hint.hidden = timing.mode !== 'untimed';
     for (const b of choices.children)
       b.setAttribute('aria-pressed', String(b.dataset.mode === timing.mode));
   }
   for (const [mode, text] of [
     ['untimed', 'No limit'],
     ['timed', 'Timed'],
+    ['interval', 'Intervals'],
   ]) {
     const b = node('button', 'secondary', text);
     b.type = 'button';
@@ -34,13 +36,17 @@ export function timingControls(timing, onChange) {
     choices.append(b);
   }
   for (const [key, text, max] of [
+    ['prepMinutes', 'Preparation minutes', 120],
     ['workMinutes', 'Work minutes', 1440],
-    ['breakMinutes', 'Break minutes', 120],
+    ['breakMinutes', 'Short break minutes', 120],
+    ['longBreakMinutes', 'Long break minutes', 120],
+    ['longEvery', 'Long break every N rounds', 100],
+    ['rounds', 'Work rounds before check-in', 100],
   ]) {
     const label = node(
         'label',
         'focus-timing-duration',
-        key === 'workMinutes' ? 'Work (min)' : 'Break (min)',
+        text,
       ),
       input = node('input');
     input.type = 'number';
@@ -57,6 +63,7 @@ export function timingControls(timing, onChange) {
         onChange();
       } else input.setCustomValidity(`Choose 1–${max} whole minutes.`);
     };
+    if (!['workMinutes', 'breakMinutes'].includes(key)) label.dataset.intervalOnly = 'true';
     label.append(input);
     fields.append(label);
   }
@@ -99,6 +106,7 @@ export function setupTimingSettings({
   for (const [value, text] of [
     ['untimed', 'No time limit · Flowtime'],
     ['timed', 'Timed session'],
+    ['interval', 'Repeating intervals'],
   ]) {
     const option = node('option', '', text);
     option.value = value;
@@ -121,6 +129,10 @@ export function setupTimingSettings({
     form.append(label);
     inputs[key] = input;
   }
+  number('prepMinutes', 'Preparation minutes', current.prepMinutes, 120);
+  number('longBreakMinutes', 'Long break minutes', current.longBreakMinutes, 120);
+  number('longEvery', 'Long break every N rounds', current.longEvery, 100);
+  number('rounds', 'Rounds before check-in', current.rounds, 100);
   number('workMinutes', 'Default timed work minutes', current.workMinutes, 1440);
   number('breakMinutes', 'Timed-session break minutes', current.breakMinutes, 120);
   for (const [key, text] of [
@@ -189,6 +201,7 @@ export function setupTimingSettings({
     try {
       const next = validTiming({
         mode: mode.value,
+        ...Object.fromEntries(['prepMinutes', 'longBreakMinutes', 'longEvery', 'rounds'].map(key => [key, Number(inputs[key].value)])),
         workMinutes: Number(inputs.workMinutes.value),
         breakMinutes: Number(inputs.breakMinutes.value),
         autoBreak: inputs.autoBreak.checked,
