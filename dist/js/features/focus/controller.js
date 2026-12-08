@@ -623,6 +623,8 @@ export function setupFocus(api) {
     }
     const activities = node('details', 'focus-work-activities');
     activities.append(node('summary', '', 'More activities'), quickActivities);
+    const audioMini = api.audioMiniPlayer?.();
+    if (audioMini) timer.append(audioMini);
     workspace.append(work, timer, inspiration);
     dialog.append(workspace);
     const interruptions = node('section', 'focus-section');
