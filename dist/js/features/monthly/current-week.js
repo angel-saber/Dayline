@@ -1,3 +1,4 @@
+import { bindCompletionSwipe } from '../daily/completion-swipe.js?v=abd8c6e611a3';
 import { dayOverview } from '../daily/overview.js?v=abd8c6e611a3';
 import { node } from '../../shared/dom.js?v=abd8c6e611a3';
 import { dayKey, parseDay, timeLabel } from '../../shared/dates.js?v=abd8c6e611a3';
@@ -151,6 +152,8 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
           isToday: date === dayKey(),
           minuteNow: now.getHours() * 60 + now.getMinutes(),
           reserveUntimed: true,
+          setCompletion: (entry, desired) => { if (!!entry.done !== desired) actions.complete({ date, entry }); },
+          remove: (entry) => actions.remove({ date, entry }),
           open: (entry) => actions.edit({ date, entry }),
           move: (entry) => actions.reschedule({ date, entry }),
           add: (minute) =>
@@ -192,6 +195,8 @@ export function currentWeek({ week, mode, onMode, getState, actions, matches }) 
       const title = button(noteTitle(entry), () => actions.edit(item));
       title.classList.add('week-card-title');
       card.append(title);
+      card.style.touchAction = 'pan-y';
+      bindCompletionSwipe(card, () => { if (!entry.done) actions.complete(item); }, () => entry.done ? actions.complete(item) : actions.remove(item));
       if (mode !== 'schedule') {
         const body = node('div', 'current-week-note-body');
         renderNoteLines(
