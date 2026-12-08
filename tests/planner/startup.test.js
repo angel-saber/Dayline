@@ -764,7 +764,7 @@ test('the assembled planner starts, switches views/personalities, edits settings
     assert.equal(document.querySelector('.focus-preparation-help'), null);
     assert.ok(document.querySelector('.focus-prep-countdown'));
     assert.ok(document.querySelector('.focus-mantra-input'));
-    assert.equal(document.querySelector('.focus-prep-settings').open, false);
+    assert.equal(document.querySelector('.focus-prep-settings').hasAttribute('open'), false);
     assert.equal(document.querySelector('.focus-simple-intention textarea').value, 'Write an opening');
     commit.click();
     await new Promise((resolve) => setTimeout(resolve, 1150));
