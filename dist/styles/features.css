@@ -5708,3 +5708,7 @@ body:has(#planner:not([hidden]) #daily-view:not([hidden])) main {
 @media (prefers-reduced-motion: no-preference) {
   .focus-breathing-quote { animation: focus-breathe 6s ease-in-out infinite; }
 }
+
+.focus-timer-controls { display: flex; justify-content: center; gap: 8px; }
+.focus-timer-controls button { width: 40px; height: 40px; padding: 8px; display: grid; place-items: center; color: var(--green); background: transparent; border: 1px solid var(--line); }
+.focus-timer-controls svg { width: 22px; height: 22px; pointer-events: none; }
