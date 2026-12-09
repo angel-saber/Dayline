@@ -538,11 +538,44 @@ export function setupFocus(api) {
     dial.append(node('span', 'focus-work-clock'));
     timer.append(node('h2', '', session.cycle ? 'Round ' + session.cycle.round + ' of ' + (Math.ceil(session.cycle.round / session.timing.rounds) * session.timing.rounds) : 'Work session'), dial, stats);
     if (session.cycle) {
-      const pause = button(session.cycle.pausedAt ? 'Resume' : 'Pause', () => {
+      const controls = node('div', 'focus-timer-controls');
+      const pause = button('', () => {
         session.cycle = togglePause(session.cycle, Date.now());
-        save(); pause.textContent = c.pausedAt ? 'Resume' : 'Pause'; tickLabels();
+        save();
+        syncPause();
+        tickLabels();
       });
-      timer.append(pause, button('Skip to break', () => { flushNote(); session.cycle = endRound(session.cycle, session.timing, Date.now()); save(); render(); }));
+      const icon = (control, label, path) => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        shape.setAttribute('d', path);
+        shape.setAttribute('fill', 'none');
+        shape.setAttribute('stroke', 'currentColor');
+        shape.setAttribute('stroke-width', '2');
+        shape.setAttribute('stroke-linecap', 'round');
+        shape.setAttribute('stroke-linejoin', 'round');
+        svg.append(shape);
+        control.replaceChildren(svg);
+        control.setAttribute('aria-label', label);
+        control.setAttribute('title', label);
+      };
+      const syncPause = () => {
+        const paused = session.cycle.pausedAt !== undefined;
+        icon(pause, paused ? 'Resume' : 'Pause', paused ? 'M8 5l12 7-12 7z' : 'M9 5v14M15 5v14');
+      };
+      syncPause();
+      const skip = button('', () => {
+        if (!window.confirm('End this work round early and move on?')) return;
+        flushNote();
+        session.cycle = endRound(session.cycle, session.timing, Date.now());
+        save();
+        render();
+      });
+      icon(skip, 'Skip to break', 'M5 5l12 7-12 7zM19 5v14');
+      controls.append(pause, skip);
+      timer.append(controls);
     }
     const pages = node('div', 'focus-page-nav');
     const previous = button('← Previous interval', () => {
